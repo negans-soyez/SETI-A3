@@ -1,0 +1,100 @@
+m255
+K4
+z2
+!s11e MIXED_VERSIONS
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+dC:/Users/amand/Documents/Cours/COURS/ING5/T0/VHDL/Multi_seq
+Earch1
+Z0 w1791469157
+Z1 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+Z2 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z3 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 25
+Z4 dC:/Users/amand/Documents/Cours/COURS/ING5/Ob/ING5/A/A3/TP/TP1/Files
+Z5 8C:/Users/amand/Documents/Cours/COURS/ING5/Ob/ING5/A/A3/TP/TP1/Files/arch1.vhd
+Z6 FC:/Users/amand/Documents/Cours/COURS/ING5/Ob/ING5/A/A3/TP/TP1/Files/arch1.vhd
+l0
+L6 1
+VXMg75finZRKJM;D8m8H2e2
+!s100 EJLELGb86ZeT1PWkn^d?;1
+Z7 OV;C;2020.1;71
+32
+Z8 !s110 1791470689
+!i10b 1
+Z9 !s108 1791470689.000000
+Z10 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/amand/Documents/Cours/COURS/ING5/Ob/ING5/A/A3/TP/TP1/Files/arch1.vhd|
+Z11 !s107 C:/Users/amand/Documents/Cours/COURS/ING5/Ob/ING5/A/A3/TP/TP1/Files/arch1.vhd|
+!i113 1
+Z12 o-work work -2002 -explicit
+Z13 tExplicit 1 CvgOpt 0
+Aseq_proc
+R1
+R2
+R3
+Z14 DEx4 work 5 arch1 0 22 XMg75finZRKJM;D8m8H2e2
+!i122 25
+l30
+Z15 L22 84
+Z16 V[cn;>JEmjE`0^G?c:XoHB3
+Z17 !s100 OSV@OiTW5:aXZzQJznlF52
+R7
+32
+R8
+!i10b 1
+R9
+R10
+R11
+!i113 1
+R12
+R13
+Etb_arch1
+Z18 w1791470684
+Z19 DPx4 ieee 9 math_real 0 22 gNk<PdFJ<XNPcfef`f?Z81
+R1
+R2
+R3
+!i122 24
+R4
+Z20 8C:/Users/amand/Documents/Cours/COURS/ING5/Ob/ING5/A/A3/TP/TP1/Files/tb_arch1.vhd
+Z21 FC:/Users/amand/Documents/Cours/COURS/ING5/Ob/ING5/A/A3/TP/TP1/Files/tb_arch1.vhd
+l0
+L6 1
+V_bB9JXPNR_8[XR73jI]6Z3
+!s100 RSeCX>7DY7SF9L3oQVjni3
+R7
+32
+R8
+!i10b 1
+R9
+Z22 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/amand/Documents/Cours/COURS/ING5/Ob/ING5/A/A3/TP/TP1/Files/tb_arch1.vhd|
+Z23 !s107 C:/Users/amand/Documents/Cours/COURS/ING5/Ob/ING5/A/A3/TP/TP1/Files/tb_arch1.vhd|
+!i113 1
+R12
+R13
+Artl
+R14
+R19
+R1
+R2
+R3
+DEx4 work 8 tb_arch1 0 22 _bB9JXPNR_8[XR73jI]6Z3
+!i122 24
+l23
+L10 177
+VRe>;F@<2S]iYW38?e:DBb0
+!s100 d:@BVSBTQgEFCL]XK_h:<2
+R7
+32
+R8
+!i10b 1
+R9
+R22
+R23
+!i113 1
+R12
+R13

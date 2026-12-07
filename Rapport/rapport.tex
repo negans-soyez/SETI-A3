@@ -1,0 +1,919 @@
+% Formatage général
+	\documentclass[a4paper,11pt]{article}
+	\usepackage[T1]{fontenc} % Encodage des caractères spéciaux
+	\usepackage{helvet} % Police équivalent Arial
+    \usepackage[normalem]{ulem} % underlined
+	\usepackage[french]{babel} % Localisation en français
+	\frenchbsetup{StandardLists=true} % Pour dire à babel de garder le formatage standard (anglais) des listes à puce
+	\usepackage{csquotes} % Pour remplacer automatiquement les guillemets par des guillemets typographique
+\usepackage{amsmath} % Pour \boldsymbol
+	\MakeOuterQuote{"} % Le caractère utilisé pour rentrer les guillemets dans le code est le "
+	
+% Dimensions
+	\usepackage[margin=2cm]{geometry} % Marges
+	\setlength{\parindent}{0pt} % Largeur de l'alinéa
+    \usepackage{float}
+
+% Couleurs
+	\usepackage{xcolor} % Permet de passer un texte en couleur avec la commande \textcolor{color}{text}
+\usepackage{listings} % Pour l'insertion de code source
+\usepackage{booktabs} % Pour \toprule, \midrule, \bottomrule
+	\definecolor{parissaclay}{HTML}{63003C} % Prune officiel de l’Université Paris-Saclay
+	\definecolor{gamboge}{rgb}{0.89, 0.61, 0.06} % Couleur perso orange appliquée aux subsubsections
+
+
+
+% Style pour le code VHDL
+    \lstdefinestyle{vhdlstyle}{
+        language=VHDL,
+        basicstyle=\ttfamily\footnotesize,
+        keywordstyle=\color{blue}\bfseries,
+        commentstyle=\color{green!50!black},
+        stringstyle=\color{orange!80!black},
+        numbers=left,
+        numberstyle=\tiny\color{gray},
+        numbersep=8pt,
+        frame=single,
+        breaklines=true,
+        tabsize=4,
+        showstringspaces=false
+    }
+	
+% Formatage des titres
+	\usepackage{titlesec} % Package utilisé pour formater les titres
+	\setcounter{secnumdepth}{3} % Numéortation jusqu'au niveau subsubsection
+	
+	\titleformat{\section} % Formatage des sections
+		{\fontsize{18}{18}\bfseries\color{parissaclay}} % Titre en 18 pt, gras, couleur Paris-Saclay
+		{\Roman{section}.} % Numérotation romaine majuscule suivie d'un point
+		{1ex} % Un espace entre le numéro et le titre
+		{}
+	
+	\titleformat{\subsection} % Formatage des sous-sections
+		{\fontsize{16}{16}\bfseries\color{parissaclay}} % Titre en 16 pt, gras, couleur Paris-Saclay
+		{\Alph{subsection}.} % Numérotation en lettre majuscule suivie d'un point
+		{1ex} % Un espace entre le numéro et le titre
+		{}
+	
+	\titleformat{\subsubsection} % Formatage des sous-sous-sections
+		{\fontsize{13}{13}\bfseries\color{black}} % Titre en 15 pt, gras, couleur noire
+		{} % Pas de Numérotation
+		{1ex} % Un espace entre le numéro et le titre
+		{}
+	
+% En-tête et pied de page
+	\usepackage{fancyhdr} % Package utilisé pour personnaliser facilement en-tête et pied-de-page
+	\renewcommand{\headrulewidth}{0pt} % Épaisseur de la ligne de séparation entre en-tête et corps du rapport
+	
+	\fancypagestyle{main}{ % En-tête et pied de page pour toutes les autres pages
+		\fancyhead[L]{\includegraphics[width=2cm]{images/paris-saclay.png}} % En haut à gauche, le logo Paris-Saclay
+		\fancyhead[R]{Master SETI 2026-2027} % En haut à droite, la formation et l’année
+		\fancyfoot[C]{\thepage} % En bas au centre, le numéro de page
+	}
+	\pagestyle{main}
+		
+% Page de titre
+	\newcommand{\HRule}[1]{\rule{\linewidth}{#1}} % Ligne de séparation horizontale d'une épaisseur donnée
+
+% Figures
+	\usepackage{graphicx} % Permet l'ajout d'images en spécifiant la taille
+	\usepackage{subcaption} % Package utilisé pour avoir des sous-figures avec chacune une légende
+	\usepackage[labelfont=bf]{caption} % "Figure" et numéro en gras
+	
+% Liens
+	\usepackage[colorlinks=true,linkcolor=black,urlcolor=parissaclay]{hyperref}
+
+    
+
+
+
+\begin{document}
+	
+	\title{
+		\begin{figure}[htb]
+			\begin{minipage}[t]{.45\textwidth}
+				\centering
+				\includegraphics[width=6cm]{images/paris-saclay.png}
+			\end{minipage}
+			\hfill
+			\begin{minipage}[t]{.45\textwidth}
+				\centering
+				\raggedleft\Large{\textbf{Master SETI}\\ 2026-2027}
+			\end{minipage}  
+		\end{figure}
+		\vspace{2cm}
+		\HRule{1.5pt} \\ [1cm]
+		\LARGE \textbf{\Large{RAPPORT DE TP}\\ [5mm]
+		\huge{\textcolor{parissaclay}{TP {A3} : {Processeurs embarqués et architectures spécialisées}}}}
+		\HRule{1.5pt} \\ [3mm]
+		
+		\normalsize
+		\vspace{1cm}
+		\vfill
+	}
+	
+	\author{
+		Lucie DAIX \and Amandine SOYEZ
+	}
+	
+	\date{
+		Nous attestons que ce travail est original,\\
+		qu’il est le fruit d’un travail commun au binôme et qu’il a été rédigé de manière autonome.\\ [2mm]
+		\textbf{Paris, le 07/10/2026}
+	}
+	
+	\maketitle % Page de titre
+	
+	\newpage		
+	\section {Conception d'une architecture de calcul de racine carrée}
+		\subsection {Description VHDL comportementale synthétisable}
+	
+On peut résumer l'architecture que l'on souhaite développer en ce bloc. 
+			
+			\begin{figure}[!h]
+				\centering
+				\includegraphics[width=7cm]{images/SqrtA.png}
+				\caption{Schéma fonctionnel du calculateur de racine carrée paramétrable sur $n$ bit}
+			\end{figure}
+
+On cherche tout d'abord à créer une description VHDL comportementale synthétisable de l'architecture, en n'utilisant qu'un seul processus. La contrainte est d’effectuer chacune des n itérations nécessaires en 1 coup d’horloge.
+
+En se basant sur l'algorithme donné dans le sujet de TP, on va venir construire une FSM (Finite State Machine). 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/FSMA.png}
+    \caption{Machine à états de l'architecture comportementale}
+    \label{fig:fsm_arch1}
+\end{figure}
+
+On s'est penchée sur une FSM à quatre états: 
+\begin{itemize}
+    \item WAIT: état d'attente. On attend que l'algorithme soit lancé, que start passe à '1'.
+    \item INIT: état d'initialisation de l'algorithme. On vient d’initialiser toutes variables, signaux et du compteur i nécessaires à la boucle de calcul. 
+    \item CALCUL: C'est ici que la boucle  est appliquée. Une fois i nul, on arrête la boucle et on active la variable done. 
+    \item FINISH : Fin de l'algorithme, on renvoie la valeur de Z comme résultat. On reste sur cet état tant que l'algorithme est lancé. On revient à l'état d'attente quand start revient à 0. 
+\end{itemize}
+
+\subsubsection{Code de l'architecture :}
+
+L'architecture comportementale a été développée en VHDL à partir de la machine à états présentée précédemment. Elle repose sur un unique processus séquentiel, `PCalc`, sensible à l'horloge et au signal reset. On effectue le calcul sur les fronts montants de l'horloge.\\ 
+
+On peut paramêtrer l'architecture grâce au générique `n`, qui définit la taille du résultat. L'entrée `A` est ainsi codée sur `2n` bits, tandis que la sortie `S` est codée sur `n` bits.\\
+
+On vient modifier le nom de l'état WAIT en WAITING, WAIT étant une fonction de VHDL. La sortie result sera nommée `S`. Le code complet de l'architecture comportementale est présenté en annexe A (Code~\ref{lst:arch1}).\\
+
+Plusieurs éléments internes permettent de réaliser l'algorithme :
+\begin{itemize}
+    \item `D`, de type `unsigned` sur `2n` bits, contient la valeur d'entrée et subit un décalage de deux bits vers la gauche à chaque itération.
+    \item `Z`, de type `unsigned` sur `n` bits, contient le résultat en cours de construction.
+    \item `R`, variable de type `signed` sur `n+2` bits, représente le reste intermédiaire. Son signe détermine l'opération à effectuer à chaque itération.
+    \item `i`, compteur entier, permet de contrôler les `n` itérations nécessaires au calcul.
+\end{itemize}
+
+Les opérations arithmétiques sont réalisées à l'aide de décalages binaires et de concaténations, notamment pour les multiplications par 2 et par 4.
+
+\begin{lstlisting}[style=vhdlstyle]
+if R >= 0 then
+    R := (R(n-1 downto 0) & signed(D(2*n-1 downto 2*n-2))) - signed(Z & "01");
+else
+    R := (R(n-1 downto 0) & signed(D(2*n-1 downto 2*n-2))) + signed(Z & "11");
+end if;
+
+if R >= 0 then
+    Z <= Z(n-2 downto 0) & '1';
+else
+    Z <= Z(n-2 downto 0) & '0';
+end if;
+
+D <= D(2*n-3 downto 0) & "00";
+\end{lstlisting}
+
+Cette méthode évite l'utilisation de multiplicateurs et de diviseurs.\\
+
+On choisit d'utiliser une variable pour `R` afin de permettre de prendre immédiatement en compte sa nouvelle valeur lors du calcul de `Z`, au cours du même cycle d'horloge. Les signaux `D` et `Z` sont quant à eux mis à jour à chaque front montant.\\
+
+Enfin, lorsque le compteur `i` atteint zéro, la FSM passe à l'état `FINISH` et active le signal `done`. Le résultat contenu dans `Z` est alors transféré vers la sortie `S` lors du front d'horloge suivant.
+
+\subsubsection{Code du testbench :}
+
+Pour tester notre architecture comportementale, on a crée un testbench . Celui-ci vient tester les résultats pour les valeurs de A ci dessous et une horloge avec une période de 20 ns:
+
+% Ensemble des valeurs testées en simulation
+\begin{center}
+    \[
+    \textcolor{black}{
+    \mathcal{A} =
+    \left\{
+    0,\; 1,\; 15,\; 512,\;
+    1194877489,\; 4294967295
+    \right\}
+    }
+    \]
+\end{center}
+
+Comme nous connaissons le résultat attendu, on peut faire un test automatique avec les fonctions `assert` et `report`. Exemple avec 15: 
+\begin{lstlisting}[style=vhdlstyle]
+-- A = 15
+        A <= (others => '0');
+        A(3 downto 0) <= "1111";
+
+        start <= '0';
+        wait for 30 ns;
+        start <= '1';
+        wait for 20 ns;
+        start <= '0';
+        wait until done = '1';
+
+        assert result = "00000000000000000000000000000111"
+            report "ERREUR : resultat incorrect"
+            severity error;
+        report "Calcul termine correctement";
+\end{lstlisting}
+
+Une fois notre testBench réalisé, on peut l'exécuter dans ModelSim. Le code complet du test bench est disponible en annexe (Code~\ref{lst:tb1}).
+
+
+\subsubsection{Simulations :}
+Voici les captures d'écran de la simulation de notre architecture pour chacunes des valeurs de `A` définies précédemment. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{images/simA/A3_TP1-A-Simu0.png}
+    \caption{Simulation pour `A` = 0}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{images/simA/A3_TP1-A-Simu1.png}
+    \caption{Simulation pour `A` = 1}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{images/simA/A3_TP1-A-Simu15.png}
+    \caption{Simulation pour `A` = 5}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{images/simA/A3_TP1-A-Simu512.png}
+    \caption{Simulation pour `A` = 512}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{images/simA/A3_TP1-A-Simu1194877489.png}
+    \caption{Simulation pour `A` = 1194877489}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{images/simA/A3_TP1-A-SimuFull1.png}
+    \caption{Simulation pour `A` = 4294967295}
+    \label{fig:placeholder}
+\end{figure}
+
+
+
+
+\subsubsection{Validation par simulation}
+
+
+
+Les valeurs de `A` choisies permettent de tester différents cas :
+une entrée nulle, de petites valeurs, des nombres
+non carrés parfaits et des valeurs plus importantes.
+
+Les résultats obtenus correspondent aux parties
+entières des racines carrées attendues :
+
+\begin{equation}
+    S = \left\lfloor \sqrt{A} \right\rfloor
+\end{equation}
+
+Les chronogrammes obtenus sous ModelSim permettent
+également d'étudier le temps nécessaire à l'exécution
+de l'algorithme.
+
+Pour chaque simulation, deux curseurs ont été placés
+afin de mesurer la durée de la phase de calcul.
+
+
+\subsubsection{Mesure du temps de calcul}
+
+Le tableau suivant regroupe les résultats des
+différentes simulations, les positions des deux
+curseurs et le nombre de cycles correspondant.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.3}
+
+    \begin{tabular}{r r r r r}
+        \toprule
+        \textbf{$A$} &
+        \textbf{$T_1$ (ps)} &
+        \textbf{$T_2$ (ps)} &
+        \textbf{$\Delta T$ (ps)} &
+        \textbf{Cycles} \\
+        \midrule
+
+        0 &
+        750\,000 &
+        1\,389\,797 &
+        639\,797 &
+        31,990 \\
+
+        1 &
+        1\,450\,000 &
+        2\,090\,000 &
+        640\,000 &
+        32,000 \\
+
+        15 &
+        2\,149\,277 &
+        2\,790\,000 &
+        640\,723 &
+        32,036 \\
+
+        512 &
+        2\,850\,000 &
+        3\,489\,521 &
+        639\,521 &
+        31,976 \\
+
+        1\,194\,877\,489 &
+        3\,550\,375 &
+        4\,190\,000 &
+        639\,625 &
+        31,981 \\
+
+        4\,294\,967\,295 &
+        4\,250\,228 &
+        4\,890\,452 &
+        640\,224 &
+        32,011 \\
+
+        \midrule
+        \multicolumn{3}{l}{
+            \textbf{Valeur théorique}
+        } &
+        \textbf{640\,000} &
+        \textbf{32} \\
+
+        \bottomrule
+    \end{tabular}
+
+    \caption{Mesure du temps de calcul de
+    l'architecture comportementale pour $n=32$}
+
+    \label{tab:temps_arch1}
+\end{table}
+
+Le temps de calcul est obtenu par la différence
+entre les positions des deux curseurs :
+
+\begin{equation}
+    \Delta T = T_2 - T_1
+\end{equation}
+
+Le nombre de cycles d'horloge correspondant
+est ensuite calculé par :
+
+\begin{equation}
+    N_{\mathrm{cycles}} =
+    \frac{\Delta T}{T_{\mathrm{clk}}}
+\end{equation}
+
+Avec une période d'horloge de $20\,000$ ps,
+soit 20 ns.
+
+\medskip
+
+\textbf{\underline{Exemple pour $A=1$ :}}
+
+Les deux curseurs sont positionnés aux instants :
+
+\begin{equation}
+    T_1=1\,450\,000\ \mathrm{ps}
+    \qquad
+    T_2=2\,090\,000\ \mathrm{ps}
+\end{equation}
+
+On obtient donc :
+
+\begin{equation}
+    \Delta T =
+    2\,090\,000-1\,450\,000
+    =640\,000\ \mathrm{ps}
+\end{equation}
+
+Le nombre de cycles correspondant est :
+
+\begin{equation}
+    N_{\mathrm{cycles}} =
+    \frac{640\,000}{20\,000}
+    =\boxed{32}
+\end{equation}
+
+\medskip
+
+\textbf{\underline{Analyse des mesures :}}
+
+On constate que les six simulations donnent des
+durées proches de 640 ns, correspondant à environ
+32 cycles d'horloge.
+
+Les légers écarts observés, de l'ordre de quelques
+centaines de picosecondes, proviennent du
+positionnement manuel des curseurs dans ModelSim.
+
+Ils ne correspondent donc pas à des variations
+du nombre d'itérations effectuées.
+
+Le temps de calcul reste identique pour les
+différentes valeurs d'entrée, puisque l'algorithme
+effectue systématiquement le même nombre d'itérations.
+
+
+\subsubsection{Estimation du temps de calcul en fonction de $n$}
+
+L'algorithme nécessite $n$ itérations pour calculer
+la racine carrée entière d'un nombre codé sur
+$2n$ bits.
+
+Dans notre architecture, l'état CALCUL effectue
+une itération complète à chaque front montant
+de l'horloge.
+
+Le nombre de cycles nécessaires aux itérations
+est donc :
+
+\begin{equation}
+    \boxed{N_{\mathrm{calcul}}(n)=n}
+\end{equation}
+
+Le temps de calcul correspondant s'exprime par :
+
+\begin{equation}
+    T_{\mathrm{calcul}}(n)
+    =n\times T_{\mathrm{clk}}
+\end{equation}
+
+Pour $n=32$ et une période d'horloge de 20 ns :
+
+\begin{equation}
+    T_{\mathrm{calcul}}(32)
+    =32\times20
+    =\boxed{640\ \mathrm{ns}}
+\end{equation}
+
+Cette estimation est cohérente avec les résultats
+présentés dans le tableau.
+
+Cependant, notre machine à états comporte
+également une phase d'initialisation (INIT)
+et une phase de finalisation (FINISH).
+
+L'état INIT nécessite un cycle pour charger
+les registres et initialiser le compteur.
+
+L'état CALCUL nécessite ensuite $n$ cycles
+pour réaliser les itérations.
+
+Enfin, un cycle supplémentaire est nécessaire
+pour actualiser la sortie S dans l'état FINISH.
+
+La latence totale, mesurée depuis le front
+d'horloge acceptant le signal start jusqu'au
+front actualisant la sortie S, est donc :
+
+\begin{equation}
+    \boxed{N_{\mathrm{total}}(n)=n+2}
+\end{equation}
+
+\begin{equation}
+    \boxed{T_{\mathrm{total}}
+    =(n+2)\times T_{\mathrm{clk}}
+    = N_{\mathrm{total}}\times T_{\mathrm{clk}}}
+\end{equation}
+
+Pour $n=32$, cela représente :
+
+\begin{equation}
+    N_{\mathrm{total}}=32+2=34
+\end{equation}
+
+Soit, avec une période de 20 ns :
+
+\begin{equation}
+    T_{\mathrm{total}}
+    =34\times20
+    =\boxed{680\ \mathrm{ns}}
+\end{equation}
+
+On distingue ainsi les 32 cycles consacrés
+aux itérations des 34 cycles nécessaires
+pour disposer du résultat en sortie.
+
+Dans notre implémentation, le signal done
+est activé à la fin de la dernière itération,
+soit un cycle avant l'actualisation de S.
+
+
+\subsubsection{Conclusion}
+
+Les simulations réalisées sous ModelSim ont
+permis de valider le fonctionnement de
+l'architecture comportementale pour plusieurs
+valeurs d'entrée.
+
+Les résultats obtenus correspondent aux
+racines carrées entières attendues.
+
+Les mesures temporelles montrent que les
+32 itérations sont effectuées en 32 cycles
+d'horloge, soit 640 ns pour une période de 20 ns.
+
+Le nombre de cycles de calcul évolue donc
+linéairement avec $n$, indépendamment de
+la valeur de l'entrée $A$.
+
+En tenant compte des phases d'initialisation
+et de finalisation, la latence totale atteint
+$n+2$ cycles.
+
+Cette architecture respecte ainsi la contrainte
+d'une itération par cycle d'horloge, tout
+en utilisant un unique processus VHDL synthétisable.
+
+Elle servira de référence pour comparer les
+performances de l'architecture structurelle
+développée dans la question suivante.
+
+
+		\subsection{version structurelle de l'architecture}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/paris-saclay.png}
+    \caption{Schéma du chemin de données}
+    \label{fig:placeholder}
+\end{figure}
+
+    
+		\newpage
+        \section{NIOS II :}
+
+
+        \subsection{Exécution purement logicielle du calcul de racine carrée :}
+        
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{|l|c|c|c|}
+        \hline
+        \textbf{Mémoire} &
+        \textbf{Nios e} &
+        \shortstack{\textbf{Nios s}\\
+        \textbf{Cache instr (2k)}} &
+        \shortstack{\textbf{Nios f}\\
+        \textbf{Cache instr + data (2k)}} \\
+        \hline
+
+        Data + instr Onchip & & & \\
+        \hline
+
+        Data + instr SSRAM & & & \\
+        \hline
+
+        Data + instr SDRAM & & & \\
+        \hline
+    \end{tabular}
+    \caption{Performances comparatives des différentes architectures considérées}
+    \label{tab:comparaison_nios}
+\end{table}
+
+
+
+
+	
+	\newpage
+	\section{Annexes}
+	\renewcommand{\lstlistingname}{Code}
+    \begin{lstlisting}[style=vhdlstyle,
+    caption={Architecture VHDL},
+    label={lst:arch1}]
+
+    library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+
+entity arch1 is
+    generic (n : natural := 32); -- Number of bits in the input and output
+    port (
+
+        -- Inputs
+        clk   : in  std_logic;
+        reset : in  std_logic;
+        start : in  std_logic;
+
+        -- Outputs
+        A     : in  std_logic_vector(2*n-1 downto 0);
+        S     : out std_logic_vector(n-1 downto 0);
+        done  : out std_logic
+    );
+end entity arch1;
+
+architecture seq_proc of arch1 is
+
+    -- State machine definition
+    type state_t is (waiting, init, calcul, finish);
+    signal curr_state : state_t;
+    signal D : unsigned(2*n-1 downto 0);
+    signal Z : unsigned(n-1 downto 0);
+    signal i : natural range 0 to n-1;
+begin
+
+    
+    -- Process for the sequential logic
+    PCalc : process(clk, reset) is 
+        variable R : signed(n+1 downto 0); 
+    begin
+
+        -- Reset condition
+        if reset = '1' then
+            curr_state <= waiting;
+            D    <= (others => '0');
+            Z    <= (others => '0');
+            i    <= 0;
+            R    := (others => '0');
+            done <= '0';
+
+            S <= (others => '0');
+            S(0) <= '1';
+
+        -- Clock edge condition
+        elsif rising_edge(clk) then
+            case curr_state is
+
+                -- State: waiting
+                when waiting =>
+                    done <= '0';
+                    if start = '1' then
+                        curr_state <= init;
+                    end if;
+
+                -- State: init
+                when init =>
+                    D <= unsigned(A);
+                    Z <= (others => '0');
+                    R := (others => '0');
+                    i <= n-1;
+                    curr_state <= calcul;
+
+                -- State: calcul
+                when calcul =>
+                    if R >= 0 then
+                        R := (R(n-1 downto 0) & signed(D(2*n-1 downto 2*n-2)))
+                             - signed(Z & "01");
+                    else
+                        R := (R(n-1 downto 0) & signed(D(2*n-1 downto 2*n-2)))
+                             + signed(Z & "11");
+                    end if;
+
+                    if R >= 0 then
+                        Z <= Z(n-2 downto 0) & '1';
+                    else
+                        Z <= Z(n-2 downto 0) & '0';
+                    end if;
+
+                    D <= D(2*n-3 downto 0) & "00";
+
+                    if i = 0 then
+                        curr_state <= finish;
+                        done <= '1';
+                    else
+                        i <= i - 1;
+                    end if;
+
+                -- State: finish
+                when finish =>
+                    S <= std_logic_vector(Z);
+                    if start = '0' then
+                        curr_state <= waiting;
+                    end if;
+
+            end case;
+        end if;
+    end process PCalc;
+
+end architecture seq_proc;
+    
+    \end{lstlisting}
+
+    \begin{lstlisting}[style=vhdlstyle,
+    caption={TestBench},
+    label={lst:tb1}]
+
+    library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+use ieee.math_real.all;
+
+entity tb_arch1 is
+end entity;
+
+
+architecture rtl of tb_arch1 is
+
+    -- Constants
+    constant N : natural := 32;
+
+    signal clk    : std_logic := '0';
+    signal rst    : std_logic := '1';
+    signal A      : std_logic_vector(2*N-1 downto 0);
+    signal start  : std_logic := '0';
+
+    signal done   : std_logic;
+    signal result : std_logic_vector(N-1 downto 0);
+
+begin
+
+    -- Horloge : periode = 20 ns
+    clock : process
+    begin
+        clk <= '0';
+        wait for 10 ns;
+        clk <= '1';
+        wait for 10 ns;
+    end process;
+
+
+    -- Instance du circuit
+    arch1_inst : entity work.arch1
+        generic map (N => N)
+        port map (
+            clk     => clk,
+            reset     => rst,
+            A       => A,
+            start   => start,
+
+            done    => done,
+            S  => result
+        );
+
+
+    -- Stimuli
+    process
+    begin
+
+       
+        A <= "0000000000000000000000000000000000000000000000000000000011110100";
+
+        -- Reset
+        rst <= '1';
+        start <= '0';
+
+        wait for 20 ns;
+
+        rst <= '0';
+
+        -- On attend un peu avant de lancer le calcul
+        wait for 10 ns;
+
+        -- Lancement
+        start <= '1';
+
+        -- On maintient start pendant un cycle
+        wait for 20 ns;
+
+        start <= '0';
+
+        -- Attente de la fin du calcul
+        wait until done = '1';
+
+        assert result = "00000000000000000000000000001111"
+            report "ERREUR : resultat incorrect"
+            severity error;
+
+        report "Calcul termine correctement";
+
+
+        -- A = 0
+        A <= (others => '0');
+
+        start <= '0';
+        wait for 30 ns;
+        start <= '1';
+        wait for 20 ns;
+        start <= '0';
+        wait until done = '1';
+
+        assert result = "00000000000000000000000000000000"
+            report "ERREUR : resultat incorrect"
+            severity error;
+        report "Calcul termine correctement";
+
+        -- A = 1
+        A <= (others => '0');
+        A(0) <= '1';
+
+        start <= '0';
+        wait for 30 ns;
+        start <= '1';
+        wait for 20 ns;
+        start <= '0';
+        wait until done = '1';
+
+        assert result = "00000000000000000000000000000001"
+            report "ERREUR : resultat incorrect"
+            severity error;
+        report "Calcul termine correctement";
+
+
+        -- A = 15
+        A <= (others => '0');
+        A(3 downto 0) <= "1111";
+
+        start <= '0';
+        wait for 30 ns;
+        start <= '1';
+        wait for 20 ns;
+        start <= '0';
+        wait until done = '1';
+
+        assert result = "00000000000000000000000000000111"
+            report "ERREUR : resultat incorrect"
+            severity error;
+        report "Calcul termine correctement";
+
+        -- A = 512
+        A <= (others => '0');
+        A(9 downto 0) <= "1000000000";
+
+        start <= '0';
+        wait for 30 ns;
+        start <= '1';
+        wait for 20 ns;
+        start <= '0';
+        wait until done = '1';
+
+        assert result = "00000000000000000000000000010110" -- 22
+            report "ERREUR : resultat incorrect"
+            severity error;
+        report "Calcul termine correctement";
+
+        -- A = 1194877489
+        A <= (others => '0');
+        A(31 downto 0) <= "01000111001110000110001000110001";
+
+        start <= '0';
+        wait for 30 ns;
+        start <= '1';
+        wait for 20 ns;
+        start <= '0';
+        wait until done = '1';
+
+        assert result = "00000000000000001000011100000111" 
+            report "ERREUR : resultat incorrect"
+            severity error;
+        report "Calcul termine correctement";
+
+        -- A = 4294967295
+        A <= (others => '0');
+        A(31 downto 0) <= "11111111111111111111111111111111";
+
+        start <= '0';
+        wait for 30 ns;
+        start <= '1';
+        wait for 20 ns;
+        start <= '0';
+        wait until done = '1';
+
+        assert result = "00000000000000001111111111111111" -- 65535
+            report "ERREUR : resultat incorrect"
+            severity error;
+        report "Calcul termine correctement";
+
+
+        wait;
+
+    end process;
+
+end architecture rtl;
+
+
+
+    \end{lstlisting}
+
+\end{document}

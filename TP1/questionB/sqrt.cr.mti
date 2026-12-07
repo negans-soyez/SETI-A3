@@ -1,0 +1,132 @@
+{D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/tb_regZ.vhd} {1 {vcom -work work -2002 -explicit -vopt -stats=none {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/tb_regZ.vhd}
+Questa Altera Starter FPGA Edition-64 vcom 2025.2 Compiler 2025.05 May 31 2025
+** Note: (vcom-220) 'D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/sqrt.mpf' is used as the ini file.
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Loading package MATH_REAL
+-- Compiling entity tb_regZ
+-- Compiling architecture rtl of tb_regZ
+-- Loading entity regZ
+
+} {} {}} {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/regR.vhd} {1 {vcom -work work -2002 -explicit -vopt -stats=none {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/regR.vhd}
+Questa Altera Starter FPGA Edition-64 vcom 2025.2 Compiler 2025.05 May 31 2025
+** Note: (vcom-220) 'D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/sqrt.mpf' is used as the ini file.
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Loading package MATH_REAL
+-- Compiling entity regR
+-- Compiling architecture rtl of regR
+
+} {} {}} {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/regD.vhd} {1 {vcom -work work -2002 -explicit -vopt -stats=none {D:\Lucie\SACLAY\Cours\A\A3 - Co design VHDL\TP1-Racine_Carree\questionB\regD.vhd}
+Questa Altera Starter FPGA Edition-64 vcom 2025.2 Compiler 2025.05 May 31 2025
+** Note: (vcom-220) 'D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/sqrt.mpf' is used as the ini file.
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Loading package MATH_REAL
+-- Compiling entity regD
+-- Compiling architecture rtl of regD
+
+} {} {}} {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/top.vhd} {1 {vcom -work work -2002 -explicit -vopt -stats=none {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/top.vhd}
+Questa Altera Starter FPGA Edition-64 vcom 2025.2 Compiler 2025.05 May 31 2025
+** Note: (vcom-220) 'D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/sqrt.mpf' is used as the ini file.
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Loading package MATH_REAL
+-- Compiling entity top
+-- Compiling architecture rtl of top
+-- Loading entity control
+-- Loading entity add_sub
+-- Loading entity regD
+-- Loading entity regR
+-- Loading entity regZ
+
+} {} {}} {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/tb_regR.vhd} {1 {vcom -work work -2002 -explicit -vopt -stats=none {D:\Lucie\SACLAY\Cours\A\A3 - Co design VHDL\TP1-Racine_Carree\questionB\tb_regR.vhd}
+Questa Altera Starter FPGA Edition-64 vcom 2025.2 Compiler 2025.05 May 31 2025
+** Note: (vcom-220) 'D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/sqrt.mpf' is used as the ini file.
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Loading package MATH_REAL
+-- Compiling entity tb_regR
+-- Compiling architecture rtl of tb_regR
+-- Loading entity regR
+
+} {} {}} {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/tb_control.vhd} {1 {vcom -work work -2002 -explicit -vopt -stats=none {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/tb_control.vhd}
+Questa Altera Starter FPGA Edition-64 vcom 2025.2 Compiler 2025.05 May 31 2025
+** Note: (vcom-220) 'D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/sqrt.mpf' is used as the ini file.
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Loading package MATH_REAL
+-- Compiling entity tb_control
+-- Compiling architecture rtl of tb_control
+-- Loading entity control
+
+} {} {}} {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/tb_regD.vhd} {1 {vcom -work work -2002 -explicit -vopt -stats=none {D:\Lucie\SACLAY\Cours\A\A3 - Co design VHDL\TP1-Racine_Carree\questionB\tb_regD.vhd}
+Questa Altera Starter FPGA Edition-64 vcom 2025.2 Compiler 2025.05 May 31 2025
+** Note: (vcom-220) 'D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/sqrt.mpf' is used as the ini file.
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Loading package MATH_REAL
+-- Compiling entity tb_regD
+-- Compiling architecture rtl of tb_regD
+-- Loading entity regD
+
+} {} {}} {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/tb_add_sub.vhd} {1 {vcom -work work -2002 -explicit -vopt -stats=none {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/tb_add_sub.vhd}
+Questa Altera Starter FPGA Edition-64 vcom 2025.2 Compiler 2025.05 May 31 2025
+** Note: (vcom-220) 'D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/sqrt.mpf' is used as the ini file.
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Loading package MATH_REAL
+-- Compiling entity tb_add_sub
+-- Compiling architecture rtl of tb_add_sub
+-- Loading entity add_sub
+
+} {} {}} {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/regZ.vhd} {1 {vcom -work work -2002 -explicit -vopt -stats=none {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/regZ.vhd}
+Questa Altera Starter FPGA Edition-64 vcom 2025.2 Compiler 2025.05 May 31 2025
+** Note: (vcom-220) 'D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/sqrt.mpf' is used as the ini file.
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Loading package MATH_REAL
+-- Compiling entity regZ
+-- Compiling architecture rtl of regZ
+
+} {} {}} {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/control.vhd} {1 {vcom -work work -2002 -explicit -vopt -stats=none {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/control.vhd}
+Questa Altera Starter FPGA Edition-64 vcom 2025.2 Compiler 2025.05 May 31 2025
+** Note: (vcom-220) 'D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/sqrt.mpf' is used as the ini file.
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Loading package MATH_REAL
+-- Compiling entity control
+-- Compiling architecture rtl of control
+
+} {} {}} {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/add_sub.vhd} {1 {vcom -work work -2002 -explicit -vopt -stats=none {D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/add_sub.vhd}
+Questa Altera Starter FPGA Edition-64 vcom 2025.2 Compiler 2025.05 May 31 2025
+** Note: (vcom-220) 'D:/Lucie/SACLAY/Cours/A/A3 - Co design VHDL/TP1-Racine_Carree/questionB/sqrt.mpf' is used as the ini file.
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Loading package MATH_REAL
+-- Compiling entity add_sub
+-- Compiling architecture arch of add_sub
+
+} {} {}}
