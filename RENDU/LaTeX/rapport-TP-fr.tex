@@ -592,16 +592,17 @@ Le symbole $\|$ désigne la concaténation. Sur $n+2$ bits, le complément bit �
 
 Dans \texttt{INIT}, le contrôleur active le chargement de $D$, l'initialisation des registres et fixe le compteur à $n$. Le front qui accepte \texttt{start} charge l'opérande et fait passer l'automate à \texttt{CALCUL}. Le compteur représente le nombre d'itérations restantes. La dernière itération se termine lorsqu'il passe de 1 à 0. En \texttt{FIN}, le signal \texttt{done} rend le résultat disponible. Le retour de \texttt{start} à 0 permet de revenir à \texttt{INIT}.
 
-\subsubsection{Bancs de test des blocs}
+\subsubsection{Captures ModelSim du document Word}
 
-Avant de simuler le calculateur complet, on teste séparément les registres, le bloc arithmétique et l'unité de contrôle. Les chronogrammes ci-dessous proviennent du document \texttt{test\_bench.docx}. Les bancs VHDL associés sont dans le dossier \texttt{Annexes/TP1/QB}.
+Avant de simuler le calculateur complet, on teste séparément les registres, le bloc arithmétique et l'unité de contrôle. Les six captures de \texttt{test\_bench.docx} sont reproduites dans les figures~\ref{fig:qb-word-regd} à~\ref{fig:qb-simulation}. Les bancs VHDL associés sont dans le dossier \texttt{Annexes/TP1/QB}.
 
 \textbf{Registre D.} Dans \texttt{tb\_regD}, \texttt{loadA} charge la valeur hexadécimale \texttt{1B00000000000000} dans le registre. Au front de calcul suivant, le décalage de deux positions donne \texttt{6C00000000000000} et la paire de poids fort passe de \texttt{00} à \texttt{01}. Une fois \texttt{ena} désactivé, la valeur mémorisée reste stable.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/qb/regD.png}
-    \caption{Chargement, décalage et extraction des deux bits de poids fort de $D$.}
+    \caption{\texttt{tb\_regD} dans ModelSim. Chargement, décalage et extraction des deux bits de poids fort.}
+    \label{fig:qb-word-regd}
 \end{figure}
 
 \textbf{Registre R.} Dans \texttt{tb\_regR}, la valeur 5 est mémorisée et produit $R_{\mathrm{shift}}=20$. Quand \texttt{ena} est à 0, l'entrée passe à 10 tandis que $R$ reste à 5. À la réactivation, le registre prend la valeur $-3$, le décalage donne $-12$ et \texttt{R0} passe à 0.
@@ -609,7 +610,7 @@ Avant de simuler le calculateur complet, on teste séparément les registres, le
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/qb/regR.png}
-    \caption{Maintien du reste, décalage et détection du signe.}
+    \caption{\texttt{tb\_regR} dans ModelSim. Maintien du reste, décalage et détection du signe.}
 \end{figure}
 
 \textbf{Bloc additionneur-soustracteur.} Le banc \texttt{tb\_add\_sub} vérifie les deux opérations et la détection du signe. La première soustraction donne $41-21=20$, puis l'addition donne $41+23=64$. La dernière soustraction donne $8-21=-13$. Le signal \texttt{R1} est haut pour les deux premiers cas et bas pour le troisième.
@@ -617,7 +618,7 @@ Avant de simuler le calculateur complet, on teste séparément les registres, le
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/qb/add-sub.png}
-    \caption{Résultats et signe du nouveau reste pour trois jeux d'entrées.}
+    \caption{\texttt{tb\_add\_sub} dans ModelSim. Résultats et signe du nouveau reste pour trois jeux d'entrées.}
 \end{figure}
 
 \textbf{Registre Z.} Le banc \texttt{tb\_regZ} charge 5 dans le registre. La capture montre ensuite les valeurs mémorisées 11 puis 23, obtenues par décalage et insertion d'un bit à 1. Avec \texttt{R0} à 1 et $Z=23$, le terme $4Z+1$ vaut 93. La capture affiche 46 en sortie à la montée de \texttt{done}, alors que le code VHDL archivé sélectionne la valeur mémorisée, ici 23. Le chronogramme confirme les étapes de décalage, mais la sortie doit être vérifiée en relançant la simulation avec cette version du code.
@@ -625,7 +626,7 @@ Avant de simuler le calculateur complet, on teste séparément les registres, le
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/qb/regZ.png}
-    \caption{Construction du résultat partiel et signal de fin dans le banc de $Z$.}
+    \caption{\texttt{tb\_regZ} dans ModelSim. Construction du résultat partiel et signal de fin.}
 \end{figure}
 
 \textbf{Unité de contrôle.} Le banc \texttt{tb\_control} utilise $n=8$. Après le départ, l'automate quitte \texttt{INIT} et désactive \texttt{loadA}, \texttt{initR} et \texttt{initZ}. Le signal \texttt{ena} reste actif pendant les huit itérations. Au passage en \texttt{FIN}, le compteur atteint zéro, \texttt{ena} retombe et \texttt{done} s'active.
@@ -633,7 +634,7 @@ Avant de simuler le calculateur complet, on teste séparément les registres, le
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/qb/control.png}
-    \caption{Séquence de commande et décompte des huit itérations.}
+    \caption{\texttt{tb\_control} dans ModelSim. Séquence de commande et décompte des huit itérations.}
 \end{figure}
 
 \subsubsection{Simulation du calculateur complet et mesure de la latence}
@@ -643,7 +644,7 @@ Le banc \texttt{tb\_top.vhd} applique $A=16$ après la remise à zéro, avec une
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/qb/simulation-top.png}
-    \caption{Simulation ModelSim de l'entité \texttt{top} pour $A=16$, issue de \texttt{test\_bench.docx}.}
+    \caption{\texttt{tb\_top} dans ModelSim. Simulation du calculateur complet pour $A=16$.}
     \label{fig:qb-simulation}
 \end{figure}
 
@@ -672,7 +673,27 @@ Le nombre de cycles doit être compté entre les mêmes événements pour les de
     \caption{Latences calculées à 50 MHz pour une entrée de 64 bits.}
 \end{table}
 
-La version structurelle économise 40 ns à cette fréquence. Les deux circuits consacrent 32 cycles aux itérations. L'écart vient du chargement à l'acceptation de \texttt{start} et de la disponibilité du résultat dès l'entrée en \texttt{FIN} dans la version structurelle. Le trajet du registre $R$ au bloc arithmétique, puis du signe du nouveau reste au registre $Z$, est un chemin à examiner dans l'analyse temporelle. La comparaison de $F_{\max}$ et des éléments logiques se fait à partir des résultats de synthèse Quartus propres à chaque circuit.
+La version structurelle économise 40 ns à cette fréquence. Les deux circuits consacrent 32 cycles aux itérations. L'écart vient du chargement à l'acceptation de \texttt{start} et de la disponibilité du résultat dès l'entrée en \texttt{FIN} dans la version structurelle. Le trajet du registre $R$ au bloc arithmétique, puis du signe du nouveau reste au registre $Z$, est un chemin à examiner dans l'analyse temporelle.
+
+Les relevés Quartus donnent une fréquence maximale de $147{,}3$ MHz pour l'architecture comportementale et de 155 MHz pour la version structurelle. En combinant ces fréquences avec les latences de 34 et 32 cycles, on obtient les estimations du tableau~\ref{tab:fpga-quartus}.
+
+\begin{table}[!htb]
+    \centering
+    \small
+    \begin{tabular}{lrrrr}
+        \toprule
+        Architecture & $F_{\max}$ (MHz) & Éléments logiques & Registres & Latence à $F_{\max}$ (ns) \\
+        \midrule
+        Comportementale (A) & $147{,}3$ & 270 & --- & 231 \\
+        Structurelle (B) & 155 & 221 & 138 & 206 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Résultats Quartus et latences calculées pour une entrée de 64 bits. Le relevé de A ne renseigne pas le nombre de registres.}
+    \label{tab:fpga-quartus}
+\end{table}
+
+La version structurelle utilise 49 éléments logiques de moins, soit environ 18\,\%. En tenant compte du nombre de cycles et des fréquences maximales respectives, sa latence calculée diminue d'environ 11\,\%.
+
 
 \section{Évaluation du calcul sur Nios II}
 
@@ -729,9 +750,9 @@ Deux tableaux de 200 mots de 32 bits occupent $1\,600$ octets au total. Un cache
         \shortstack{Nios II/f\\512 octets} &
         \shortstack{Nios II/f\\2 Kio} \\
         \midrule
-        Interne & 504 & --- & 113 & --- & 79 \\
-        SRAM    & 660 & --- & --- & --- & 79 \\
-        SDRAM   & $1\,500$ & --- & 301 & --- & 79 \\
+        Interne & 612 & --- & 121 & --- & 72 \\
+        SRAM    & 708 & --- & --- & --- & 73 \\
+        SDRAM   & $1\,730$ & --- & 309 & --- & 72 \\
         \bottomrule
     \end{tabular}
     \caption{Temps moyens mesurés en Q2, en $\mu$s par racine, sur $20\,000$ calculs. Le tiret indique une mesure indisponible.}
@@ -746,8 +767,8 @@ Le meilleur temps relevé en Q2 est de $79~\mu$s par racine avec le Nios II/f et
         \toprule
         Ressource & Nios II/e & Nios II/s, 2 Kio & Nios II/f, 2 Kio \\
         \midrule
-        Éléments logiques & $3\,098$ & $3\,959$ & $4\,678$ \\
-        Mémoire utilisée (bits) & $142\,336$ & $160\,128$ & $178\,304$ \\
+        Éléments logiques & $3\,088$ & $3\,962$ & $4\,644$ \\
+        Mémoire utilisée (bits) & $142\,218$ & $160\,890$ & $178\,210$ \\
         \bottomrule
     \end{tabular}
     \caption{Ressources relevées après compilation des systèmes Nios II de la Q2.}
@@ -854,7 +875,12 @@ Le composant Q5 regroupe les registres de commande et de lecture dans le même p
 
 \subsection{Bilan}
 
-Les chronogrammes du TP1 montrent le fonctionnement des deux descriptions séquentielles, avec un bit de résultat produit par itération. Dans le TP2, la capture Q4 donne $13{,}09~\mu$s par racine en logiciel, $1{,}98~\mu$s par PIO et $1{,}06~\mu$s avec l'instruction personnalisée. Dans les trois essais enregistrés, cette dernière est la plus rapide. Le composant Avalon-MM de la Q5 rend le calculateur accessible comme un périphérique Qsys et conserve une attente logicielle mesurable avec le programme fourni.
+Les deux architectures VHDL produisent un bit de la racine entière par itération. Pour une entrée de 64 bits, la version structurelle rend le résultat disponible en 32 cycles après l'acceptation de \texttt{start}, contre 34 pour la version comportementale. À 50 MHz, ces latences correspondent à 640 ns et 680 ns. L'écart de deux cycles s'explique par la commande du chargement et de la sortie. Les relevés Quartus donnent aussi une fréquence maximale de 155 MHz et 221 éléments logiques pour la version structurelle, contre $147{,}3$ MHz et 270 éléments pour la version comportementale. À leurs fréquences maximales respectives, les latences calculées sont de 206 ns et 231 ns.
+
+Sur le Nios II, les essais logiciels de la Q2 montrent l'effet de la configuration du processeur et de la mémoire. Le meilleur temps de cette série est de $79~\mu$s par racine avec le Nios II/f et ses caches de 2 Kio. Dans l'essai comparatif de la Q4, réalisé sur $20\,000$ calculs, le temps moyen passe de $13{,}09~\mu$s en logiciel à $1{,}98~\mu$s avec le coprocesseur piloté par PIO, puis à $1{,}06~\mu$s avec l'instruction personnalisée. Celle-ci obtient le meilleur temps de cet essai, avec un gain d'environ $12{,}3$ par rapport au calcul logiciel. L'opérande et le résultat transitent directement par l'interface d'instruction, ce qui supprime la scrutation des PIO par le code C.
+
+Pour la Q5, nous avons décrit l'interface Avalon-MM et préparé le programme de test. L'implantation sur la carte est restée inachevée et le composant n'a pas été chronométré. La comparaison expérimentale porte donc sur les trois variantes mesurées en Q4.
+
 
 \begin{thebibliography}{9}
     \bibitem{cours-a3} Supports du cours A3, \textit{Processeurs embarqués et architectures spécialisées}, partie Nios II et interfaces Avalon.
