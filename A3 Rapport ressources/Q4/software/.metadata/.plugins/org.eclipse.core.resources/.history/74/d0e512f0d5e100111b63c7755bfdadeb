@@ -1,0 +1,130 @@
+#include <stdio.h>
+
+#include "system.h"
+#include "sys/alt_timestamp.h"
+#include "alt_types.h"
+
+unsigned short *sw = 0x82109030;
+unsigned short *ledr = 0x82109020;
+
+unsigned int t1_1, t1_2;
+
+unsigned int t2_1, t2_2;
+
+unsigned int *ctrl_timer = 0x82109004;
+unsigned int *periodl_timer = 0x82109008;
+unsigned int *periodh_timer = 0x8210900c;
+unsigned int *snapl_timer = 0x82109010;
+unsigned int *snaph_timer = 0x82109014;
+
+unsigned int Valmax;
+
+unsigned int lire_compter(){
+	//Pour lire le compteur il faut ecrire dedans
+	*snapl_timer = 0x00000000;
+	return ( *snaph_timer << 16 ) | *snapl_timer;
+}
+
+void start_timer(){
+	*ctrl_timer = 0x00000006; // On lance le timer en continue
+}
+
+void stop_timer(){
+	*ctrl_timer = 0x0000000A; //On stop le timer en continue
+}
+
+unsigned int test_timestamp(){
+	printf("Timer start timestamp \n");
+	alt_timestamp_start();
+	t1_1 = alt_timestamp();
+	t1_2 = alt_timestamp();
+	return t1_2 - t1_1;
+}
+
+unsigned int test_compter(){
+	Valmax = 0xFFFF;
+	start_timer();
+
+	t2_1 = lire_compter();
+	t2_2 = lire_compter();
+
+	if( t2_1 > t2_2){
+		return t2_1 - t2_2;
+	}else{
+		return Valmax - 1 - t2_2 + t2_1;
+	}
+	stop_timer();
+}
+
+int main(){
+	printf("Timer Altera : %u \n", test_timestamp());
+	printf("Timer NIOS : %u \n", test_compter());
+
+	while(1){
+		  *ledr = *sw;
+		  printf("TIMER: %u \n", lire_compter());
+	}
+	return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

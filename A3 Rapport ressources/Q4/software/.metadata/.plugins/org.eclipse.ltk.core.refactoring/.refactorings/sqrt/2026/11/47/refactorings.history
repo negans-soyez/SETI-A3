@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;sqrt/sqrt&apos; to &apos;sqrt.c&apos;" description="Rename resource &apos;sqrt&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="sqrt" name="sqrt.c" stamp="1794835322848" updateReferences="true"/>
+</session>

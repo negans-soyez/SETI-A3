@@ -1,0 +1,83 @@
+/*
+ * "Hello World" example.
+ *
+ * This example prints 'Hello from Nios II' to the STDOUT stream. It runs on
+ * the Nios II 'standard', 'full_featured', 'fast', and 'low_cost' example
+ * designs. It runs with or without the MicroC/OS-II RTOS and requires a STDOUT
+ * device in your system's hardware.
+ * The memory footprint of this hosted application is ~69 kbytes by default
+ * using the standard reference design.
+ *
+ * For a reduced footprint version of this template, and an explanation of how
+ * to reduce the memory footprint for a given application, see the
+ * "small_hello_world" template.
+ *
+ */
+
+#include <stdio.h>
+#include "HAL/inc/sys/alt_timestamp.h"
+#include "system.h"
+#include "sqrt.h"
+
+#define ITERATIONS 100
+
+const val_max=(2^32)-1;
+unsigned short *sw = 0x82109030; //SW_BASE 0x2109030
+unsigned short *ledr = 0x82109020; //LEDR_BASE 0x2109020
+unsigned short *timer = 0x2109000; // TIMER_0_BASE 0x2109000
+unsigned int sqrt_ref[200];
+unsigned int sqrt_result[200];
+
+
+void start_timer() {
+	*(timer+4) = 4;
+}
+
+void stop_timer() {
+	*(timer+4) = 0;
+}
+
+unsigned char get_timer_status() {
+	return *timer & 0x2;
+}
+
+unsigned int get_timer() {
+	*(timer+20) = 0xFFFF; // Write to refresh
+	return (*(timer+20) << 16) | *(timer+16);
+}
+
+
+
+int main() {
+  printf("Hello from Nios II!\n");
+
+  // Init sqrt references
+  int i;
+  for (i=0; i<(sizeof(sqrt_ref)/sizeof(unsigned int)); i++) {
+	  sqrt_ref[i] = i*i;
+  }
+
+  // Calculate 100 times
+  int it;
+  for (it=0; it<ITERATIONS; it++) {
+	  for (i=0; i<(sizeof(sqrt_ref)/sizeof(unsigned int)); i++) {
+		  sqrt_result[i] = my_sqrt(sqrt_ref[i]);
+	  }
+  }
+
+  // Start custom timer
+  start_timer();
+
+  // Start provided timer
+  //alt_timestamp_start();
+
+  printf("TIMER STATUS: %u \n", get_timer_status());
+
+  while(1) {
+	  *ledr = *sw;
+	  printf("TIMER: %u \n", (unsigned int)alt_timestamp()); //alt_timestamp
+  }
+
+
+  return 0;
+}

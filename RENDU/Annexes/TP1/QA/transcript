@@ -1,0 +1,206 @@
+vsim -gui work.arch1
+# vsim -gui work.arch1 
+# Start time: 16:09:25 on Oct 08,2026
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.arch1(seq_proc)
+add wave -position end  sim:/arch1/curr_state
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: amand  Hostname: AMANDINE  ProcessID: 3304
+#           Attempting to use alternate WLF file "./wlftdiv6yj".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlftdiv6yj
+vsim work.tb_arch1(rtl)
+# End time: 16:10:01 on Oct 08,2026, Elapsed time: 0:00:36
+# Errors: 0, Warnings: 3
+# vsim work.tb_arch1(rtl) 
+# Start time: 16:10:01 on Oct 08,2026
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading ieee.math_real(body)
+# Loading work.tb_arch1(rtl)
+# Loading work.arch1(seq_proc)
+add wave -position end  sim:/tb_arch1/A
+add wave -position end  sim:/tb_arch1/clk
+add wave -position end  sim:/tb_arch1/done
+add wave -position end  sim:/tb_arch1/N
+add wave -position end  sim:/tb_arch1/result
+add wave -position end  sim:/tb_arch1/rst
+add wave -position end  sim:/tb_arch1/start
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: amand  Hostname: AMANDINE  ProcessID: 3304
+#           Attempting to use alternate WLF file "./wlft08y3we".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlft08y3we
+add wave -position end  sim:/tb_arch1/arch1_inst/clk
+run -all
+# ** Note: Calcul termine correctement
+#    Time: 710 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 1430 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 2150 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 2870 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 2870 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 3590 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 4310 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 4310 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 5030 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 5030 ns  Iteration: 2  Instance: /tb_arch1
+add wave -position end  sim:/tb_arch1/arch1_inst/curr_state
+run
+restart
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+run -all
+# GetModuleFileName: Le module spécifié est introuvable.
+# 
+# 
+# ** Note: Calcul termine correctement
+#    Time: 710 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 1430 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 2150 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 2870 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 2870 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 3590 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 4310 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 4310 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 5030 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 5030 ns  Iteration: 2  Instance: /tb_arch1
+# Compile of tb_arch1.vhd was successful.
+# Compile of arch1.vhd was successful.
+# 2 compiles, 0 failed with no errors.
+vsim work.tb_arch1
+# End time: 16:19:49 on Oct 08,2026, Elapsed time: 0:09:48
+# Errors: 3, Warnings: 2
+# vsim work.tb_arch1 
+# Start time: 16:19:49 on Oct 08,2026
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading ieee.math_real(body)
+# Loading work.tb_arch1(rtl)
+# Loading work.arch1(seq_proc)
+add wave -position end  sim:/tb_arch1/A
+add wave -position end  sim:/tb_arch1/clk
+add wave -position end  sim:/tb_arch1/done
+add wave -position end  sim:/tb_arch1/N
+add wave -position end  sim:/tb_arch1/result
+add wave -position end  sim:/tb_arch1/rst
+add wave -position end  sim:/tb_arch1/start
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: amand  Hostname: AMANDINE  ProcessID: 3304
+#           Attempting to use alternate WLF file "./wlft4r7r11".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlft4r7r11
+add wave -position end  sim:/tb_arch1/arch1_inst/curr_state
+run -all
+# ** Error: ERREUR : resultat incorrect
+#    Time: 690 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 690 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 1390 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 1390 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 2090 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 2090 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 2790 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 2790 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 3490 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 3490 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 4190 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 4190 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 4890 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 4890 ns  Iteration: 2  Instance: /tb_arch1
+# WARNING: No extended dataflow license exists
+# Compile of tb_arch1.vhd failed with 1 errors.
+# Compile of arch1.vhd was successful.
+# 2 compiles, 1 failed with 1 error.
+# Compile of tb_arch1.vhd was successful.
+# Compile of arch1.vhd was successful.
+# 2 compiles, 0 failed with no errors.
+# Load canceled
+add wave -position end  sim:/tb_arch1/A
+add wave -position end  sim:/tb_arch1/clk
+add wave -position end  sim:/tb_arch1/done
+add wave -position end  sim:/tb_arch1/N
+add wave -position end  sim:/tb_arch1/result
+add wave -position end  sim:/tb_arch1/rst
+add wave -position end  sim:/tb_arch1/start
+add wave -position end  sim:/tb_arch1/arch1_inst/curr_state
+restart
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+# Loading work.tb_arch1(rtl)
+# Loading work.arch1(seq_proc)
+run
+# GetModuleFileName: Le module spécifié est introuvable.
+# 
+# 
+run -all
+# ** Error: ERREUR : resultat incorrect
+#    Time: 690 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 690 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 1390 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 1390 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 2090 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 2090 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 2790 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 2790 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 3490 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 3490 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 4190 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 4190 ns  Iteration: 2  Instance: /tb_arch1
+# ** Error: ERREUR : resultat incorrect
+#    Time: 4890 ns  Iteration: 2  Instance: /tb_arch1
+# ** Note: Calcul termine correctement
+#    Time: 4890 ns  Iteration: 2  Instance: /tb_arch1
+# Break key hit
+# Break in Process clock at C:/Users/amand/Documents/Cours/COURS/ING5/Ob/ING5/A/A3/TP/TP1/Files/tb_arch1.vhd line 29
+run -all
+run -all
+# Break key hit
+# Break in Process clock at C:/Users/amand/Documents/Cours/COURS/ING5/Ob/ING5/A/A3/TP/TP1/Files/tb_arch1.vhd line 31
+# End time: 17:12:40 on Oct 08,2026, Elapsed time: 0:52:51
+# Errors: 7, Warnings: 2

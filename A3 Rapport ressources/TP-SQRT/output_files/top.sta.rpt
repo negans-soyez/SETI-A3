@@ -1,0 +1,1659 @@
+TimeQuest Timing Analyzer report for top
+Mon Nov 16 15:34:36 2026
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Slow Model Fmax Summary
+  6. Slow Model Setup Summary
+  7. Slow Model Hold Summary
+  8. Slow Model Recovery Summary
+  9. Slow Model Removal Summary
+ 10. Slow Model Minimum Pulse Width Summary
+ 11. Slow Model Setup: 'clk_in_top'
+ 12. Slow Model Hold: 'clk_in_top'
+ 13. Slow Model Minimum Pulse Width: 'clk_in_top'
+ 14. Setup Times
+ 15. Hold Times
+ 16. Clock to Output Times
+ 17. Minimum Clock to Output Times
+ 18. Fast Model Setup Summary
+ 19. Fast Model Hold Summary
+ 20. Fast Model Recovery Summary
+ 21. Fast Model Removal Summary
+ 22. Fast Model Minimum Pulse Width Summary
+ 23. Fast Model Setup: 'clk_in_top'
+ 24. Fast Model Hold: 'clk_in_top'
+ 25. Fast Model Minimum Pulse Width: 'clk_in_top'
+ 26. Setup Times
+ 27. Hold Times
+ 28. Clock to Output Times
+ 29. Minimum Clock to Output Times
+ 30. Multicorner Timing Analysis Summary
+ 31. Setup Times
+ 32. Hold Times
+ 33. Clock to Output Times
+ 34. Minimum Clock to Output Times
+ 35. Setup Transfers
+ 36. Hold Transfers
+ 37. Report TCCS
+ 38. Report RSKM
+ 39. Unconstrained Paths
+ 40. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                       ;
++--------------------+--------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Full Version ;
+; Revision Name      ; top                                                                ;
+; Device Family      ; Cyclone II                                                         ;
+; Device Name        ; EP2C20F484C7                                                       ;
+; Timing Models      ; Final                                                              ;
+; Delay Model        ; Combined                                                           ;
+; Rise/Fall Delays   ; Unavailable                                                        ;
++--------------------+--------------------------------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 20          ;
+; Maximum allowed            ; 12          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 1           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-20        ;   0.0%      ;
++----------------------------+-------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                                 ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+----------------+
+; Clock Name ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets        ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+----------------+
+; clk_in_top ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk_in_top } ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+----------------+
+
+
++--------------------------------------------------+
+; Slow Model Fmax Summary                          ;
++------------+-----------------+------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 155.76 MHz ; 155.76 MHz      ; clk_in_top ;      ;
++------------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++-------------------------------------+
+; Slow Model Setup Summary            ;
++------------+--------+---------------+
+; Clock      ; Slack  ; End Point TNS ;
++------------+--------+---------------+
+; clk_in_top ; -5.420 ; -361.967      ;
++------------+--------+---------------+
+
+
++------------------------------------+
+; Slow Model Hold Summary            ;
++------------+-------+---------------+
+; Clock      ; Slack ; End Point TNS ;
++------------+-------+---------------+
+; clk_in_top ; 0.445 ; 0.000         ;
++------------+-------+---------------+
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Slow Model Minimum Pulse Width Summary ;
++------------+--------+------------------+
+; Clock      ; Slack  ; End Point TNS    ;
++------------+--------+------------------+
+; clk_in_top ; -1.631 ; -170.267         ;
++------------+--------+------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'clk_in_top'                                                                                                       ;
++--------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                 ; To Node                   ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+; -5.420 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 6.458      ;
+; -5.409 ; regZ:regZ_inst|Z_next[0]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 6.447      ;
+; -5.356 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 6.394      ;
+; -5.283 ; regR:regR_inst|R_next[33] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 6.321      ;
+; -5.256 ; regD:regD_inst|D_next[62] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 6.294      ;
+; -5.248 ; regZ:regZ_inst|Z_next[1]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 6.286      ;
+; -5.183 ; regD:regD_inst|D_next[62] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 6.221      ;
+; -5.175 ; regZ:regZ_inst|Z_next[1]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 6.213      ;
+; -5.139 ; regZ:regZ_inst|Z_next[9]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 6.175      ;
+; -5.124 ; regD:regD_inst|D_next[63] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 6.162      ;
+; -5.115 ; regZ:regZ_inst|Z_next[11] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 6.151      ;
+; -5.066 ; regZ:regZ_inst|Z_next[9]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 6.102      ;
+; -5.058 ; regR:regR_inst|R_next[0]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 6.102      ;
+; -5.051 ; regD:regD_inst|D_next[63] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 6.089      ;
+; -5.047 ; regR:regR_inst|R_next[0]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 6.091      ;
+; -5.042 ; regZ:regZ_inst|Z_next[11] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 6.078      ;
+; -5.020 ; regR:regR_inst|R_next[1]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 6.064      ;
+; -5.009 ; regR:regR_inst|R_next[1]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 6.053      ;
+; -4.915 ; regR:regR_inst|R_next[6]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 5.959      ;
+; -4.904 ; regR:regR_inst|R_next[6]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 5.948      ;
+; -4.898 ; regR:regR_inst|R_next[2]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 5.942      ;
+; -4.888 ; regZ:regZ_inst|Z_next[8]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 5.924      ;
+; -4.887 ; regR:regR_inst|R_next[2]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 5.931      ;
+; -4.886 ; regZ:regZ_inst|Z_next[2]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 5.924      ;
+; -4.860 ; regR:regR_inst|R_next[3]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 5.904      ;
+; -4.849 ; regR:regR_inst|R_next[3]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 5.893      ;
+; -4.815 ; regZ:regZ_inst|Z_next[8]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 5.851      ;
+; -4.813 ; regZ:regZ_inst|Z_next[3]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 5.851      ;
+; -4.813 ; regZ:regZ_inst|Z_next[2]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 5.851      ;
+; -4.781 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.815      ;
+; -4.778 ; regR:regR_inst|R_next[4]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 5.822      ;
+; -4.767 ; regR:regR_inst|R_next[4]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 5.811      ;
+; -4.766 ; regZ:regZ_inst|Z_next[7]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 5.802      ;
+; -4.755 ; regZ:regZ_inst|Z_next[7]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 5.791      ;
+; -4.740 ; regZ:regZ_inst|Z_next[3]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 5.778      ;
+; -4.736 ; regR:regR_inst|R_next[18] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 5.772      ;
+; -4.732 ; regZ:regZ_inst|Z_next[5]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 5.770      ;
+; -4.723 ; regZ:regZ_inst|Z_next[4]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 5.761      ;
+; -4.721 ; regZ:regZ_inst|Z_next[5]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 5.759      ;
+; -4.663 ; regR:regR_inst|R_next[18] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 5.699      ;
+; -4.658 ; regR:regR_inst|R_next[5]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 5.702      ;
+; -4.650 ; regZ:regZ_inst|Z_next[4]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 5.688      ;
+; -4.647 ; regR:regR_inst|R_next[5]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 5.691      ;
+; -4.608 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[31] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.642      ;
+; -4.522 ; regZ:regZ_inst|Z_next[6]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 5.560      ;
+; -4.510 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[26] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.544      ;
+; -4.508 ; regD:regD_inst|D_next[62] ; regR:regR_inst|R_next[31] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.542      ;
+; -4.507 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[23] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.003     ; 5.542      ;
+; -4.504 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.538      ;
+; -4.500 ; regZ:regZ_inst|Z_next[1]  ; regR:regR_inst|R_next[31] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.534      ;
+; -4.487 ; regD:regD_inst|D_next[62] ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.521      ;
+; -4.458 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[27] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.492      ;
+; -4.458 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[31] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.492      ;
+; -4.449 ; regZ:regZ_inst|Z_next[6]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 5.487      ;
+; -4.447 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[9]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.481      ;
+; -4.419 ; regR:regR_inst|R_next[0]  ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.002      ; 5.459      ;
+; -4.417 ; regR:regR_inst|R_next[7]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.004      ; 5.459      ;
+; -4.406 ; regR:regR_inst|R_next[7]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.004      ; 5.448      ;
+; -4.402 ; regR:regR_inst|R_next[11] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.004      ; 5.444      ;
+; -4.391 ; regR:regR_inst|R_next[11] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.004      ; 5.433      ;
+; -4.391 ; regZ:regZ_inst|Z_next[9]  ; regR:regR_inst|R_next[31] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.006     ; 5.423      ;
+; -4.381 ; regR:regR_inst|R_next[1]  ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.002      ; 5.421      ;
+; -4.376 ; regD:regD_inst|D_next[63] ; regR:regR_inst|R_next[31] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.410      ;
+; -4.370 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[28] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.404      ;
+; -4.367 ; regZ:regZ_inst|Z_next[11] ; regR:regR_inst|R_next[31] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.006     ; 5.399      ;
+; -4.335 ; regR:regR_inst|R_next[8]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.004      ; 5.377      ;
+; -4.324 ; regR:regR_inst|R_next[8]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.004      ; 5.366      ;
+; -4.313 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[29] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.347      ;
+; -4.306 ; regD:regD_inst|D_next[63] ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.340      ;
+; -4.294 ; regR:regR_inst|R_next[12] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.003      ; 5.335      ;
+; -4.291 ; regR:regR_inst|R_next[9]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.004      ; 5.333      ;
+; -4.283 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[21] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.003     ; 5.318      ;
+; -4.283 ; regR:regR_inst|R_next[12] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.003      ; 5.324      ;
+; -4.280 ; regR:regR_inst|R_next[9]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.004      ; 5.322      ;
+; -4.276 ; regR:regR_inst|R_next[6]  ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.002      ; 5.316      ;
+; -4.259 ; regR:regR_inst|R_next[2]  ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.002      ; 5.299      ;
+; -4.240 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[8]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.274      ;
+; -4.233 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[26] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.267      ;
+; -4.230 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[23] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.003     ; 5.265      ;
+; -4.221 ; regR:regR_inst|R_next[3]  ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.002      ; 5.261      ;
+; -4.216 ; regD:regD_inst|D_next[62] ; regR:regR_inst|R_next[26] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.250      ;
+; -4.213 ; regD:regD_inst|D_next[62] ; regR:regR_inst|R_next[23] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.003     ; 5.248      ;
+; -4.203 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[29] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.237      ;
+; -4.194 ; regR:regR_inst|R_next[13] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.003      ; 5.235      ;
+; -4.190 ; regR:regR_inst|R_next[14] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 5.226      ;
+; -4.188 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[24] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.002      ; 5.228      ;
+; -4.185 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[11] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.219      ;
+; -4.183 ; regR:regR_inst|R_next[13] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.003      ; 5.224      ;
+; -4.181 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[27] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.215      ;
+; -4.179 ; regR:regR_inst|R_next[14] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 5.215      ;
+; -4.172 ; regR:regR_inst|R_next[10] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.004      ; 5.214      ;
+; -4.170 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[9]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.204      ;
+; -4.164 ; regD:regD_inst|D_next[62] ; regR:regR_inst|R_next[27] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.198      ;
+; -4.161 ; regR:regR_inst|R_next[10] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.004      ; 5.203      ;
+; -4.153 ; regD:regD_inst|D_next[62] ; regR:regR_inst|R_next[9]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.187      ;
+; -4.149 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[22] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.003     ; 5.184      ;
+; -4.148 ; regR:regR_inst|R_next[0]  ; regR:regR_inst|R_next[26] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.002      ; 5.188      ;
+; -4.145 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[7]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 5.179      ;
+; -4.145 ; regR:regR_inst|R_next[0]  ; regR:regR_inst|R_next[23] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.003      ; 5.186      ;
+; -4.143 ; regZ:regZ_inst|Z_next[10] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 5.179      ;
++--------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'clk_in_top'                                                                                                                                       ;
++-------+-------------------------------------------+-------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                 ; To Node                                   ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-------------------------------------------+-------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.445 ; control:control_inst|current_state.CALCUL ; control:control_inst|current_state.CALCUL ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; control:control_inst|current_i_count[1]   ; control:control_inst|current_i_count[1]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; control:control_inst|current_state.FIN    ; control:control_inst|current_state.FIN    ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; control:control_inst|current_state.INIT   ; control:control_inst|current_state.INIT   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; regR:regR_inst|R_next[33]                 ; regR:regR_inst|R_next[33]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.731      ;
+; 0.620 ; regD:regD_inst|D_next[4]                  ; regD:regD_inst|D_next[6]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.906      ;
+; 0.621 ; regD:regD_inst|D_next[16]                 ; regD:regD_inst|D_next[18]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.907      ;
+; 0.621 ; regD:regD_inst|D_next[20]                 ; regD:regD_inst|D_next[22]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.907      ;
+; 0.622 ; regD:regD_inst|D_next[0]                  ; regD:regD_inst|D_next[2]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.908      ;
+; 0.622 ; regD:regD_inst|D_next[12]                 ; regD:regD_inst|D_next[14]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.908      ;
+; 0.622 ; regD:regD_inst|D_next[22]                 ; regD:regD_inst|D_next[24]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.908      ;
+; 0.622 ; regD:regD_inst|D_next[5]                  ; regD:regD_inst|D_next[7]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.908      ;
+; 0.623 ; regD:regD_inst|D_next[18]                 ; regD:regD_inst|D_next[20]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.909      ;
+; 0.623 ; regD:regD_inst|D_next[7]                  ; regD:regD_inst|D_next[9]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.909      ;
+; 0.624 ; regD:regD_inst|D_next[8]                  ; regD:regD_inst|D_next[10]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.910      ;
+; 0.642 ; regZ:regZ_inst|Z_next[27]                 ; regZ:regZ_inst|Z_next[28]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.928      ;
+; 0.643 ; regZ:regZ_inst|Z_next[24]                 ; regZ:regZ_inst|Z_next[25]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.929      ;
+; 0.766 ; regD:regD_inst|D_next[6]                  ; regD:regD_inst|D_next[8]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.052      ;
+; 0.768 ; regD:regD_inst|D_next[48]                 ; regD:regD_inst|D_next[50]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.054      ;
+; 0.768 ; regD:regD_inst|D_next[41]                 ; regD:regD_inst|D_next[43]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.054      ;
+; 0.771 ; regD:regD_inst|D_next[10]                 ; regD:regD_inst|D_next[12]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.057      ;
+; 0.772 ; regD:regD_inst|D_next[28]                 ; regD:regD_inst|D_next[30]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.058      ;
+; 0.773 ; regD:regD_inst|D_next[2]                  ; regD:regD_inst|D_next[4]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.059      ;
+; 0.780 ; regZ:regZ_inst|Z_next[3]                  ; regZ:regZ_inst|Z_next[4]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.066      ;
+; 0.785 ; regZ:regZ_inst|Z_next[0]                  ; regZ:regZ_inst|Z_next[1]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.071      ;
+; 0.786 ; regZ:regZ_inst|Z_next[25]                 ; regZ:regZ_inst|Z_next[26]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.072      ;
+; 0.791 ; regZ:regZ_inst|Z_next[9]                  ; regZ:regZ_inst|Z_next[10]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.077      ;
+; 0.791 ; regZ:regZ_inst|Z_next[28]                 ; regZ:regZ_inst|Z_next[29]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.077      ;
+; 0.792 ; regZ:regZ_inst|Z_next[11]                 ; regZ:regZ_inst|Z_next[12]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.078      ;
+; 0.792 ; regZ:regZ_inst|Z_next[15]                 ; regZ:regZ_inst|Z_next[16]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.078      ;
+; 0.792 ; regZ:regZ_inst|Z_next[17]                 ; regZ:regZ_inst|Z_next[18]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.078      ;
+; 0.792 ; regZ:regZ_inst|Z_next[19]                 ; regZ:regZ_inst|Z_next[20]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.078      ;
+; 0.794 ; regZ:regZ_inst|Z_next[14]                 ; regZ:regZ_inst|Z_next[15]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.080      ;
+; 0.890 ; regZ:regZ_inst|Z_next[29]                 ; regZ:regZ_inst|Z_next[30]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.176      ;
+; 0.960 ; regD:regD_inst|D_next[52]                 ; regD:regD_inst|D_next[54]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.246      ;
+; 0.962 ; regD:regD_inst|D_next[53]                 ; regD:regD_inst|D_next[55]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.248      ;
+; 0.967 ; regD:regD_inst|D_next[27]                 ; regD:regD_inst|D_next[29]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.253      ;
+; 0.968 ; regD:regD_inst|D_next[23]                 ; regD:regD_inst|D_next[25]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.254      ;
+; 0.968 ; regD:regD_inst|D_next[39]                 ; regD:regD_inst|D_next[41]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.254      ;
+; 0.969 ; regD:regD_inst|D_next[38]                 ; regD:regD_inst|D_next[40]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.255      ;
+; 0.969 ; regD:regD_inst|D_next[42]                 ; regD:regD_inst|D_next[44]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.255      ;
+; 0.969 ; regD:regD_inst|D_next[1]                  ; regD:regD_inst|D_next[3]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.255      ;
+; 0.969 ; regD:regD_inst|D_next[17]                 ; regD:regD_inst|D_next[19]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.255      ;
+; 0.969 ; regD:regD_inst|D_next[43]                 ; regD:regD_inst|D_next[45]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.255      ;
+; 0.969 ; regD:regD_inst|D_next[47]                 ; regD:regD_inst|D_next[49]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.255      ;
+; 0.969 ; regD:regD_inst|D_next[49]                 ; regD:regD_inst|D_next[51]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.255      ;
+; 0.969 ; regD:regD_inst|D_next[55]                 ; regD:regD_inst|D_next[57]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.255      ;
+; 0.970 ; regD:regD_inst|D_next[50]                 ; regD:regD_inst|D_next[52]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.256      ;
+; 0.970 ; regD:regD_inst|D_next[58]                 ; regD:regD_inst|D_next[60]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.256      ;
+; 0.970 ; regD:regD_inst|D_next[13]                 ; regD:regD_inst|D_next[15]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.256      ;
+; 0.970 ; regD:regD_inst|D_next[29]                 ; regD:regD_inst|D_next[31]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.256      ;
+; 0.970 ; regD:regD_inst|D_next[35]                 ; regD:regD_inst|D_next[37]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.256      ;
+; 0.971 ; regD:regD_inst|D_next[36]                 ; regD:regD_inst|D_next[38]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.257      ;
+; 0.971 ; regD:regD_inst|D_next[44]                 ; regD:regD_inst|D_next[46]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.257      ;
+; 0.971 ; regD:regD_inst|D_next[9]                  ; regD:regD_inst|D_next[11]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.257      ;
+; 0.971 ; regD:regD_inst|D_next[45]                 ; regD:regD_inst|D_next[47]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.257      ;
+; 0.972 ; regD:regD_inst|D_next[32]                 ; regD:regD_inst|D_next[34]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.258      ;
+; 0.972 ; regD:regD_inst|D_next[34]                 ; regD:regD_inst|D_next[36]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.258      ;
+; 0.972 ; regD:regD_inst|D_next[3]                  ; regD:regD_inst|D_next[5]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.258      ;
+; 0.972 ; regD:regD_inst|D_next[37]                 ; regD:regD_inst|D_next[39]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.258      ;
+; 0.972 ; regD:regD_inst|D_next[51]                 ; regD:regD_inst|D_next[53]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.258      ;
+; 0.973 ; regD:regD_inst|D_next[46]                 ; regD:regD_inst|D_next[48]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.259      ;
+; 0.986 ; control:control_inst|current_state.INIT   ; control:control_inst|current_state.FIN    ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.272      ;
+; 1.003 ; control:control_inst|current_i_count[1]   ; control:control_inst|current_i_count[2]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.289      ;
+; 1.006 ; regD:regD_inst|D_next[40]                 ; regD:regD_inst|D_next[42]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.292      ;
+; 1.007 ; regD:regD_inst|D_next[14]                 ; regD:regD_inst|D_next[16]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.293      ;
+; 1.007 ; regD:regD_inst|D_next[57]                 ; regD:regD_inst|D_next[59]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.293      ;
+; 1.008 ; regD:regD_inst|D_next[54]                 ; regD:regD_inst|D_next[56]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.294      ;
+; 1.008 ; regD:regD_inst|D_next[56]                 ; regD:regD_inst|D_next[58]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.294      ;
+; 1.008 ; regD:regD_inst|D_next[11]                 ; regD:regD_inst|D_next[13]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.294      ;
+; 1.009 ; control:control_inst|current_i_count[1]   ; control:control_inst|current_i_count[4]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.295      ;
+; 1.010 ; control:control_inst|current_i_count[1]   ; control:control_inst|current_i_count[0]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.296      ;
+; 1.010 ; control:control_inst|current_i_count[1]   ; control:control_inst|current_i_count[5]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.296      ;
+; 1.010 ; regD:regD_inst|D_next[26]                 ; regD:regD_inst|D_next[28]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.296      ;
+; 1.010 ; regD:regD_inst|D_next[19]                 ; regD:regD_inst|D_next[21]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.296      ;
+; 1.010 ; regD:regD_inst|D_next[33]                 ; regD:regD_inst|D_next[35]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.296      ;
+; 1.010 ; regD:regD_inst|D_next[59]                 ; regD:regD_inst|D_next[61]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.296      ;
+; 1.011 ; regD:regD_inst|D_next[24]                 ; regD:regD_inst|D_next[26]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.297      ;
+; 1.011 ; regD:regD_inst|D_next[21]                 ; regD:regD_inst|D_next[23]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.297      ;
+; 1.011 ; regD:regD_inst|D_next[25]                 ; regD:regD_inst|D_next[27]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.297      ;
+; 1.013 ; regD:regD_inst|D_next[15]                 ; regD:regD_inst|D_next[17]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.299      ;
+; 1.014 ; control:control_inst|current_i_count[1]   ; control:control_inst|current_i_count[3]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.300      ;
+; 1.032 ; regZ:regZ_inst|Z_next[8]                  ; regZ:regZ_inst|Z_next[9]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.318      ;
+; 1.033 ; regZ:regZ_inst|Z_next[13]                 ; regZ:regZ_inst|Z_next[14]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.319      ;
+; 1.039 ; regZ:regZ_inst|Z_next[21]                 ; regZ:regZ_inst|Z_next[22]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.325      ;
+; 1.046 ; regZ:regZ_inst|Z_next[5]                  ; regZ:regZ_inst|Z_next[6]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.332      ;
+; 1.149 ; control:control_inst|current_i_count[5]   ; control:control_inst|current_i_count[3]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.435      ;
+; 1.159 ; control:control_inst|current_i_count[5]   ; control:control_inst|current_i_count[0]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.445      ;
+; 1.159 ; control:control_inst|current_i_count[5]   ; control:control_inst|current_i_count[5]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.445      ;
+; 1.160 ; control:control_inst|current_i_count[5]   ; control:control_inst|current_i_count[4]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.446      ;
+; 1.162 ; control:control_inst|current_i_count[5]   ; control:control_inst|current_i_count[2]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.448      ;
+; 1.253 ; control:control_inst|current_i_count[3]   ; control:control_inst|current_i_count[3]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.539      ;
+; 1.263 ; control:control_inst|current_i_count[3]   ; control:control_inst|current_i_count[0]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.549      ;
+; 1.263 ; control:control_inst|current_i_count[3]   ; control:control_inst|current_i_count[5]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.549      ;
+; 1.264 ; control:control_inst|current_i_count[3]   ; control:control_inst|current_i_count[4]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.550      ;
+; 1.266 ; control:control_inst|current_i_count[3]   ; control:control_inst|current_i_count[2]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.552      ;
+; 1.297 ; regZ:regZ_inst|Z_next[23]                 ; regZ:regZ_inst|Z_next[24]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.583      ;
+; 1.299 ; regZ:regZ_inst|Z_next[30]                 ; regZ:regZ_inst|Z_next[31]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.585      ;
+; 1.303 ; regZ:regZ_inst|Z_next[10]                 ; regZ:regZ_inst|Z_next[11]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.589      ;
+; 1.312 ; regZ:regZ_inst|Z_next[26]                 ; regZ:regZ_inst|Z_next[27]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 1.598      ;
++-------+-------------------------------------------+-------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'clk_in_top'                                                                                    ;
++--------+--------------+----------------+------------------+------------+------------+-------------------------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock      ; Clock Edge ; Target                                    ;
++--------+--------------+----------------+------------------+------------+------------+-------------------------------------------+
+; -1.631 ; 1.000        ; 2.631          ; Port Rate        ; clk_in_top ; Rise       ; clk_in_top                                ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_i_count[0]   ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_i_count[0]   ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_i_count[1]   ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_i_count[1]   ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_i_count[2]   ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_i_count[2]   ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_i_count[3]   ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_i_count[3]   ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_i_count[4]   ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_i_count[4]   ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_i_count[5]   ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_i_count[5]   ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_state.CALCUL ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_state.CALCUL ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_state.FIN    ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_state.FIN    ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_state.INIT   ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_state.INIT   ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[0]                  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[0]                  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[10]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[10]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[11]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[11]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[12]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[12]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[13]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[13]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[14]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[14]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[15]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[15]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[16]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[16]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[17]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[17]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[18]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[18]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[19]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[19]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[1]                  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[1]                  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[20]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[20]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[21]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[21]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[22]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[22]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[23]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[23]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[24]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[24]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[25]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[25]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[26]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[26]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[27]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[27]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[28]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[28]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[29]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[29]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[2]                  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[2]                  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[30]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[30]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[31]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[31]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[32]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[32]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[33]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[33]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[34]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[34]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[35]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[35]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[36]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[36]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[37]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[37]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[38]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[38]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[39]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[39]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[3]                  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[3]                  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[40]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[40]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[41]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[41]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[42]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[42]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[43]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[43]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[44]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[44]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[45]                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[45]                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[46]                 ;
++--------+--------------+----------------+------------------+------------+------------+-------------------------------------------+
+
+
++---------------------------------------------------------------------------+
+; Setup Times                                                               ;
++---------------+------------+-------+-------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++---------------+------------+-------+-------+------------+-----------------+
+; A_in_top[*]   ; clk_in_top ; 4.182 ; 4.182 ; Rise       ; clk_in_top      ;
+;  A_in_top[0]  ; clk_in_top ; 3.914 ; 3.914 ; Rise       ; clk_in_top      ;
+;  A_in_top[1]  ; clk_in_top ; 3.089 ; 3.089 ; Rise       ; clk_in_top      ;
+;  A_in_top[2]  ; clk_in_top ; 3.614 ; 3.614 ; Rise       ; clk_in_top      ;
+;  A_in_top[3]  ; clk_in_top ; 3.778 ; 3.778 ; Rise       ; clk_in_top      ;
+;  A_in_top[4]  ; clk_in_top ; 3.757 ; 3.757 ; Rise       ; clk_in_top      ;
+;  A_in_top[5]  ; clk_in_top ; 3.681 ; 3.681 ; Rise       ; clk_in_top      ;
+;  A_in_top[6]  ; clk_in_top ; 3.907 ; 3.907 ; Rise       ; clk_in_top      ;
+;  A_in_top[7]  ; clk_in_top ; 3.836 ; 3.836 ; Rise       ; clk_in_top      ;
+;  A_in_top[8]  ; clk_in_top ; 3.573 ; 3.573 ; Rise       ; clk_in_top      ;
+;  A_in_top[9]  ; clk_in_top ; 3.852 ; 3.852 ; Rise       ; clk_in_top      ;
+;  A_in_top[10] ; clk_in_top ; 3.925 ; 3.925 ; Rise       ; clk_in_top      ;
+;  A_in_top[11] ; clk_in_top ; 3.709 ; 3.709 ; Rise       ; clk_in_top      ;
+;  A_in_top[12] ; clk_in_top ; 4.143 ; 4.143 ; Rise       ; clk_in_top      ;
+;  A_in_top[13] ; clk_in_top ; 3.673 ; 3.673 ; Rise       ; clk_in_top      ;
+;  A_in_top[14] ; clk_in_top ; 3.885 ; 3.885 ; Rise       ; clk_in_top      ;
+;  A_in_top[15] ; clk_in_top ; 3.467 ; 3.467 ; Rise       ; clk_in_top      ;
+;  A_in_top[16] ; clk_in_top ; 3.611 ; 3.611 ; Rise       ; clk_in_top      ;
+;  A_in_top[17] ; clk_in_top ; 3.438 ; 3.438 ; Rise       ; clk_in_top      ;
+;  A_in_top[18] ; clk_in_top ; 3.628 ; 3.628 ; Rise       ; clk_in_top      ;
+;  A_in_top[19] ; clk_in_top ; 3.408 ; 3.408 ; Rise       ; clk_in_top      ;
+;  A_in_top[20] ; clk_in_top ; 4.161 ; 4.161 ; Rise       ; clk_in_top      ;
+;  A_in_top[21] ; clk_in_top ; 3.440 ; 3.440 ; Rise       ; clk_in_top      ;
+;  A_in_top[22] ; clk_in_top ; 3.603 ; 3.603 ; Rise       ; clk_in_top      ;
+;  A_in_top[23] ; clk_in_top ; 3.860 ; 3.860 ; Rise       ; clk_in_top      ;
+;  A_in_top[24] ; clk_in_top ; 3.638 ; 3.638 ; Rise       ; clk_in_top      ;
+;  A_in_top[25] ; clk_in_top ; 3.457 ; 3.457 ; Rise       ; clk_in_top      ;
+;  A_in_top[26] ; clk_in_top ; 3.467 ; 3.467 ; Rise       ; clk_in_top      ;
+;  A_in_top[27] ; clk_in_top ; 3.749 ; 3.749 ; Rise       ; clk_in_top      ;
+;  A_in_top[28] ; clk_in_top ; 3.771 ; 3.771 ; Rise       ; clk_in_top      ;
+;  A_in_top[29] ; clk_in_top ; 3.105 ; 3.105 ; Rise       ; clk_in_top      ;
+;  A_in_top[30] ; clk_in_top ; 3.761 ; 3.761 ; Rise       ; clk_in_top      ;
+;  A_in_top[31] ; clk_in_top ; 3.175 ; 3.175 ; Rise       ; clk_in_top      ;
+;  A_in_top[32] ; clk_in_top ; 3.987 ; 3.987 ; Rise       ; clk_in_top      ;
+;  A_in_top[33] ; clk_in_top ; 3.428 ; 3.428 ; Rise       ; clk_in_top      ;
+;  A_in_top[34] ; clk_in_top ; 3.956 ; 3.956 ; Rise       ; clk_in_top      ;
+;  A_in_top[35] ; clk_in_top ; 3.836 ; 3.836 ; Rise       ; clk_in_top      ;
+;  A_in_top[36] ; clk_in_top ; 3.721 ; 3.721 ; Rise       ; clk_in_top      ;
+;  A_in_top[37] ; clk_in_top ; 3.844 ; 3.844 ; Rise       ; clk_in_top      ;
+;  A_in_top[38] ; clk_in_top ; 3.637 ; 3.637 ; Rise       ; clk_in_top      ;
+;  A_in_top[39] ; clk_in_top ; 3.516 ; 3.516 ; Rise       ; clk_in_top      ;
+;  A_in_top[40] ; clk_in_top ; 3.634 ; 3.634 ; Rise       ; clk_in_top      ;
+;  A_in_top[41] ; clk_in_top ; 3.607 ; 3.607 ; Rise       ; clk_in_top      ;
+;  A_in_top[42] ; clk_in_top ; 3.652 ; 3.652 ; Rise       ; clk_in_top      ;
+;  A_in_top[43] ; clk_in_top ; 3.089 ; 3.089 ; Rise       ; clk_in_top      ;
+;  A_in_top[44] ; clk_in_top ; 3.957 ; 3.957 ; Rise       ; clk_in_top      ;
+;  A_in_top[45] ; clk_in_top ; 3.810 ; 3.810 ; Rise       ; clk_in_top      ;
+;  A_in_top[46] ; clk_in_top ; 3.727 ; 3.727 ; Rise       ; clk_in_top      ;
+;  A_in_top[47] ; clk_in_top ; 3.636 ; 3.636 ; Rise       ; clk_in_top      ;
+;  A_in_top[48] ; clk_in_top ; 4.181 ; 4.181 ; Rise       ; clk_in_top      ;
+;  A_in_top[49] ; clk_in_top ; 3.465 ; 3.465 ; Rise       ; clk_in_top      ;
+;  A_in_top[50] ; clk_in_top ; 4.133 ; 4.133 ; Rise       ; clk_in_top      ;
+;  A_in_top[51] ; clk_in_top ; 3.119 ; 3.119 ; Rise       ; clk_in_top      ;
+;  A_in_top[52] ; clk_in_top ; 3.905 ; 3.905 ; Rise       ; clk_in_top      ;
+;  A_in_top[53] ; clk_in_top ; 3.603 ; 3.603 ; Rise       ; clk_in_top      ;
+;  A_in_top[54] ; clk_in_top ; 3.689 ; 3.689 ; Rise       ; clk_in_top      ;
+;  A_in_top[55] ; clk_in_top ; 3.567 ; 3.567 ; Rise       ; clk_in_top      ;
+;  A_in_top[56] ; clk_in_top ; 3.942 ; 3.942 ; Rise       ; clk_in_top      ;
+;  A_in_top[57] ; clk_in_top ; 4.067 ; 4.067 ; Rise       ; clk_in_top      ;
+;  A_in_top[58] ; clk_in_top ; 4.182 ; 4.182 ; Rise       ; clk_in_top      ;
+;  A_in_top[59] ; clk_in_top ; 3.619 ; 3.619 ; Rise       ; clk_in_top      ;
+;  A_in_top[60] ; clk_in_top ; 3.681 ; 3.681 ; Rise       ; clk_in_top      ;
+;  A_in_top[61] ; clk_in_top ; 3.637 ; 3.637 ; Rise       ; clk_in_top      ;
+;  A_in_top[62] ; clk_in_top ; 3.920 ; 3.920 ; Rise       ; clk_in_top      ;
+;  A_in_top[63] ; clk_in_top ; 3.796 ; 3.796 ; Rise       ; clk_in_top      ;
+; start_in_top  ; clk_in_top ; 5.027 ; 5.027 ; Rise       ; clk_in_top      ;
++---------------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------+
+; Hold Times                                                                  ;
++---------------+------------+--------+--------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++---------------+------------+--------+--------+------------+-----------------+
+; A_in_top[*]   ; clk_in_top ; -2.841 ; -2.841 ; Rise       ; clk_in_top      ;
+;  A_in_top[0]  ; clk_in_top ; -3.666 ; -3.666 ; Rise       ; clk_in_top      ;
+;  A_in_top[1]  ; clk_in_top ; -2.841 ; -2.841 ; Rise       ; clk_in_top      ;
+;  A_in_top[2]  ; clk_in_top ; -3.366 ; -3.366 ; Rise       ; clk_in_top      ;
+;  A_in_top[3]  ; clk_in_top ; -3.530 ; -3.530 ; Rise       ; clk_in_top      ;
+;  A_in_top[4]  ; clk_in_top ; -3.509 ; -3.509 ; Rise       ; clk_in_top      ;
+;  A_in_top[5]  ; clk_in_top ; -3.433 ; -3.433 ; Rise       ; clk_in_top      ;
+;  A_in_top[6]  ; clk_in_top ; -3.659 ; -3.659 ; Rise       ; clk_in_top      ;
+;  A_in_top[7]  ; clk_in_top ; -3.588 ; -3.588 ; Rise       ; clk_in_top      ;
+;  A_in_top[8]  ; clk_in_top ; -3.325 ; -3.325 ; Rise       ; clk_in_top      ;
+;  A_in_top[9]  ; clk_in_top ; -3.604 ; -3.604 ; Rise       ; clk_in_top      ;
+;  A_in_top[10] ; clk_in_top ; -3.677 ; -3.677 ; Rise       ; clk_in_top      ;
+;  A_in_top[11] ; clk_in_top ; -3.461 ; -3.461 ; Rise       ; clk_in_top      ;
+;  A_in_top[12] ; clk_in_top ; -3.895 ; -3.895 ; Rise       ; clk_in_top      ;
+;  A_in_top[13] ; clk_in_top ; -3.425 ; -3.425 ; Rise       ; clk_in_top      ;
+;  A_in_top[14] ; clk_in_top ; -3.637 ; -3.637 ; Rise       ; clk_in_top      ;
+;  A_in_top[15] ; clk_in_top ; -3.219 ; -3.219 ; Rise       ; clk_in_top      ;
+;  A_in_top[16] ; clk_in_top ; -3.363 ; -3.363 ; Rise       ; clk_in_top      ;
+;  A_in_top[17] ; clk_in_top ; -3.190 ; -3.190 ; Rise       ; clk_in_top      ;
+;  A_in_top[18] ; clk_in_top ; -3.380 ; -3.380 ; Rise       ; clk_in_top      ;
+;  A_in_top[19] ; clk_in_top ; -3.160 ; -3.160 ; Rise       ; clk_in_top      ;
+;  A_in_top[20] ; clk_in_top ; -3.913 ; -3.913 ; Rise       ; clk_in_top      ;
+;  A_in_top[21] ; clk_in_top ; -3.192 ; -3.192 ; Rise       ; clk_in_top      ;
+;  A_in_top[22] ; clk_in_top ; -3.355 ; -3.355 ; Rise       ; clk_in_top      ;
+;  A_in_top[23] ; clk_in_top ; -3.612 ; -3.612 ; Rise       ; clk_in_top      ;
+;  A_in_top[24] ; clk_in_top ; -3.390 ; -3.390 ; Rise       ; clk_in_top      ;
+;  A_in_top[25] ; clk_in_top ; -3.209 ; -3.209 ; Rise       ; clk_in_top      ;
+;  A_in_top[26] ; clk_in_top ; -3.219 ; -3.219 ; Rise       ; clk_in_top      ;
+;  A_in_top[27] ; clk_in_top ; -3.501 ; -3.501 ; Rise       ; clk_in_top      ;
+;  A_in_top[28] ; clk_in_top ; -3.523 ; -3.523 ; Rise       ; clk_in_top      ;
+;  A_in_top[29] ; clk_in_top ; -2.857 ; -2.857 ; Rise       ; clk_in_top      ;
+;  A_in_top[30] ; clk_in_top ; -3.513 ; -3.513 ; Rise       ; clk_in_top      ;
+;  A_in_top[31] ; clk_in_top ; -2.927 ; -2.927 ; Rise       ; clk_in_top      ;
+;  A_in_top[32] ; clk_in_top ; -3.739 ; -3.739 ; Rise       ; clk_in_top      ;
+;  A_in_top[33] ; clk_in_top ; -3.180 ; -3.180 ; Rise       ; clk_in_top      ;
+;  A_in_top[34] ; clk_in_top ; -3.708 ; -3.708 ; Rise       ; clk_in_top      ;
+;  A_in_top[35] ; clk_in_top ; -3.588 ; -3.588 ; Rise       ; clk_in_top      ;
+;  A_in_top[36] ; clk_in_top ; -3.473 ; -3.473 ; Rise       ; clk_in_top      ;
+;  A_in_top[37] ; clk_in_top ; -3.596 ; -3.596 ; Rise       ; clk_in_top      ;
+;  A_in_top[38] ; clk_in_top ; -3.389 ; -3.389 ; Rise       ; clk_in_top      ;
+;  A_in_top[39] ; clk_in_top ; -3.268 ; -3.268 ; Rise       ; clk_in_top      ;
+;  A_in_top[40] ; clk_in_top ; -3.386 ; -3.386 ; Rise       ; clk_in_top      ;
+;  A_in_top[41] ; clk_in_top ; -3.359 ; -3.359 ; Rise       ; clk_in_top      ;
+;  A_in_top[42] ; clk_in_top ; -3.404 ; -3.404 ; Rise       ; clk_in_top      ;
+;  A_in_top[43] ; clk_in_top ; -2.841 ; -2.841 ; Rise       ; clk_in_top      ;
+;  A_in_top[44] ; clk_in_top ; -3.709 ; -3.709 ; Rise       ; clk_in_top      ;
+;  A_in_top[45] ; clk_in_top ; -3.562 ; -3.562 ; Rise       ; clk_in_top      ;
+;  A_in_top[46] ; clk_in_top ; -3.479 ; -3.479 ; Rise       ; clk_in_top      ;
+;  A_in_top[47] ; clk_in_top ; -3.388 ; -3.388 ; Rise       ; clk_in_top      ;
+;  A_in_top[48] ; clk_in_top ; -3.933 ; -3.933 ; Rise       ; clk_in_top      ;
+;  A_in_top[49] ; clk_in_top ; -3.217 ; -3.217 ; Rise       ; clk_in_top      ;
+;  A_in_top[50] ; clk_in_top ; -3.885 ; -3.885 ; Rise       ; clk_in_top      ;
+;  A_in_top[51] ; clk_in_top ; -2.871 ; -2.871 ; Rise       ; clk_in_top      ;
+;  A_in_top[52] ; clk_in_top ; -3.657 ; -3.657 ; Rise       ; clk_in_top      ;
+;  A_in_top[53] ; clk_in_top ; -3.355 ; -3.355 ; Rise       ; clk_in_top      ;
+;  A_in_top[54] ; clk_in_top ; -3.441 ; -3.441 ; Rise       ; clk_in_top      ;
+;  A_in_top[55] ; clk_in_top ; -3.319 ; -3.319 ; Rise       ; clk_in_top      ;
+;  A_in_top[56] ; clk_in_top ; -3.694 ; -3.694 ; Rise       ; clk_in_top      ;
+;  A_in_top[57] ; clk_in_top ; -3.819 ; -3.819 ; Rise       ; clk_in_top      ;
+;  A_in_top[58] ; clk_in_top ; -3.934 ; -3.934 ; Rise       ; clk_in_top      ;
+;  A_in_top[59] ; clk_in_top ; -3.371 ; -3.371 ; Rise       ; clk_in_top      ;
+;  A_in_top[60] ; clk_in_top ; -3.433 ; -3.433 ; Rise       ; clk_in_top      ;
+;  A_in_top[61] ; clk_in_top ; -3.389 ; -3.389 ; Rise       ; clk_in_top      ;
+;  A_in_top[62] ; clk_in_top ; -3.672 ; -3.672 ; Rise       ; clk_in_top      ;
+;  A_in_top[63] ; clk_in_top ; -3.548 ; -3.548 ; Rise       ; clk_in_top      ;
+; start_in_top  ; clk_in_top ; -3.949 ; -3.949 ; Rise       ; clk_in_top      ;
++---------------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------------+
+; Clock to Output Times                                                             ;
++-----------------------+------------+-------+-------+------------+-----------------+
+; Data Port             ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------------------+------------+-------+-------+------------+-----------------+
+; done_out_top          ; clk_in_top ; 7.493 ; 7.493 ; Rise       ; clk_in_top      ;
+; resultat_out_top[*]   ; clk_in_top ; 9.567 ; 9.567 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[0]  ; clk_in_top ; 9.353 ; 9.353 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[1]  ; clk_in_top ; 9.098 ; 9.098 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[2]  ; clk_in_top ; 9.381 ; 9.381 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[3]  ; clk_in_top ; 8.753 ; 8.753 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[4]  ; clk_in_top ; 9.391 ; 9.391 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[5]  ; clk_in_top ; 9.083 ; 9.083 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[6]  ; clk_in_top ; 8.835 ; 8.835 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[7]  ; clk_in_top ; 9.013 ; 9.013 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[8]  ; clk_in_top ; 8.982 ; 8.982 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[9]  ; clk_in_top ; 9.540 ; 9.540 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[10] ; clk_in_top ; 9.418 ; 9.418 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[11] ; clk_in_top ; 9.567 ; 9.567 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[12] ; clk_in_top ; 8.848 ; 8.848 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[13] ; clk_in_top ; 8.983 ; 8.983 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[14] ; clk_in_top ; 9.036 ; 9.036 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[15] ; clk_in_top ; 8.809 ; 8.809 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[16] ; clk_in_top ; 8.786 ; 8.786 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[17] ; clk_in_top ; 9.269 ; 9.269 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[18] ; clk_in_top ; 9.004 ; 9.004 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[19] ; clk_in_top ; 8.984 ; 8.984 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[20] ; clk_in_top ; 8.959 ; 8.959 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[21] ; clk_in_top ; 8.978 ; 8.978 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[22] ; clk_in_top ; 9.243 ; 9.243 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[23] ; clk_in_top ; 8.618 ; 8.618 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[24] ; clk_in_top ; 8.381 ; 8.381 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[25] ; clk_in_top ; 8.485 ; 8.485 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[26] ; clk_in_top ; 9.183 ; 9.183 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[27] ; clk_in_top ; 9.230 ; 9.230 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[28] ; clk_in_top ; 8.823 ; 8.823 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[29] ; clk_in_top ; 8.681 ; 8.681 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[30] ; clk_in_top ; 8.444 ; 8.444 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[31] ; clk_in_top ; 8.138 ; 8.138 ; Rise       ; clk_in_top      ;
++-----------------------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                     ;
++-----------------------+------------+-------+-------+------------+-----------------+
+; Data Port             ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------------------+------------+-------+-------+------------+-----------------+
+; done_out_top          ; clk_in_top ; 7.493 ; 7.493 ; Rise       ; clk_in_top      ;
+; resultat_out_top[*]   ; clk_in_top ; 7.617 ; 7.617 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[0]  ; clk_in_top ; 8.787 ; 8.787 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[1]  ; clk_in_top ; 8.860 ; 8.860 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[2]  ; clk_in_top ; 8.846 ; 8.846 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[3]  ; clk_in_top ; 8.519 ; 8.519 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[4]  ; clk_in_top ; 8.482 ; 8.482 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[5]  ; clk_in_top ; 8.486 ; 8.486 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[6]  ; clk_in_top ; 8.798 ; 8.798 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[7]  ; clk_in_top ; 8.772 ; 8.772 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[8]  ; clk_in_top ; 8.866 ; 8.866 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[9]  ; clk_in_top ; 9.304 ; 9.304 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[10] ; clk_in_top ; 9.053 ; 9.053 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[11] ; clk_in_top ; 9.004 ; 9.004 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[12] ; clk_in_top ; 8.805 ; 8.805 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[13] ; clk_in_top ; 8.571 ; 8.571 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[14] ; clk_in_top ; 8.638 ; 8.638 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[15] ; clk_in_top ; 8.473 ; 8.473 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[16] ; clk_in_top ; 8.445 ; 8.445 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[17] ; clk_in_top ; 8.960 ; 8.960 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[18] ; clk_in_top ; 8.629 ; 8.629 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[19] ; clk_in_top ; 8.476 ; 8.476 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[20] ; clk_in_top ; 8.731 ; 8.731 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[21] ; clk_in_top ; 8.477 ; 8.477 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[22] ; clk_in_top ; 9.030 ; 9.030 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[23] ; clk_in_top ; 8.329 ; 8.329 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[24] ; clk_in_top ; 7.617 ; 7.617 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[25] ; clk_in_top ; 8.132 ; 8.132 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[26] ; clk_in_top ; 8.178 ; 8.178 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[27] ; clk_in_top ; 8.980 ; 8.980 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[28] ; clk_in_top ; 8.522 ; 8.522 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[29] ; clk_in_top ; 8.643 ; 8.643 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[30] ; clk_in_top ; 8.079 ; 8.079 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[31] ; clk_in_top ; 7.963 ; 7.963 ; Rise       ; clk_in_top      ;
++-----------------------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------+
+; Fast Model Setup Summary            ;
++------------+--------+---------------+
+; Clock      ; Slack  ; End Point TNS ;
++------------+--------+---------------+
+; clk_in_top ; -1.634 ; -67.753       ;
++------------+--------+---------------+
+
+
++------------------------------------+
+; Fast Model Hold Summary            ;
++------------+-------+---------------+
+; Clock      ; Slack ; End Point TNS ;
++------------+-------+---------------+
+; clk_in_top ; 0.215 ; 0.000         ;
++------------+-------+---------------+
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Fast Model Minimum Pulse Width Summary ;
++------------+--------+------------------+
+; Clock      ; Slack  ; End Point TNS    ;
++------------+--------+------------------+
+; clk_in_top ; -1.380 ; -139.380         ;
++------------+--------+------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'clk_in_top'                                                                                                       ;
++--------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                 ; To Node                   ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+; -1.634 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.666      ;
+; -1.631 ; regZ:regZ_inst|Z_next[0]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.663      ;
+; -1.616 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.648      ;
+; -1.604 ; regD:regD_inst|D_next[62] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.636      ;
+; -1.601 ; regR:regR_inst|R_next[33] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.633      ;
+; -1.589 ; regD:regD_inst|D_next[62] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.621      ;
+; -1.575 ; regZ:regZ_inst|Z_next[1]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.607      ;
+; -1.560 ; regZ:regZ_inst|Z_next[1]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.592      ;
+; -1.531 ; regD:regD_inst|D_next[63] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.563      ;
+; -1.516 ; regD:regD_inst|D_next[63] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.548      ;
+; -1.495 ; regZ:regZ_inst|Z_next[11] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 2.525      ;
+; -1.493 ; regR:regR_inst|R_next[0]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 2.531      ;
+; -1.490 ; regR:regR_inst|R_next[0]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 2.528      ;
+; -1.480 ; regZ:regZ_inst|Z_next[11] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 2.510      ;
+; -1.476 ; regZ:regZ_inst|Z_next[9]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 2.506      ;
+; -1.472 ; regR:regR_inst|R_next[1]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 2.510      ;
+; -1.469 ; regR:regR_inst|R_next[1]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 2.507      ;
+; -1.461 ; regZ:regZ_inst|Z_next[9]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 2.491      ;
+; -1.426 ; regZ:regZ_inst|Z_next[2]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.458      ;
+; -1.423 ; regR:regR_inst|R_next[2]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 2.461      ;
+; -1.420 ; regR:regR_inst|R_next[2]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 2.458      ;
+; -1.411 ; regZ:regZ_inst|Z_next[2]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.443      ;
+; -1.403 ; regR:regR_inst|R_next[3]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 2.441      ;
+; -1.400 ; regR:regR_inst|R_next[3]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 2.438      ;
+; -1.395 ; regZ:regZ_inst|Z_next[3]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.427      ;
+; -1.394 ; regR:regR_inst|R_next[6]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 2.432      ;
+; -1.391 ; regR:regR_inst|R_next[6]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 2.429      ;
+; -1.380 ; regZ:regZ_inst|Z_next[3]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.412      ;
+; -1.374 ; regZ:regZ_inst|Z_next[8]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 2.404      ;
+; -1.366 ; regR:regR_inst|R_next[4]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 2.404      ;
+; -1.363 ; regR:regR_inst|R_next[4]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 2.401      ;
+; -1.359 ; regZ:regZ_inst|Z_next[8]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 2.389      ;
+; -1.356 ; regZ:regZ_inst|Z_next[5]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.388      ;
+; -1.356 ; regZ:regZ_inst|Z_next[4]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.388      ;
+; -1.353 ; regZ:regZ_inst|Z_next[5]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.385      ;
+; -1.341 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.368      ;
+; -1.341 ; regZ:regZ_inst|Z_next[4]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.373      ;
+; -1.329 ; regZ:regZ_inst|Z_next[7]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 2.359      ;
+; -1.326 ; regZ:regZ_inst|Z_next[7]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 2.356      ;
+; -1.318 ; regR:regR_inst|R_next[5]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 2.356      ;
+; -1.315 ; regR:regR_inst|R_next[5]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.006      ; 2.353      ;
+; -1.281 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[31] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.308      ;
+; -1.277 ; regR:regR_inst|R_next[18] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 2.307      ;
+; -1.269 ; regZ:regZ_inst|Z_next[6]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.301      ;
+; -1.269 ; regD:regD_inst|D_next[62] ; regR:regR_inst|R_next[31] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.296      ;
+; -1.262 ; regR:regR_inst|R_next[18] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 2.292      ;
+; -1.254 ; regZ:regZ_inst|Z_next[6]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.000      ; 2.286      ;
+; -1.253 ; regD:regD_inst|D_next[62] ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.280      ;
+; -1.240 ; regZ:regZ_inst|Z_next[1]  ; regR:regR_inst|R_next[31] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.267      ;
+; -1.239 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[31] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.266      ;
+; -1.239 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.266      ;
+; -1.234 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[26] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.261      ;
+; -1.228 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[27] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.255      ;
+; -1.219 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[23] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 2.247      ;
+; -1.200 ; regR:regR_inst|R_next[0]  ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.001      ; 2.233      ;
+; -1.196 ; regD:regD_inst|D_next[63] ; regR:regR_inst|R_next[31] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.223      ;
+; -1.194 ; regR:regR_inst|R_next[7]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.005      ; 2.231      ;
+; -1.191 ; regR:regR_inst|R_next[7]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.005      ; 2.228      ;
+; -1.189 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[28] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.216      ;
+; -1.179 ; regR:regR_inst|R_next[1]  ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.001      ; 2.212      ;
+; -1.177 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[29] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.204      ;
+; -1.167 ; regD:regD_inst|D_next[63] ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.194      ;
+; -1.166 ; regR:regR_inst|R_next[11] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.005      ; 2.203      ;
+; -1.163 ; regR:regR_inst|R_next[11] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.005      ; 2.200      ;
+; -1.160 ; regR:regR_inst|R_next[8]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.005      ; 2.197      ;
+; -1.160 ; regZ:regZ_inst|Z_next[11] ; regR:regR_inst|R_next[31] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.007     ; 2.185      ;
+; -1.157 ; regR:regR_inst|R_next[8]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.005      ; 2.194      ;
+; -1.146 ; regD:regD_inst|D_next[62] ; regR:regR_inst|R_next[26] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.173      ;
+; -1.141 ; regZ:regZ_inst|Z_next[9]  ; regR:regR_inst|R_next[31] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.007     ; 2.166      ;
+; -1.140 ; regD:regD_inst|D_next[62] ; regR:regR_inst|R_next[27] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.167      ;
+; -1.134 ; regR:regR_inst|R_next[9]  ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.005      ; 2.171      ;
+; -1.133 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[9]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.160      ;
+; -1.132 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[26] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.159      ;
+; -1.131 ; regR:regR_inst|R_next[9]  ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.005      ; 2.168      ;
+; -1.131 ; regD:regD_inst|D_next[62] ; regR:regR_inst|R_next[23] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 2.159      ;
+; -1.131 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[29] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.158      ;
+; -1.130 ; regR:regR_inst|R_next[2]  ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.001      ; 2.163      ;
+; -1.126 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[27] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.153      ;
+; -1.123 ; regR:regR_inst|R_next[12] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.004      ; 2.159      ;
+; -1.120 ; regR:regR_inst|R_next[12] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.004      ; 2.156      ;
+; -1.119 ; regD:regD_inst|D_next[62] ; regR:regR_inst|R_next[29] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.146      ;
+; -1.117 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[23] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 2.145      ;
+; -1.110 ; regR:regR_inst|R_next[3]  ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.001      ; 2.143      ;
+; -1.101 ; regR:regR_inst|R_next[6]  ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.001      ; 2.134      ;
+; -1.101 ; regD:regD_inst|D_next[62] ; regR:regR_inst|R_next[28] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.128      ;
+; -1.098 ; regR:regR_inst|R_next[0]  ; regR:regR_inst|R_next[31] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.001      ; 2.131      ;
+; -1.094 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[21] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.004     ; 2.122      ;
+; -1.094 ; regZ:regZ_inst|Z_next[10] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 2.124      ;
+; -1.093 ; regR:regR_inst|R_next[0]  ; regR:regR_inst|R_next[26] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.001      ; 2.126      ;
+; -1.091 ; regZ:regZ_inst|Z_next[2]  ; regR:regR_inst|R_next[31] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.118      ;
+; -1.090 ; regZ:regZ_inst|Z_next[1]  ; regR:regR_inst|R_next[29] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.117      ;
+; -1.088 ; regR:regR_inst|R_next[10] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.005      ; 2.125      ;
+; -1.087 ; regR:regR_inst|R_next[0]  ; regR:regR_inst|R_next[27] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.001      ; 2.120      ;
+; -1.087 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[28] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.114      ;
+; -1.085 ; regR:regR_inst|R_next[10] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.005      ; 2.122      ;
+; -1.083 ; regZ:regZ_inst|Z_next[0]  ; regR:regR_inst|R_next[25] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.110      ;
+; -1.083 ; regR:regR_inst|R_next[33] ; regR:regR_inst|R_next[24] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.002      ; 2.117      ;
+; -1.079 ; regR:regR_inst|R_next[13] ; regR:regR_inst|R_next[33] ; clk_in_top   ; clk_in_top  ; 1.000        ; 0.004      ; 2.115      ;
+; -1.079 ; regZ:regZ_inst|Z_next[10] ; regZ:regZ_inst|Z_next[0]  ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.002     ; 2.109      ;
+; -1.079 ; regZ:regZ_inst|Z_next[1]  ; regR:regR_inst|R_next[30] ; clk_in_top   ; clk_in_top  ; 1.000        ; -0.005     ; 2.106      ;
++--------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'clk_in_top'                                                                                                                                       ;
++-------+-------------------------------------------+-------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                 ; To Node                                   ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-------------------------------------------+-------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.215 ; control:control_inst|current_state.CALCUL ; control:control_inst|current_state.CALCUL ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; control:control_inst|current_i_count[1]   ; control:control_inst|current_i_count[1]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; control:control_inst|current_state.FIN    ; control:control_inst|current_state.FIN    ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; control:control_inst|current_state.INIT   ; control:control_inst|current_state.INIT   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; regR:regR_inst|R_next[33]                 ; regR:regR_inst|R_next[33]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.367      ;
+; 0.240 ; regD:regD_inst|D_next[4]                  ; regD:regD_inst|D_next[6]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.392      ;
+; 0.241 ; regD:regD_inst|D_next[16]                 ; regD:regD_inst|D_next[18]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.393      ;
+; 0.241 ; regD:regD_inst|D_next[20]                 ; regD:regD_inst|D_next[22]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.393      ;
+; 0.241 ; regD:regD_inst|D_next[22]                 ; regD:regD_inst|D_next[24]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.393      ;
+; 0.242 ; regD:regD_inst|D_next[0]                  ; regD:regD_inst|D_next[2]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.394      ;
+; 0.242 ; regD:regD_inst|D_next[12]                 ; regD:regD_inst|D_next[14]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.394      ;
+; 0.242 ; regD:regD_inst|D_next[5]                  ; regD:regD_inst|D_next[7]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.394      ;
+; 0.242 ; regD:regD_inst|D_next[7]                  ; regD:regD_inst|D_next[9]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.394      ;
+; 0.243 ; regD:regD_inst|D_next[18]                 ; regD:regD_inst|D_next[20]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.395      ;
+; 0.244 ; regD:regD_inst|D_next[8]                  ; regD:regD_inst|D_next[10]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.396      ;
+; 0.250 ; regZ:regZ_inst|Z_next[27]                 ; regZ:regZ_inst|Z_next[28]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.402      ;
+; 0.251 ; regZ:regZ_inst|Z_next[24]                 ; regZ:regZ_inst|Z_next[25]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.403      ;
+; 0.289 ; regD:regD_inst|D_next[6]                  ; regD:regD_inst|D_next[8]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.441      ;
+; 0.291 ; regD:regD_inst|D_next[41]                 ; regD:regD_inst|D_next[43]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.443      ;
+; 0.293 ; regD:regD_inst|D_next[10]                 ; regD:regD_inst|D_next[12]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.445      ;
+; 0.293 ; regD:regD_inst|D_next[28]                 ; regD:regD_inst|D_next[30]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.445      ;
+; 0.294 ; regD:regD_inst|D_next[2]                  ; regD:regD_inst|D_next[4]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.446      ;
+; 0.294 ; regD:regD_inst|D_next[48]                 ; regD:regD_inst|D_next[50]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.446      ;
+; 0.331 ; regZ:regZ_inst|Z_next[3]                  ; regZ:regZ_inst|Z_next[4]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.483      ;
+; 0.332 ; regZ:regZ_inst|Z_next[0]                  ; regZ:regZ_inst|Z_next[1]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.484      ;
+; 0.334 ; regZ:regZ_inst|Z_next[25]                 ; regZ:regZ_inst|Z_next[26]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.486      ;
+; 0.337 ; regZ:regZ_inst|Z_next[9]                  ; regZ:regZ_inst|Z_next[10]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.489      ;
+; 0.338 ; regZ:regZ_inst|Z_next[11]                 ; regZ:regZ_inst|Z_next[12]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.490      ;
+; 0.338 ; regZ:regZ_inst|Z_next[15]                 ; regZ:regZ_inst|Z_next[16]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.490      ;
+; 0.339 ; regZ:regZ_inst|Z_next[17]                 ; regZ:regZ_inst|Z_next[18]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.491      ;
+; 0.339 ; regZ:regZ_inst|Z_next[19]                 ; regZ:regZ_inst|Z_next[20]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.491      ;
+; 0.340 ; regZ:regZ_inst|Z_next[14]                 ; regZ:regZ_inst|Z_next[15]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.492      ;
+; 0.340 ; regZ:regZ_inst|Z_next[28]                 ; regZ:regZ_inst|Z_next[29]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.492      ;
+; 0.348 ; regZ:regZ_inst|Z_next[29]                 ; regZ:regZ_inst|Z_next[30]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.500      ;
+; 0.358 ; regD:regD_inst|D_next[23]                 ; regD:regD_inst|D_next[25]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.510      ;
+; 0.358 ; regD:regD_inst|D_next[27]                 ; regD:regD_inst|D_next[29]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.510      ;
+; 0.359 ; regD:regD_inst|D_next[52]                 ; regD:regD_inst|D_next[54]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.511      ;
+; 0.359 ; regD:regD_inst|D_next[17]                 ; regD:regD_inst|D_next[19]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.511      ;
+; 0.359 ; regD:regD_inst|D_next[47]                 ; regD:regD_inst|D_next[49]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.511      ;
+; 0.359 ; regD:regD_inst|D_next[49]                 ; regD:regD_inst|D_next[51]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.511      ;
+; 0.360 ; regD:regD_inst|D_next[13]                 ; regD:regD_inst|D_next[15]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.512      ;
+; 0.361 ; regD:regD_inst|D_next[1]                  ; regD:regD_inst|D_next[3]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.513      ;
+; 0.361 ; regD:regD_inst|D_next[53]                 ; regD:regD_inst|D_next[55]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.513      ;
+; 0.362 ; regD:regD_inst|D_next[3]                  ; regD:regD_inst|D_next[5]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.514      ;
+; 0.362 ; regD:regD_inst|D_next[51]                 ; regD:regD_inst|D_next[53]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.514      ;
+; 0.363 ; regD:regD_inst|D_next[39]                 ; regD:regD_inst|D_next[41]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.515      ;
+; 0.364 ; regD:regD_inst|D_next[38]                 ; regD:regD_inst|D_next[40]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.516      ;
+; 0.364 ; regD:regD_inst|D_next[42]                 ; regD:regD_inst|D_next[44]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.516      ;
+; 0.364 ; regD:regD_inst|D_next[9]                  ; regD:regD_inst|D_next[11]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.516      ;
+; 0.364 ; regD:regD_inst|D_next[43]                 ; regD:regD_inst|D_next[45]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.516      ;
+; 0.364 ; regD:regD_inst|D_next[55]                 ; regD:regD_inst|D_next[57]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.516      ;
+; 0.365 ; regD:regD_inst|D_next[50]                 ; regD:regD_inst|D_next[52]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.517      ;
+; 0.365 ; regD:regD_inst|D_next[58]                 ; regD:regD_inst|D_next[60]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.517      ;
+; 0.365 ; regD:regD_inst|D_next[29]                 ; regD:regD_inst|D_next[31]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.517      ;
+; 0.365 ; regD:regD_inst|D_next[35]                 ; regD:regD_inst|D_next[37]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.517      ;
+; 0.366 ; regD:regD_inst|D_next[36]                 ; regD:regD_inst|D_next[38]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.518      ;
+; 0.366 ; regD:regD_inst|D_next[44]                 ; regD:regD_inst|D_next[46]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.518      ;
+; 0.366 ; regD:regD_inst|D_next[37]                 ; regD:regD_inst|D_next[39]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.518      ;
+; 0.366 ; regD:regD_inst|D_next[45]                 ; regD:regD_inst|D_next[47]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.518      ;
+; 0.367 ; regD:regD_inst|D_next[32]                 ; regD:regD_inst|D_next[34]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.519      ;
+; 0.367 ; regD:regD_inst|D_next[34]                 ; regD:regD_inst|D_next[36]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.519      ;
+; 0.368 ; regD:regD_inst|D_next[14]                 ; regD:regD_inst|D_next[16]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.520      ;
+; 0.368 ; regD:regD_inst|D_next[11]                 ; regD:regD_inst|D_next[13]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.520      ;
+; 0.369 ; regD:regD_inst|D_next[46]                 ; regD:regD_inst|D_next[48]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.521      ;
+; 0.370 ; regD:regD_inst|D_next[24]                 ; regD:regD_inst|D_next[26]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.522      ;
+; 0.370 ; regD:regD_inst|D_next[26]                 ; regD:regD_inst|D_next[28]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.522      ;
+; 0.370 ; regD:regD_inst|D_next[19]                 ; regD:regD_inst|D_next[21]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.522      ;
+; 0.370 ; regD:regD_inst|D_next[21]                 ; regD:regD_inst|D_next[23]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.522      ;
+; 0.370 ; regD:regD_inst|D_next[25]                 ; regD:regD_inst|D_next[27]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.522      ;
+; 0.370 ; control:control_inst|current_state.INIT   ; control:control_inst|current_state.FIN    ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.522      ;
+; 0.371 ; regD:regD_inst|D_next[15]                 ; regD:regD_inst|D_next[17]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.523      ;
+; 0.374 ; regD:regD_inst|D_next[40]                 ; regD:regD_inst|D_next[42]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.526      ;
+; 0.375 ; regD:regD_inst|D_next[54]                 ; regD:regD_inst|D_next[56]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.527      ;
+; 0.375 ; regD:regD_inst|D_next[56]                 ; regD:regD_inst|D_next[58]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.527      ;
+; 0.375 ; regD:regD_inst|D_next[57]                 ; regD:regD_inst|D_next[59]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.527      ;
+; 0.377 ; regD:regD_inst|D_next[33]                 ; regD:regD_inst|D_next[35]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.529      ;
+; 0.377 ; regD:regD_inst|D_next[59]                 ; regD:regD_inst|D_next[61]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.529      ;
+; 0.378 ; control:control_inst|current_i_count[1]   ; control:control_inst|current_i_count[2]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.530      ;
+; 0.383 ; control:control_inst|current_i_count[1]   ; control:control_inst|current_i_count[4]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.535      ;
+; 0.385 ; control:control_inst|current_i_count[1]   ; control:control_inst|current_i_count[0]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.537      ;
+; 0.385 ; control:control_inst|current_i_count[1]   ; control:control_inst|current_i_count[5]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.537      ;
+; 0.388 ; control:control_inst|current_i_count[1]   ; control:control_inst|current_i_count[3]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.540      ;
+; 0.427 ; regZ:regZ_inst|Z_next[13]                 ; regZ:regZ_inst|Z_next[14]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.579      ;
+; 0.429 ; regZ:regZ_inst|Z_next[8]                  ; regZ:regZ_inst|Z_next[9]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.581      ;
+; 0.430 ; regZ:regZ_inst|Z_next[21]                 ; regZ:regZ_inst|Z_next[22]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.582      ;
+; 0.437 ; regZ:regZ_inst|Z_next[5]                  ; regZ:regZ_inst|Z_next[6]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.589      ;
+; 0.456 ; control:control_inst|current_i_count[5]   ; control:control_inst|current_i_count[3]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.608      ;
+; 0.465 ; control:control_inst|current_i_count[5]   ; control:control_inst|current_i_count[0]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.617      ;
+; 0.465 ; control:control_inst|current_i_count[5]   ; control:control_inst|current_i_count[5]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.617      ;
+; 0.466 ; control:control_inst|current_i_count[5]   ; control:control_inst|current_i_count[4]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.618      ;
+; 0.468 ; control:control_inst|current_i_count[5]   ; control:control_inst|current_i_count[2]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.620      ;
+; 0.482 ; control:control_inst|current_i_count[3]   ; control:control_inst|current_i_count[3]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.634      ;
+; 0.491 ; control:control_inst|current_i_count[3]   ; control:control_inst|current_i_count[0]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.643      ;
+; 0.491 ; control:control_inst|current_i_count[3]   ; control:control_inst|current_i_count[5]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.643      ;
+; 0.492 ; control:control_inst|current_i_count[3]   ; control:control_inst|current_i_count[4]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.644      ;
+; 0.494 ; control:control_inst|current_i_count[3]   ; control:control_inst|current_i_count[2]   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.646      ;
+; 0.524 ; control:control_inst|current_state.FIN    ; control:control_inst|current_state.CALCUL ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.676      ;
+; 0.524 ; control:control_inst|current_state.FIN    ; control:control_inst|current_state.INIT   ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.676      ;
+; 0.525 ; regZ:regZ_inst|Z_next[23]                 ; regZ:regZ_inst|Z_next[24]                 ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.677      ;
+; 0.525 ; regR:regR_inst|R_next[4]                  ; regR:regR_inst|R_next[6]                  ; clk_in_top   ; clk_in_top  ; 0.000        ; 0.000      ; 0.677      ;
++-------+-------------------------------------------+-------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'clk_in_top'                                                                                    ;
++--------+--------------+----------------+------------------+------------+------------+-------------------------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock      ; Clock Edge ; Target                                    ;
++--------+--------------+----------------+------------------+------------+------------+-------------------------------------------+
+; -1.380 ; 1.000        ; 2.380          ; Port Rate        ; clk_in_top ; Rise       ; clk_in_top                                ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_i_count[0]   ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_i_count[0]   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_i_count[1]   ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_i_count[1]   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_i_count[2]   ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_i_count[2]   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_i_count[3]   ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_i_count[3]   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_i_count[4]   ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_i_count[4]   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_i_count[5]   ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_i_count[5]   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_state.CALCUL ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_state.CALCUL ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_state.FIN    ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_state.FIN    ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; control:control_inst|current_state.INIT   ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; control:control_inst|current_state.INIT   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[0]                  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[0]                  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[10]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[10]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[11]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[11]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[12]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[12]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[13]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[13]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[14]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[14]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[15]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[15]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[16]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[16]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[17]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[17]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[18]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[18]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[19]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[19]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[1]                  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[1]                  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[20]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[20]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[21]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[21]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[22]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[22]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[23]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[23]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[24]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[24]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[25]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[25]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[26]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[26]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[27]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[27]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[28]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[28]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[29]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[29]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[2]                  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[2]                  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[30]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[30]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[31]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[31]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[32]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[32]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[33]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[33]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[34]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[34]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[35]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[35]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[36]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[36]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[37]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[37]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[38]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[38]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[39]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[39]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[3]                  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[3]                  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[40]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[40]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[41]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[41]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[42]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[42]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[43]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[43]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[44]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[44]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[45]                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk_in_top ; Rise       ; regD:regD_inst|D_next[45]                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk_in_top ; Rise       ; regD:regD_inst|D_next[46]                 ;
++--------+--------------+----------------+------------------+------------+------------+-------------------------------------------+
+
+
++---------------------------------------------------------------------------+
+; Setup Times                                                               ;
++---------------+------------+-------+-------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++---------------+------------+-------+-------+------------+-----------------+
+; A_in_top[*]   ; clk_in_top ; 1.854 ; 1.854 ; Rise       ; clk_in_top      ;
+;  A_in_top[0]  ; clk_in_top ; 1.766 ; 1.766 ; Rise       ; clk_in_top      ;
+;  A_in_top[1]  ; clk_in_top ; 1.446 ; 1.446 ; Rise       ; clk_in_top      ;
+;  A_in_top[2]  ; clk_in_top ; 1.619 ; 1.619 ; Rise       ; clk_in_top      ;
+;  A_in_top[3]  ; clk_in_top ; 1.668 ; 1.668 ; Rise       ; clk_in_top      ;
+;  A_in_top[4]  ; clk_in_top ; 1.687 ; 1.687 ; Rise       ; clk_in_top      ;
+;  A_in_top[5]  ; clk_in_top ; 1.665 ; 1.665 ; Rise       ; clk_in_top      ;
+;  A_in_top[6]  ; clk_in_top ; 1.731 ; 1.731 ; Rise       ; clk_in_top      ;
+;  A_in_top[7]  ; clk_in_top ; 1.710 ; 1.710 ; Rise       ; clk_in_top      ;
+;  A_in_top[8]  ; clk_in_top ; 1.631 ; 1.631 ; Rise       ; clk_in_top      ;
+;  A_in_top[9]  ; clk_in_top ; 1.733 ; 1.733 ; Rise       ; clk_in_top      ;
+;  A_in_top[10] ; clk_in_top ; 1.752 ; 1.752 ; Rise       ; clk_in_top      ;
+;  A_in_top[11] ; clk_in_top ; 1.639 ; 1.639 ; Rise       ; clk_in_top      ;
+;  A_in_top[12] ; clk_in_top ; 1.854 ; 1.854 ; Rise       ; clk_in_top      ;
+;  A_in_top[13] ; clk_in_top ; 1.659 ; 1.659 ; Rise       ; clk_in_top      ;
+;  A_in_top[14] ; clk_in_top ; 1.737 ; 1.737 ; Rise       ; clk_in_top      ;
+;  A_in_top[15] ; clk_in_top ; 1.614 ; 1.614 ; Rise       ; clk_in_top      ;
+;  A_in_top[16] ; clk_in_top ; 1.614 ; 1.614 ; Rise       ; clk_in_top      ;
+;  A_in_top[17] ; clk_in_top ; 1.589 ; 1.589 ; Rise       ; clk_in_top      ;
+;  A_in_top[18] ; clk_in_top ; 1.628 ; 1.628 ; Rise       ; clk_in_top      ;
+;  A_in_top[19] ; clk_in_top ; 1.560 ; 1.560 ; Rise       ; clk_in_top      ;
+;  A_in_top[20] ; clk_in_top ; 1.820 ; 1.820 ; Rise       ; clk_in_top      ;
+;  A_in_top[21] ; clk_in_top ; 1.590 ; 1.590 ; Rise       ; clk_in_top      ;
+;  A_in_top[22] ; clk_in_top ; 1.609 ; 1.609 ; Rise       ; clk_in_top      ;
+;  A_in_top[23] ; clk_in_top ; 1.750 ; 1.750 ; Rise       ; clk_in_top      ;
+;  A_in_top[24] ; clk_in_top ; 1.639 ; 1.639 ; Rise       ; clk_in_top      ;
+;  A_in_top[25] ; clk_in_top ; 1.601 ; 1.601 ; Rise       ; clk_in_top      ;
+;  A_in_top[26] ; clk_in_top ; 1.574 ; 1.574 ; Rise       ; clk_in_top      ;
+;  A_in_top[27] ; clk_in_top ; 1.676 ; 1.676 ; Rise       ; clk_in_top      ;
+;  A_in_top[28] ; clk_in_top ; 1.694 ; 1.694 ; Rise       ; clk_in_top      ;
+;  A_in_top[29] ; clk_in_top ; 1.463 ; 1.463 ; Rise       ; clk_in_top      ;
+;  A_in_top[30] ; clk_in_top ; 1.689 ; 1.689 ; Rise       ; clk_in_top      ;
+;  A_in_top[31] ; clk_in_top ; 1.482 ; 1.482 ; Rise       ; clk_in_top      ;
+;  A_in_top[32] ; clk_in_top ; 1.819 ; 1.819 ; Rise       ; clk_in_top      ;
+;  A_in_top[33] ; clk_in_top ; 1.575 ; 1.575 ; Rise       ; clk_in_top      ;
+;  A_in_top[34] ; clk_in_top ; 1.770 ; 1.770 ; Rise       ; clk_in_top      ;
+;  A_in_top[35] ; clk_in_top ; 1.719 ; 1.719 ; Rise       ; clk_in_top      ;
+;  A_in_top[36] ; clk_in_top ; 1.700 ; 1.700 ; Rise       ; clk_in_top      ;
+;  A_in_top[37] ; clk_in_top ; 1.731 ; 1.731 ; Rise       ; clk_in_top      ;
+;  A_in_top[38] ; clk_in_top ; 1.634 ; 1.634 ; Rise       ; clk_in_top      ;
+;  A_in_top[39] ; clk_in_top ; 1.608 ; 1.608 ; Rise       ; clk_in_top      ;
+;  A_in_top[40] ; clk_in_top ; 1.631 ; 1.631 ; Rise       ; clk_in_top      ;
+;  A_in_top[41] ; clk_in_top ; 1.656 ; 1.656 ; Rise       ; clk_in_top      ;
+;  A_in_top[42] ; clk_in_top ; 1.642 ; 1.642 ; Rise       ; clk_in_top      ;
+;  A_in_top[43] ; clk_in_top ; 1.444 ; 1.444 ; Rise       ; clk_in_top      ;
+;  A_in_top[44] ; clk_in_top ; 1.774 ; 1.774 ; Rise       ; clk_in_top      ;
+;  A_in_top[45] ; clk_in_top ; 1.703 ; 1.703 ; Rise       ; clk_in_top      ;
+;  A_in_top[46] ; clk_in_top ; 1.704 ; 1.704 ; Rise       ; clk_in_top      ;
+;  A_in_top[47] ; clk_in_top ; 1.679 ; 1.679 ; Rise       ; clk_in_top      ;
+;  A_in_top[48] ; clk_in_top ; 1.843 ; 1.843 ; Rise       ; clk_in_top      ;
+;  A_in_top[49] ; clk_in_top ; 1.605 ; 1.605 ; Rise       ; clk_in_top      ;
+;  A_in_top[50] ; clk_in_top ; 1.821 ; 1.821 ; Rise       ; clk_in_top      ;
+;  A_in_top[51] ; clk_in_top ; 1.473 ; 1.473 ; Rise       ; clk_in_top      ;
+;  A_in_top[52] ; clk_in_top ; 1.732 ; 1.732 ; Rise       ; clk_in_top      ;
+;  A_in_top[53] ; clk_in_top ; 1.651 ; 1.651 ; Rise       ; clk_in_top      ;
+;  A_in_top[54] ; clk_in_top ; 1.693 ; 1.693 ; Rise       ; clk_in_top      ;
+;  A_in_top[55] ; clk_in_top ; 1.649 ; 1.649 ; Rise       ; clk_in_top      ;
+;  A_in_top[56] ; clk_in_top ; 1.764 ; 1.764 ; Rise       ; clk_in_top      ;
+;  A_in_top[57] ; clk_in_top ; 1.804 ; 1.804 ; Rise       ; clk_in_top      ;
+;  A_in_top[58] ; clk_in_top ; 1.842 ; 1.842 ; Rise       ; clk_in_top      ;
+;  A_in_top[59] ; clk_in_top ; 1.667 ; 1.667 ; Rise       ; clk_in_top      ;
+;  A_in_top[60] ; clk_in_top ; 1.661 ; 1.661 ; Rise       ; clk_in_top      ;
+;  A_in_top[61] ; clk_in_top ; 1.682 ; 1.682 ; Rise       ; clk_in_top      ;
+;  A_in_top[62] ; clk_in_top ; 1.760 ; 1.760 ; Rise       ; clk_in_top      ;
+;  A_in_top[63] ; clk_in_top ; 1.718 ; 1.718 ; Rise       ; clk_in_top      ;
+; start_in_top  ; clk_in_top ; 2.183 ; 2.183 ; Rise       ; clk_in_top      ;
++---------------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------+
+; Hold Times                                                                  ;
++---------------+------------+--------+--------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++---------------+------------+--------+--------+------------+-----------------+
+; A_in_top[*]   ; clk_in_top ; -1.324 ; -1.324 ; Rise       ; clk_in_top      ;
+;  A_in_top[0]  ; clk_in_top ; -1.646 ; -1.646 ; Rise       ; clk_in_top      ;
+;  A_in_top[1]  ; clk_in_top ; -1.326 ; -1.326 ; Rise       ; clk_in_top      ;
+;  A_in_top[2]  ; clk_in_top ; -1.499 ; -1.499 ; Rise       ; clk_in_top      ;
+;  A_in_top[3]  ; clk_in_top ; -1.548 ; -1.548 ; Rise       ; clk_in_top      ;
+;  A_in_top[4]  ; clk_in_top ; -1.567 ; -1.567 ; Rise       ; clk_in_top      ;
+;  A_in_top[5]  ; clk_in_top ; -1.545 ; -1.545 ; Rise       ; clk_in_top      ;
+;  A_in_top[6]  ; clk_in_top ; -1.611 ; -1.611 ; Rise       ; clk_in_top      ;
+;  A_in_top[7]  ; clk_in_top ; -1.590 ; -1.590 ; Rise       ; clk_in_top      ;
+;  A_in_top[8]  ; clk_in_top ; -1.511 ; -1.511 ; Rise       ; clk_in_top      ;
+;  A_in_top[9]  ; clk_in_top ; -1.613 ; -1.613 ; Rise       ; clk_in_top      ;
+;  A_in_top[10] ; clk_in_top ; -1.632 ; -1.632 ; Rise       ; clk_in_top      ;
+;  A_in_top[11] ; clk_in_top ; -1.519 ; -1.519 ; Rise       ; clk_in_top      ;
+;  A_in_top[12] ; clk_in_top ; -1.734 ; -1.734 ; Rise       ; clk_in_top      ;
+;  A_in_top[13] ; clk_in_top ; -1.539 ; -1.539 ; Rise       ; clk_in_top      ;
+;  A_in_top[14] ; clk_in_top ; -1.617 ; -1.617 ; Rise       ; clk_in_top      ;
+;  A_in_top[15] ; clk_in_top ; -1.494 ; -1.494 ; Rise       ; clk_in_top      ;
+;  A_in_top[16] ; clk_in_top ; -1.494 ; -1.494 ; Rise       ; clk_in_top      ;
+;  A_in_top[17] ; clk_in_top ; -1.469 ; -1.469 ; Rise       ; clk_in_top      ;
+;  A_in_top[18] ; clk_in_top ; -1.508 ; -1.508 ; Rise       ; clk_in_top      ;
+;  A_in_top[19] ; clk_in_top ; -1.440 ; -1.440 ; Rise       ; clk_in_top      ;
+;  A_in_top[20] ; clk_in_top ; -1.700 ; -1.700 ; Rise       ; clk_in_top      ;
+;  A_in_top[21] ; clk_in_top ; -1.470 ; -1.470 ; Rise       ; clk_in_top      ;
+;  A_in_top[22] ; clk_in_top ; -1.489 ; -1.489 ; Rise       ; clk_in_top      ;
+;  A_in_top[23] ; clk_in_top ; -1.630 ; -1.630 ; Rise       ; clk_in_top      ;
+;  A_in_top[24] ; clk_in_top ; -1.519 ; -1.519 ; Rise       ; clk_in_top      ;
+;  A_in_top[25] ; clk_in_top ; -1.481 ; -1.481 ; Rise       ; clk_in_top      ;
+;  A_in_top[26] ; clk_in_top ; -1.454 ; -1.454 ; Rise       ; clk_in_top      ;
+;  A_in_top[27] ; clk_in_top ; -1.556 ; -1.556 ; Rise       ; clk_in_top      ;
+;  A_in_top[28] ; clk_in_top ; -1.574 ; -1.574 ; Rise       ; clk_in_top      ;
+;  A_in_top[29] ; clk_in_top ; -1.343 ; -1.343 ; Rise       ; clk_in_top      ;
+;  A_in_top[30] ; clk_in_top ; -1.569 ; -1.569 ; Rise       ; clk_in_top      ;
+;  A_in_top[31] ; clk_in_top ; -1.362 ; -1.362 ; Rise       ; clk_in_top      ;
+;  A_in_top[32] ; clk_in_top ; -1.699 ; -1.699 ; Rise       ; clk_in_top      ;
+;  A_in_top[33] ; clk_in_top ; -1.455 ; -1.455 ; Rise       ; clk_in_top      ;
+;  A_in_top[34] ; clk_in_top ; -1.650 ; -1.650 ; Rise       ; clk_in_top      ;
+;  A_in_top[35] ; clk_in_top ; -1.599 ; -1.599 ; Rise       ; clk_in_top      ;
+;  A_in_top[36] ; clk_in_top ; -1.580 ; -1.580 ; Rise       ; clk_in_top      ;
+;  A_in_top[37] ; clk_in_top ; -1.611 ; -1.611 ; Rise       ; clk_in_top      ;
+;  A_in_top[38] ; clk_in_top ; -1.514 ; -1.514 ; Rise       ; clk_in_top      ;
+;  A_in_top[39] ; clk_in_top ; -1.488 ; -1.488 ; Rise       ; clk_in_top      ;
+;  A_in_top[40] ; clk_in_top ; -1.511 ; -1.511 ; Rise       ; clk_in_top      ;
+;  A_in_top[41] ; clk_in_top ; -1.536 ; -1.536 ; Rise       ; clk_in_top      ;
+;  A_in_top[42] ; clk_in_top ; -1.522 ; -1.522 ; Rise       ; clk_in_top      ;
+;  A_in_top[43] ; clk_in_top ; -1.324 ; -1.324 ; Rise       ; clk_in_top      ;
+;  A_in_top[44] ; clk_in_top ; -1.654 ; -1.654 ; Rise       ; clk_in_top      ;
+;  A_in_top[45] ; clk_in_top ; -1.583 ; -1.583 ; Rise       ; clk_in_top      ;
+;  A_in_top[46] ; clk_in_top ; -1.584 ; -1.584 ; Rise       ; clk_in_top      ;
+;  A_in_top[47] ; clk_in_top ; -1.559 ; -1.559 ; Rise       ; clk_in_top      ;
+;  A_in_top[48] ; clk_in_top ; -1.723 ; -1.723 ; Rise       ; clk_in_top      ;
+;  A_in_top[49] ; clk_in_top ; -1.485 ; -1.485 ; Rise       ; clk_in_top      ;
+;  A_in_top[50] ; clk_in_top ; -1.701 ; -1.701 ; Rise       ; clk_in_top      ;
+;  A_in_top[51] ; clk_in_top ; -1.353 ; -1.353 ; Rise       ; clk_in_top      ;
+;  A_in_top[52] ; clk_in_top ; -1.612 ; -1.612 ; Rise       ; clk_in_top      ;
+;  A_in_top[53] ; clk_in_top ; -1.531 ; -1.531 ; Rise       ; clk_in_top      ;
+;  A_in_top[54] ; clk_in_top ; -1.573 ; -1.573 ; Rise       ; clk_in_top      ;
+;  A_in_top[55] ; clk_in_top ; -1.529 ; -1.529 ; Rise       ; clk_in_top      ;
+;  A_in_top[56] ; clk_in_top ; -1.644 ; -1.644 ; Rise       ; clk_in_top      ;
+;  A_in_top[57] ; clk_in_top ; -1.684 ; -1.684 ; Rise       ; clk_in_top      ;
+;  A_in_top[58] ; clk_in_top ; -1.722 ; -1.722 ; Rise       ; clk_in_top      ;
+;  A_in_top[59] ; clk_in_top ; -1.547 ; -1.547 ; Rise       ; clk_in_top      ;
+;  A_in_top[60] ; clk_in_top ; -1.541 ; -1.541 ; Rise       ; clk_in_top      ;
+;  A_in_top[61] ; clk_in_top ; -1.562 ; -1.562 ; Rise       ; clk_in_top      ;
+;  A_in_top[62] ; clk_in_top ; -1.640 ; -1.640 ; Rise       ; clk_in_top      ;
+;  A_in_top[63] ; clk_in_top ; -1.598 ; -1.598 ; Rise       ; clk_in_top      ;
+; start_in_top  ; clk_in_top ; -1.768 ; -1.768 ; Rise       ; clk_in_top      ;
++---------------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------------+
+; Clock to Output Times                                                             ;
++-----------------------+------------+-------+-------+------------+-----------------+
+; Data Port             ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------------------+------------+-------+-------+------------+-----------------+
+; done_out_top          ; clk_in_top ; 3.967 ; 3.967 ; Rise       ; clk_in_top      ;
+; resultat_out_top[*]   ; clk_in_top ; 4.782 ; 4.782 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[0]  ; clk_in_top ; 4.737 ; 4.737 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[1]  ; clk_in_top ; 4.562 ; 4.562 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[2]  ; clk_in_top ; 4.769 ; 4.769 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[3]  ; clk_in_top ; 4.421 ; 4.421 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[4]  ; clk_in_top ; 4.766 ; 4.766 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[5]  ; clk_in_top ; 4.554 ; 4.554 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[6]  ; clk_in_top ; 4.462 ; 4.462 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[7]  ; clk_in_top ; 4.552 ; 4.552 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[8]  ; clk_in_top ; 4.517 ; 4.517 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[9]  ; clk_in_top ; 4.741 ; 4.741 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[10] ; clk_in_top ; 4.735 ; 4.735 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[11] ; clk_in_top ; 4.782 ; 4.782 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[12] ; clk_in_top ; 4.504 ; 4.504 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[13] ; clk_in_top ; 4.513 ; 4.513 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[14] ; clk_in_top ; 4.552 ; 4.552 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[15] ; clk_in_top ; 4.478 ; 4.478 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[16] ; clk_in_top ; 4.473 ; 4.473 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[17] ; clk_in_top ; 4.653 ; 4.653 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[18] ; clk_in_top ; 4.535 ; 4.535 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[19] ; clk_in_top ; 4.530 ; 4.530 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[20] ; clk_in_top ; 4.519 ; 4.519 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[21] ; clk_in_top ; 4.541 ; 4.541 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[22] ; clk_in_top ; 4.722 ; 4.722 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[23] ; clk_in_top ; 4.391 ; 4.391 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[24] ; clk_in_top ; 4.297 ; 4.297 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[25] ; clk_in_top ; 4.333 ; 4.333 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[26] ; clk_in_top ; 4.590 ; 4.590 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[27] ; clk_in_top ; 4.637 ; 4.637 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[28] ; clk_in_top ; 4.480 ; 4.480 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[29] ; clk_in_top ; 4.368 ; 4.368 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[30] ; clk_in_top ; 4.292 ; 4.292 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[31] ; clk_in_top ; 4.187 ; 4.187 ; Rise       ; clk_in_top      ;
++-----------------------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                     ;
++-----------------------+------------+-------+-------+------------+-----------------+
+; Data Port             ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------------------+------------+-------+-------+------------+-----------------+
+; done_out_top          ; clk_in_top ; 3.967 ; 3.967 ; Rise       ; clk_in_top      ;
+; resultat_out_top[*]   ; clk_in_top ; 4.043 ; 4.043 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[0]  ; clk_in_top ; 4.520 ; 4.520 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[1]  ; clk_in_top ; 4.478 ; 4.478 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[2]  ; clk_in_top ; 4.570 ; 4.570 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[3]  ; clk_in_top ; 4.339 ; 4.339 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[4]  ; clk_in_top ; 4.410 ; 4.410 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[5]  ; clk_in_top ; 4.323 ; 4.323 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[6]  ; clk_in_top ; 4.447 ; 4.447 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[7]  ; clk_in_top ; 4.434 ; 4.434 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[8]  ; clk_in_top ; 4.480 ; 4.480 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[9]  ; clk_in_top ; 4.662 ; 4.662 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[10] ; clk_in_top ; 4.565 ; 4.565 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[11] ; clk_in_top ; 4.553 ; 4.553 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[12] ; clk_in_top ; 4.444 ; 4.444 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[13] ; clk_in_top ; 4.377 ; 4.377 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[14] ; clk_in_top ; 4.405 ; 4.405 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[15] ; clk_in_top ; 4.312 ; 4.312 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[16] ; clk_in_top ; 4.299 ; 4.299 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[17] ; clk_in_top ; 4.525 ; 4.525 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[18] ; clk_in_top ; 4.404 ; 4.404 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[19] ; clk_in_top ; 4.313 ; 4.313 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[20] ; clk_in_top ; 4.403 ; 4.403 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[21] ; clk_in_top ; 4.324 ; 4.324 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[22] ; clk_in_top ; 4.614 ; 4.614 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[23] ; clk_in_top ; 4.258 ; 4.258 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[24] ; clk_in_top ; 4.043 ; 4.043 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[25] ; clk_in_top ; 4.221 ; 4.221 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[26] ; clk_in_top ; 4.246 ; 4.246 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[27] ; clk_in_top ; 4.540 ; 4.540 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[28] ; clk_in_top ; 4.344 ; 4.344 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[29] ; clk_in_top ; 4.355 ; 4.355 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[30] ; clk_in_top ; 4.176 ; 4.176 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[31] ; clk_in_top ; 4.131 ; 4.131 ; Rise       ; clk_in_top      ;
++-----------------------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                            ;
++------------------+----------+-------+----------+---------+---------------------+
+; Clock            ; Setup    ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+----------+-------+----------+---------+---------------------+
+; Worst-case Slack ; -5.420   ; 0.215 ; N/A      ; N/A     ; -1.631              ;
+;  clk_in_top      ; -5.420   ; 0.215 ; N/A      ; N/A     ; -1.631              ;
+; Design-wide TNS  ; -361.967 ; 0.0   ; 0.0      ; 0.0     ; -170.267            ;
+;  clk_in_top      ; -361.967 ; 0.000 ; N/A      ; N/A     ; -170.267            ;
++------------------+----------+-------+----------+---------+---------------------+
+
+
++---------------------------------------------------------------------------+
+; Setup Times                                                               ;
++---------------+------------+-------+-------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++---------------+------------+-------+-------+------------+-----------------+
+; A_in_top[*]   ; clk_in_top ; 4.182 ; 4.182 ; Rise       ; clk_in_top      ;
+;  A_in_top[0]  ; clk_in_top ; 3.914 ; 3.914 ; Rise       ; clk_in_top      ;
+;  A_in_top[1]  ; clk_in_top ; 3.089 ; 3.089 ; Rise       ; clk_in_top      ;
+;  A_in_top[2]  ; clk_in_top ; 3.614 ; 3.614 ; Rise       ; clk_in_top      ;
+;  A_in_top[3]  ; clk_in_top ; 3.778 ; 3.778 ; Rise       ; clk_in_top      ;
+;  A_in_top[4]  ; clk_in_top ; 3.757 ; 3.757 ; Rise       ; clk_in_top      ;
+;  A_in_top[5]  ; clk_in_top ; 3.681 ; 3.681 ; Rise       ; clk_in_top      ;
+;  A_in_top[6]  ; clk_in_top ; 3.907 ; 3.907 ; Rise       ; clk_in_top      ;
+;  A_in_top[7]  ; clk_in_top ; 3.836 ; 3.836 ; Rise       ; clk_in_top      ;
+;  A_in_top[8]  ; clk_in_top ; 3.573 ; 3.573 ; Rise       ; clk_in_top      ;
+;  A_in_top[9]  ; clk_in_top ; 3.852 ; 3.852 ; Rise       ; clk_in_top      ;
+;  A_in_top[10] ; clk_in_top ; 3.925 ; 3.925 ; Rise       ; clk_in_top      ;
+;  A_in_top[11] ; clk_in_top ; 3.709 ; 3.709 ; Rise       ; clk_in_top      ;
+;  A_in_top[12] ; clk_in_top ; 4.143 ; 4.143 ; Rise       ; clk_in_top      ;
+;  A_in_top[13] ; clk_in_top ; 3.673 ; 3.673 ; Rise       ; clk_in_top      ;
+;  A_in_top[14] ; clk_in_top ; 3.885 ; 3.885 ; Rise       ; clk_in_top      ;
+;  A_in_top[15] ; clk_in_top ; 3.467 ; 3.467 ; Rise       ; clk_in_top      ;
+;  A_in_top[16] ; clk_in_top ; 3.611 ; 3.611 ; Rise       ; clk_in_top      ;
+;  A_in_top[17] ; clk_in_top ; 3.438 ; 3.438 ; Rise       ; clk_in_top      ;
+;  A_in_top[18] ; clk_in_top ; 3.628 ; 3.628 ; Rise       ; clk_in_top      ;
+;  A_in_top[19] ; clk_in_top ; 3.408 ; 3.408 ; Rise       ; clk_in_top      ;
+;  A_in_top[20] ; clk_in_top ; 4.161 ; 4.161 ; Rise       ; clk_in_top      ;
+;  A_in_top[21] ; clk_in_top ; 3.440 ; 3.440 ; Rise       ; clk_in_top      ;
+;  A_in_top[22] ; clk_in_top ; 3.603 ; 3.603 ; Rise       ; clk_in_top      ;
+;  A_in_top[23] ; clk_in_top ; 3.860 ; 3.860 ; Rise       ; clk_in_top      ;
+;  A_in_top[24] ; clk_in_top ; 3.638 ; 3.638 ; Rise       ; clk_in_top      ;
+;  A_in_top[25] ; clk_in_top ; 3.457 ; 3.457 ; Rise       ; clk_in_top      ;
+;  A_in_top[26] ; clk_in_top ; 3.467 ; 3.467 ; Rise       ; clk_in_top      ;
+;  A_in_top[27] ; clk_in_top ; 3.749 ; 3.749 ; Rise       ; clk_in_top      ;
+;  A_in_top[28] ; clk_in_top ; 3.771 ; 3.771 ; Rise       ; clk_in_top      ;
+;  A_in_top[29] ; clk_in_top ; 3.105 ; 3.105 ; Rise       ; clk_in_top      ;
+;  A_in_top[30] ; clk_in_top ; 3.761 ; 3.761 ; Rise       ; clk_in_top      ;
+;  A_in_top[31] ; clk_in_top ; 3.175 ; 3.175 ; Rise       ; clk_in_top      ;
+;  A_in_top[32] ; clk_in_top ; 3.987 ; 3.987 ; Rise       ; clk_in_top      ;
+;  A_in_top[33] ; clk_in_top ; 3.428 ; 3.428 ; Rise       ; clk_in_top      ;
+;  A_in_top[34] ; clk_in_top ; 3.956 ; 3.956 ; Rise       ; clk_in_top      ;
+;  A_in_top[35] ; clk_in_top ; 3.836 ; 3.836 ; Rise       ; clk_in_top      ;
+;  A_in_top[36] ; clk_in_top ; 3.721 ; 3.721 ; Rise       ; clk_in_top      ;
+;  A_in_top[37] ; clk_in_top ; 3.844 ; 3.844 ; Rise       ; clk_in_top      ;
+;  A_in_top[38] ; clk_in_top ; 3.637 ; 3.637 ; Rise       ; clk_in_top      ;
+;  A_in_top[39] ; clk_in_top ; 3.516 ; 3.516 ; Rise       ; clk_in_top      ;
+;  A_in_top[40] ; clk_in_top ; 3.634 ; 3.634 ; Rise       ; clk_in_top      ;
+;  A_in_top[41] ; clk_in_top ; 3.607 ; 3.607 ; Rise       ; clk_in_top      ;
+;  A_in_top[42] ; clk_in_top ; 3.652 ; 3.652 ; Rise       ; clk_in_top      ;
+;  A_in_top[43] ; clk_in_top ; 3.089 ; 3.089 ; Rise       ; clk_in_top      ;
+;  A_in_top[44] ; clk_in_top ; 3.957 ; 3.957 ; Rise       ; clk_in_top      ;
+;  A_in_top[45] ; clk_in_top ; 3.810 ; 3.810 ; Rise       ; clk_in_top      ;
+;  A_in_top[46] ; clk_in_top ; 3.727 ; 3.727 ; Rise       ; clk_in_top      ;
+;  A_in_top[47] ; clk_in_top ; 3.636 ; 3.636 ; Rise       ; clk_in_top      ;
+;  A_in_top[48] ; clk_in_top ; 4.181 ; 4.181 ; Rise       ; clk_in_top      ;
+;  A_in_top[49] ; clk_in_top ; 3.465 ; 3.465 ; Rise       ; clk_in_top      ;
+;  A_in_top[50] ; clk_in_top ; 4.133 ; 4.133 ; Rise       ; clk_in_top      ;
+;  A_in_top[51] ; clk_in_top ; 3.119 ; 3.119 ; Rise       ; clk_in_top      ;
+;  A_in_top[52] ; clk_in_top ; 3.905 ; 3.905 ; Rise       ; clk_in_top      ;
+;  A_in_top[53] ; clk_in_top ; 3.603 ; 3.603 ; Rise       ; clk_in_top      ;
+;  A_in_top[54] ; clk_in_top ; 3.689 ; 3.689 ; Rise       ; clk_in_top      ;
+;  A_in_top[55] ; clk_in_top ; 3.567 ; 3.567 ; Rise       ; clk_in_top      ;
+;  A_in_top[56] ; clk_in_top ; 3.942 ; 3.942 ; Rise       ; clk_in_top      ;
+;  A_in_top[57] ; clk_in_top ; 4.067 ; 4.067 ; Rise       ; clk_in_top      ;
+;  A_in_top[58] ; clk_in_top ; 4.182 ; 4.182 ; Rise       ; clk_in_top      ;
+;  A_in_top[59] ; clk_in_top ; 3.619 ; 3.619 ; Rise       ; clk_in_top      ;
+;  A_in_top[60] ; clk_in_top ; 3.681 ; 3.681 ; Rise       ; clk_in_top      ;
+;  A_in_top[61] ; clk_in_top ; 3.637 ; 3.637 ; Rise       ; clk_in_top      ;
+;  A_in_top[62] ; clk_in_top ; 3.920 ; 3.920 ; Rise       ; clk_in_top      ;
+;  A_in_top[63] ; clk_in_top ; 3.796 ; 3.796 ; Rise       ; clk_in_top      ;
+; start_in_top  ; clk_in_top ; 5.027 ; 5.027 ; Rise       ; clk_in_top      ;
++---------------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------+
+; Hold Times                                                                  ;
++---------------+------------+--------+--------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++---------------+------------+--------+--------+------------+-----------------+
+; A_in_top[*]   ; clk_in_top ; -1.324 ; -1.324 ; Rise       ; clk_in_top      ;
+;  A_in_top[0]  ; clk_in_top ; -1.646 ; -1.646 ; Rise       ; clk_in_top      ;
+;  A_in_top[1]  ; clk_in_top ; -1.326 ; -1.326 ; Rise       ; clk_in_top      ;
+;  A_in_top[2]  ; clk_in_top ; -1.499 ; -1.499 ; Rise       ; clk_in_top      ;
+;  A_in_top[3]  ; clk_in_top ; -1.548 ; -1.548 ; Rise       ; clk_in_top      ;
+;  A_in_top[4]  ; clk_in_top ; -1.567 ; -1.567 ; Rise       ; clk_in_top      ;
+;  A_in_top[5]  ; clk_in_top ; -1.545 ; -1.545 ; Rise       ; clk_in_top      ;
+;  A_in_top[6]  ; clk_in_top ; -1.611 ; -1.611 ; Rise       ; clk_in_top      ;
+;  A_in_top[7]  ; clk_in_top ; -1.590 ; -1.590 ; Rise       ; clk_in_top      ;
+;  A_in_top[8]  ; clk_in_top ; -1.511 ; -1.511 ; Rise       ; clk_in_top      ;
+;  A_in_top[9]  ; clk_in_top ; -1.613 ; -1.613 ; Rise       ; clk_in_top      ;
+;  A_in_top[10] ; clk_in_top ; -1.632 ; -1.632 ; Rise       ; clk_in_top      ;
+;  A_in_top[11] ; clk_in_top ; -1.519 ; -1.519 ; Rise       ; clk_in_top      ;
+;  A_in_top[12] ; clk_in_top ; -1.734 ; -1.734 ; Rise       ; clk_in_top      ;
+;  A_in_top[13] ; clk_in_top ; -1.539 ; -1.539 ; Rise       ; clk_in_top      ;
+;  A_in_top[14] ; clk_in_top ; -1.617 ; -1.617 ; Rise       ; clk_in_top      ;
+;  A_in_top[15] ; clk_in_top ; -1.494 ; -1.494 ; Rise       ; clk_in_top      ;
+;  A_in_top[16] ; clk_in_top ; -1.494 ; -1.494 ; Rise       ; clk_in_top      ;
+;  A_in_top[17] ; clk_in_top ; -1.469 ; -1.469 ; Rise       ; clk_in_top      ;
+;  A_in_top[18] ; clk_in_top ; -1.508 ; -1.508 ; Rise       ; clk_in_top      ;
+;  A_in_top[19] ; clk_in_top ; -1.440 ; -1.440 ; Rise       ; clk_in_top      ;
+;  A_in_top[20] ; clk_in_top ; -1.700 ; -1.700 ; Rise       ; clk_in_top      ;
+;  A_in_top[21] ; clk_in_top ; -1.470 ; -1.470 ; Rise       ; clk_in_top      ;
+;  A_in_top[22] ; clk_in_top ; -1.489 ; -1.489 ; Rise       ; clk_in_top      ;
+;  A_in_top[23] ; clk_in_top ; -1.630 ; -1.630 ; Rise       ; clk_in_top      ;
+;  A_in_top[24] ; clk_in_top ; -1.519 ; -1.519 ; Rise       ; clk_in_top      ;
+;  A_in_top[25] ; clk_in_top ; -1.481 ; -1.481 ; Rise       ; clk_in_top      ;
+;  A_in_top[26] ; clk_in_top ; -1.454 ; -1.454 ; Rise       ; clk_in_top      ;
+;  A_in_top[27] ; clk_in_top ; -1.556 ; -1.556 ; Rise       ; clk_in_top      ;
+;  A_in_top[28] ; clk_in_top ; -1.574 ; -1.574 ; Rise       ; clk_in_top      ;
+;  A_in_top[29] ; clk_in_top ; -1.343 ; -1.343 ; Rise       ; clk_in_top      ;
+;  A_in_top[30] ; clk_in_top ; -1.569 ; -1.569 ; Rise       ; clk_in_top      ;
+;  A_in_top[31] ; clk_in_top ; -1.362 ; -1.362 ; Rise       ; clk_in_top      ;
+;  A_in_top[32] ; clk_in_top ; -1.699 ; -1.699 ; Rise       ; clk_in_top      ;
+;  A_in_top[33] ; clk_in_top ; -1.455 ; -1.455 ; Rise       ; clk_in_top      ;
+;  A_in_top[34] ; clk_in_top ; -1.650 ; -1.650 ; Rise       ; clk_in_top      ;
+;  A_in_top[35] ; clk_in_top ; -1.599 ; -1.599 ; Rise       ; clk_in_top      ;
+;  A_in_top[36] ; clk_in_top ; -1.580 ; -1.580 ; Rise       ; clk_in_top      ;
+;  A_in_top[37] ; clk_in_top ; -1.611 ; -1.611 ; Rise       ; clk_in_top      ;
+;  A_in_top[38] ; clk_in_top ; -1.514 ; -1.514 ; Rise       ; clk_in_top      ;
+;  A_in_top[39] ; clk_in_top ; -1.488 ; -1.488 ; Rise       ; clk_in_top      ;
+;  A_in_top[40] ; clk_in_top ; -1.511 ; -1.511 ; Rise       ; clk_in_top      ;
+;  A_in_top[41] ; clk_in_top ; -1.536 ; -1.536 ; Rise       ; clk_in_top      ;
+;  A_in_top[42] ; clk_in_top ; -1.522 ; -1.522 ; Rise       ; clk_in_top      ;
+;  A_in_top[43] ; clk_in_top ; -1.324 ; -1.324 ; Rise       ; clk_in_top      ;
+;  A_in_top[44] ; clk_in_top ; -1.654 ; -1.654 ; Rise       ; clk_in_top      ;
+;  A_in_top[45] ; clk_in_top ; -1.583 ; -1.583 ; Rise       ; clk_in_top      ;
+;  A_in_top[46] ; clk_in_top ; -1.584 ; -1.584 ; Rise       ; clk_in_top      ;
+;  A_in_top[47] ; clk_in_top ; -1.559 ; -1.559 ; Rise       ; clk_in_top      ;
+;  A_in_top[48] ; clk_in_top ; -1.723 ; -1.723 ; Rise       ; clk_in_top      ;
+;  A_in_top[49] ; clk_in_top ; -1.485 ; -1.485 ; Rise       ; clk_in_top      ;
+;  A_in_top[50] ; clk_in_top ; -1.701 ; -1.701 ; Rise       ; clk_in_top      ;
+;  A_in_top[51] ; clk_in_top ; -1.353 ; -1.353 ; Rise       ; clk_in_top      ;
+;  A_in_top[52] ; clk_in_top ; -1.612 ; -1.612 ; Rise       ; clk_in_top      ;
+;  A_in_top[53] ; clk_in_top ; -1.531 ; -1.531 ; Rise       ; clk_in_top      ;
+;  A_in_top[54] ; clk_in_top ; -1.573 ; -1.573 ; Rise       ; clk_in_top      ;
+;  A_in_top[55] ; clk_in_top ; -1.529 ; -1.529 ; Rise       ; clk_in_top      ;
+;  A_in_top[56] ; clk_in_top ; -1.644 ; -1.644 ; Rise       ; clk_in_top      ;
+;  A_in_top[57] ; clk_in_top ; -1.684 ; -1.684 ; Rise       ; clk_in_top      ;
+;  A_in_top[58] ; clk_in_top ; -1.722 ; -1.722 ; Rise       ; clk_in_top      ;
+;  A_in_top[59] ; clk_in_top ; -1.547 ; -1.547 ; Rise       ; clk_in_top      ;
+;  A_in_top[60] ; clk_in_top ; -1.541 ; -1.541 ; Rise       ; clk_in_top      ;
+;  A_in_top[61] ; clk_in_top ; -1.562 ; -1.562 ; Rise       ; clk_in_top      ;
+;  A_in_top[62] ; clk_in_top ; -1.640 ; -1.640 ; Rise       ; clk_in_top      ;
+;  A_in_top[63] ; clk_in_top ; -1.598 ; -1.598 ; Rise       ; clk_in_top      ;
+; start_in_top  ; clk_in_top ; -1.768 ; -1.768 ; Rise       ; clk_in_top      ;
++---------------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------------+
+; Clock to Output Times                                                             ;
++-----------------------+------------+-------+-------+------------+-----------------+
+; Data Port             ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------------------+------------+-------+-------+------------+-----------------+
+; done_out_top          ; clk_in_top ; 7.493 ; 7.493 ; Rise       ; clk_in_top      ;
+; resultat_out_top[*]   ; clk_in_top ; 9.567 ; 9.567 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[0]  ; clk_in_top ; 9.353 ; 9.353 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[1]  ; clk_in_top ; 9.098 ; 9.098 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[2]  ; clk_in_top ; 9.381 ; 9.381 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[3]  ; clk_in_top ; 8.753 ; 8.753 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[4]  ; clk_in_top ; 9.391 ; 9.391 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[5]  ; clk_in_top ; 9.083 ; 9.083 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[6]  ; clk_in_top ; 8.835 ; 8.835 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[7]  ; clk_in_top ; 9.013 ; 9.013 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[8]  ; clk_in_top ; 8.982 ; 8.982 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[9]  ; clk_in_top ; 9.540 ; 9.540 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[10] ; clk_in_top ; 9.418 ; 9.418 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[11] ; clk_in_top ; 9.567 ; 9.567 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[12] ; clk_in_top ; 8.848 ; 8.848 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[13] ; clk_in_top ; 8.983 ; 8.983 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[14] ; clk_in_top ; 9.036 ; 9.036 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[15] ; clk_in_top ; 8.809 ; 8.809 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[16] ; clk_in_top ; 8.786 ; 8.786 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[17] ; clk_in_top ; 9.269 ; 9.269 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[18] ; clk_in_top ; 9.004 ; 9.004 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[19] ; clk_in_top ; 8.984 ; 8.984 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[20] ; clk_in_top ; 8.959 ; 8.959 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[21] ; clk_in_top ; 8.978 ; 8.978 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[22] ; clk_in_top ; 9.243 ; 9.243 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[23] ; clk_in_top ; 8.618 ; 8.618 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[24] ; clk_in_top ; 8.381 ; 8.381 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[25] ; clk_in_top ; 8.485 ; 8.485 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[26] ; clk_in_top ; 9.183 ; 9.183 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[27] ; clk_in_top ; 9.230 ; 9.230 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[28] ; clk_in_top ; 8.823 ; 8.823 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[29] ; clk_in_top ; 8.681 ; 8.681 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[30] ; clk_in_top ; 8.444 ; 8.444 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[31] ; clk_in_top ; 8.138 ; 8.138 ; Rise       ; clk_in_top      ;
++-----------------------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                     ;
++-----------------------+------------+-------+-------+------------+-----------------+
+; Data Port             ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------------------+------------+-------+-------+------------+-----------------+
+; done_out_top          ; clk_in_top ; 3.967 ; 3.967 ; Rise       ; clk_in_top      ;
+; resultat_out_top[*]   ; clk_in_top ; 4.043 ; 4.043 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[0]  ; clk_in_top ; 4.520 ; 4.520 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[1]  ; clk_in_top ; 4.478 ; 4.478 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[2]  ; clk_in_top ; 4.570 ; 4.570 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[3]  ; clk_in_top ; 4.339 ; 4.339 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[4]  ; clk_in_top ; 4.410 ; 4.410 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[5]  ; clk_in_top ; 4.323 ; 4.323 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[6]  ; clk_in_top ; 4.447 ; 4.447 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[7]  ; clk_in_top ; 4.434 ; 4.434 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[8]  ; clk_in_top ; 4.480 ; 4.480 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[9]  ; clk_in_top ; 4.662 ; 4.662 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[10] ; clk_in_top ; 4.565 ; 4.565 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[11] ; clk_in_top ; 4.553 ; 4.553 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[12] ; clk_in_top ; 4.444 ; 4.444 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[13] ; clk_in_top ; 4.377 ; 4.377 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[14] ; clk_in_top ; 4.405 ; 4.405 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[15] ; clk_in_top ; 4.312 ; 4.312 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[16] ; clk_in_top ; 4.299 ; 4.299 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[17] ; clk_in_top ; 4.525 ; 4.525 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[18] ; clk_in_top ; 4.404 ; 4.404 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[19] ; clk_in_top ; 4.313 ; 4.313 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[20] ; clk_in_top ; 4.403 ; 4.403 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[21] ; clk_in_top ; 4.324 ; 4.324 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[22] ; clk_in_top ; 4.614 ; 4.614 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[23] ; clk_in_top ; 4.258 ; 4.258 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[24] ; clk_in_top ; 4.043 ; 4.043 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[25] ; clk_in_top ; 4.221 ; 4.221 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[26] ; clk_in_top ; 4.246 ; 4.246 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[27] ; clk_in_top ; 4.540 ; 4.540 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[28] ; clk_in_top ; 4.344 ; 4.344 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[29] ; clk_in_top ; 4.355 ; 4.355 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[30] ; clk_in_top ; 4.176 ; 4.176 ; Rise       ; clk_in_top      ;
+;  resultat_out_top[31] ; clk_in_top ; 4.131 ; 4.131 ; Rise       ; clk_in_top      ;
++-----------------------+------------+-------+-------+------------+-----------------+
+
+
++---------------------------------------------------------------------+
+; Setup Transfers                                                     ;
++------------+------------+----------+----------+----------+----------+
+; From Clock ; To Clock   ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+------------+----------+----------+----------+----------+
+; clk_in_top ; clk_in_top ; 2882     ; 0        ; 0        ; 0        ;
++------------+------------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++---------------------------------------------------------------------+
+; Hold Transfers                                                      ;
++------------+------------+----------+----------+----------+----------+
+; From Clock ; To Clock   ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+------------+----------+----------+----------+----------+
+; clk_in_top ; clk_in_top ; 2882     ; 0        ; 0        ; 0        ;
++------------+------------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 66    ; 66   ;
+; Unconstrained Input Port Paths  ; 205   ; 205  ;
+; Unconstrained Output Ports      ; 33    ; 33   ;
+; Unconstrained Output Port Paths ; 65    ; 65   ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Full Version
+    Info: Processing started: Mon Nov 16 15:34:27 2026
+Info: Command: quartus_sta top -c top
+Info: qsta_default_script.tcl version: #1
+Info (11104): Parallel Compilation has detected 20 hyper-threaded processors. However, the extra hyper-threaded processors will not be used by default. Parallel Compilation will use 12 of the 12 physical processors detected instead.
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'top.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name clk_in_top clk_in_top
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -5.420
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -5.420      -361.967 clk_in_top 
+Info (332146): Worst-case hold slack is 0.445
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.445         0.000 clk_in_top 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.631
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.631      -170.267 clk_in_top 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -1.634
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.634       -67.753 clk_in_top 
+Info (332146): Worst-case hold slack is 0.215
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.215         0.000 clk_in_top 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.380
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.380      -139.380 clk_in_top 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 64-Bit TimeQuest Timing Analyzer was successful. 0 errors, 3 warnings
+    Info: Peak virtual memory: 4608 megabytes
+    Info: Processing ended: Mon Nov 16 15:34:36 2026
+    Info: Elapsed time: 00:00:09
+    Info: Total CPU time (on all processors): 00:00:01
+
+

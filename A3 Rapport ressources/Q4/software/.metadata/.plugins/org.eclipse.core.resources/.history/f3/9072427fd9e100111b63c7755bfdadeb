@@ -1,0 +1,39 @@
+#include "sqrt.h"
+
+unsigned int my_sqrt(unsigned int NB) {
+    unsigned int D = NB;
+    int R = 0;
+    unsigned int Z = 0;
+
+    // Détermination automatique de n
+    unsigned int n = 0;
+    uint32_t temp = A;
+
+    while (temp != 0) {
+        n++;
+        temp >>= 2;
+    }
+
+    if (n == 0)
+        return 0;
+
+
+    for (int i = n - 1; i >= 0; i--) {
+        if (R >= 0) {
+            R = R * 4 + (D >> (2 * n - 2)) - (4 * Z + 1);
+        } else {
+            R = R * 4 + (D >> (2 * n - 2)) + (4 * Z + 3);
+        }
+
+        if (R >= 0) {
+            Z = 2 * Z + 1;
+        } else {
+            Z = 2 * Z;
+        }
+
+        D = D * 4;
+    }
+
+    return Z;
+}
+}

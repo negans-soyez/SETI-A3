@@ -1,0 +1,10 @@
+TP2 – Évaluation du calcul de racine carrée à l’aide du Nios II
+
+Q1 — Ports d’entrée/sortie. switches.c contient l’essai sur les interrupteurs et les LED. switches_validation.c ajoute l’entrée de 1 bit VALID demandée dans le sujet. La photo montre les LED 6, 4 et 0.
+Q2 — Calcul logiciel. Q2a contient monTimer.c, qui compare les lectures du timer. Q2b contient sqrtC.c, qui mesure le calcul avec appel et la capture du réglage du BSP. comparaison_avec_et_sans_appel.c reprend la variante avec et sans appel de fonction.
+Q3 — Coprocesseur. Q3a contient le C qui pilote le calculateur via quatre PIO et le VHDL correspondant. Pour Q3b, aucun essai par interruption n’a été retrouvé.
+Q4 — Instruction personnalisée. Le C appelle ALT_CI_SQRT_INSTR. Le VHDL et le Tcl déclarent l’instruction multicycle. La capture compare C, PIO et instruction dans un même essai. Les résumés Quartus portent sur les systèmes complets.
+Q5 — Composant Avalon-MM. Le C utilise les registres du composant. Le VHDL sqrt_avalon_instr instancie sqrt_instr. Les indices en mots sont 0 pour start, 4 pour l’opérande, 8 pour la racine et 12 pour done.
+
+Pour compiler, sélectionner un seul programme principal à la fois et le BSP généré depuis le .sopcinfo du projet matériel correspondant. Vérifier le nom du timer dans system.h (TIMER ou TIMER_0 selon le projet) et sélectionner le timer de mesure dans le BSP.
+Les dossiers Versions_TP contiennent les essais conservés. Le programme comparatif historique de Q4 contient une écriture erronée à l’adresse du PIO de sortie. Les programmes de mesure clarifiés pour Q3, Q4 et Q5 restent à valider sur la DE1.

@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Mon Nov 30 17:10:23 2026
+Quartus II 64-Bit Version : 13.0.1 Build 232 06/12/2013 SP 1 SJ Full Version
+Revision Name : top_nios_system
+Top-level Entity Name : top_nios_system
+Family : Cyclone II
+Total logic elements : 5,386
+    Total combinational functions : 4,340
+    Dedicated logic registers : 3,254
+Total registers : 3254
+Total pins : 208
+Total virtual pins : 0
+Total memory bits : 178,304
+Embedded Multiplier 9-bit elements : 4
+Total PLLs : 1

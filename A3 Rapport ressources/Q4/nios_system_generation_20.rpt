@@ -1,0 +1,181 @@
+Info: Starting: Create block symbol file (.bsf)
+Info: ip-generate --project-directory=C:/Users/maitbe2/Documents/A3_TP/ --output-directory=C:/Users/maitbe2/Documents/A3_TP/nios_system/ --report-file=bsf:C:/Users/maitbe2/Documents/A3_TP/nios_system.bsf --system-info=DEVICE_FAMILY="Cyclone II" --system-info=DEVICE=EP2C20F484C7 --system-info=DEVICE_SPEEDGRADE=7 --component-file=C:/Users/maitbe2/Documents/A3_TP/nios_system.qsys
+Progress: Loading A3_TP/nios_system.qsys
+Progress: Reading input file
+Progress: Adding clk_0 [clock_source 13.0]
+Progress: Parameterizing module clk_0
+Progress: Adding gene_clk [altera_up_clocks 13.0]
+Progress: Parameterizing module gene_clk
+Progress: Adding SDRAM [altera_avalon_new_sdram_controller 13.0.1.99.2]
+Progress: Parameterizing module SDRAM
+Progress: Adding SSRAM [altera_up_avalon_sram 13.0]
+Progress: Parameterizing module SSRAM
+Progress: Adding ONCHIP [altera_avalon_onchip_memory2 13.0.1.99.2]
+Progress: Parameterizing module ONCHIP
+Progress: Adding NIOS [altera_nios2_qsys 13.0]
+Progress: Parameterizing module NIOS
+Progress: Adding JTAG_UART [altera_avalon_jtag_uart 13.0.1.99.2]
+Progress: Parameterizing module JTAG_UART
+Progress: Adding sysid [altera_avalon_sysid_qsys 13.0]
+Progress: Parameterizing module sysid
+Progress: Adding SW [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SW
+Progress: Adding LEDR [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module LEDR
+Progress: Adding timer_0 [altera_avalon_timer 13.0.1.99.2]
+Progress: Parameterizing module timer_0
+Progress: Adding SQRT_A [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SQRT_A
+Progress: Adding SQRT_START [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SQRT_START
+Progress: Adding SQRT_DONE [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SQRT_DONE
+Progress: Adding SQRT_RESULT [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SQRT_RESULT
+Progress: Adding SQRT_AVALON_INSTR [sqrt_avalon_instr 1.0]
+Progress: Parameterizing module SQRT_AVALON_INSTR
+Progress: Adding SQRT_INSTR [sqrt_instr 1.0]
+Progress: Parameterizing module SQRT_INSTR
+Progress: Building connections
+Progress: Parameterizing connections
+Progress: Validating
+Progress: Done reading input file
+Info: nios_system.sysid: System ID is not assigned automatically. Edit the System ID parameter to provide a unique ID
+Info: nios_system.sysid: Time stamp will be automatically updated when this component is generated.
+Info: nios_system.SW: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: nios_system.SQRT_DONE: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: nios_system.SQRT_RESULT: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: ip-generate succeeded.
+Info: Finished: Create block symbol file (.bsf)
+Info: 
+Info: Starting: Create HDL design files for synthesis
+Info: ip-generate --project-directory=C:/Users/maitbe2/Documents/A3_TP/ --output-directory=C:/Users/maitbe2/Documents/A3_TP/nios_system/synthesis/ --file-set=QUARTUS_SYNTH --report-file=sopcinfo:C:/Users/maitbe2/Documents/A3_TP/nios_system.sopcinfo --report-file=html:C:/Users/maitbe2/Documents/A3_TP/nios_system.html --report-file=qip:C:/Users/maitbe2/Documents/A3_TP/nios_system/synthesis/nios_system.qip --report-file=cmp:C:/Users/maitbe2/Documents/A3_TP/nios_system.cmp --report-file=svd --system-info=DEVICE_FAMILY="Cyclone II" --system-info=DEVICE=EP2C20F484C7 --system-info=DEVICE_SPEEDGRADE=7 --component-file=C:/Users/maitbe2/Documents/A3_TP/nios_system.qsys --language=VHDL
+Progress: Loading A3_TP/nios_system.qsys
+Progress: Reading input file
+Progress: Adding clk_0 [clock_source 13.0]
+Progress: Parameterizing module clk_0
+Progress: Adding gene_clk [altera_up_clocks 13.0]
+Progress: Parameterizing module gene_clk
+Progress: Adding SDRAM [altera_avalon_new_sdram_controller 13.0.1.99.2]
+Progress: Parameterizing module SDRAM
+Progress: Adding SSRAM [altera_up_avalon_sram 13.0]
+Progress: Parameterizing module SSRAM
+Progress: Adding ONCHIP [altera_avalon_onchip_memory2 13.0.1.99.2]
+Progress: Parameterizing module ONCHIP
+Progress: Adding NIOS [altera_nios2_qsys 13.0]
+Progress: Parameterizing module NIOS
+Progress: Adding JTAG_UART [altera_avalon_jtag_uart 13.0.1.99.2]
+Progress: Parameterizing module JTAG_UART
+Progress: Adding sysid [altera_avalon_sysid_qsys 13.0]
+Progress: Parameterizing module sysid
+Progress: Adding SW [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SW
+Progress: Adding LEDR [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module LEDR
+Progress: Adding timer_0 [altera_avalon_timer 13.0.1.99.2]
+Progress: Parameterizing module timer_0
+Progress: Adding SQRT_A [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SQRT_A
+Progress: Adding SQRT_START [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SQRT_START
+Progress: Adding SQRT_DONE [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SQRT_DONE
+Progress: Adding SQRT_RESULT [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SQRT_RESULT
+Progress: Adding SQRT_AVALON_INSTR [sqrt_avalon_instr 1.0]
+Progress: Parameterizing module SQRT_AVALON_INSTR
+Progress: Adding SQRT_INSTR [sqrt_instr 1.0]
+Progress: Parameterizing module SQRT_INSTR
+Progress: Building connections
+Progress: Parameterizing connections
+Progress: Validating
+Progress: Done reading input file
+Info: nios_system.sysid: System ID is not assigned automatically. Edit the System ID parameter to provide a unique ID
+Info: nios_system.sysid: Time stamp will be automatically updated when this component is generated.
+Info: nios_system.SW: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: nios_system.SQRT_DONE: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: nios_system.SQRT_RESULT: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: nios_system: Generating nios_system "nios_system" for QUARTUS_SYNTH
+Info: pipeline_bridge_swap_transform: After transform: 17 modules, 58 connections
+Info: merlin_custom_instruction_transform: After transform: 20 modules, 61 connections
+Info: merlin_translator_transform: After transform: 36 modules, 117 connections
+Info: merlin_domain_transform: After transform: 69 modules, 310 connections
+Info: merlin_router_transform: After transform: 85 modules, 366 connections
+Info: merlin_traffic_limiter_transform: After transform: 87 modules, 376 connections
+Info: merlin_burst_transform: After transform: 89 modules, 384 connections
+Info: reset_adaptation_transform: After transform: 91 modules, 339 connections
+Info: merlin_network_to_switch_transform: After transform: 122 modules, 409 connections
+Info: merlin_width_transform: After transform: 126 modules, 421 connections
+Info: limiter_update_transform: After transform: 126 modules, 423 connections
+Info: merlin_mm_transform: After transform: 126 modules, 423 connections
+Info: merlin_interrupt_mapper_transform: After transform: 127 modules, 426 connections
+Warning: nios_system: "No matching role found for NIOS_custom_instruction_master_translator:ci_slave:ci_slave_result (result)"
+Warning: nios_system: "No matching role found for NIOS_custom_instruction_master_multi_xconnect:ci_slave:ci_slave_ipending (ipending)"
+Warning: nios_system: "No matching role found for NIOS_custom_instruction_master_multi_xconnect:ci_slave:ci_slave_estatus (estatus)"
+Warning: nios_system: "No matching role found for NIOS_custom_instruction_master_multi_slave_translator0:ci_master:ci_master_clken (clk_en)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Error: Generation stopped, 138 or more modules remaining
+Info: nios_system: Done nios_system" with 42 modules, 22 files, 1103445 bytes
+Error: ip-generate failed with exit code 1: 1 Error, 66 Warnings
+Info: Stopping: Create HDL design files for synthesis

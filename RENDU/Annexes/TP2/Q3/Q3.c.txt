@@ -1,0 +1,262 @@
+#include <stdio.h>
+#include <stdint.h>
+#include "system.h"
+#include "alt_types.h"
+#include "io.h"
+
+#define TAILLE 200
+#define NB_ESSAIS 100
+#define TIMEOUT 1000000
+
+/* Adresses de vos PIO */
+#define A_BASE       0x81109020
+#define START_BASE   0x81109030
+#define DONE_BASE    0x81109040
+#define RESULT_BASE  0x81109050
+
+/* Frequence du timer */
+#if defined(TIMER_FREQ)
+    #define FREQ_TIMER TIMER_FREQ
+#elif defined(TIMER_0_FREQ)
+    #define FREQ_TIMER TIMER_0_FREQ
+#else
+    #error "Verifier le nom de la frequence du timer dans system.h"
+#endif
+
+unsigned int tab_entrees[TAILLE];
+unsigned int tab_resultats[TAILLE];
+
+
+/* =========================================
+   DEMARRAGE DU TIMER
+   ========================================= */
+
+void start_cnt(void)
+{
+    IOWR(TIMER_BASE, 1, 0x8);       // STOP
+    IOWR(TIMER_BASE, 2, 0xFFFF);    // Periode basse
+    IOWR(TIMER_BASE, 3, 0xFFFF);    // Periode haute
+    IOWR(TIMER_BASE, 1, 0x6);       // START + CONT
+}
+
+
+/* =========================================
+   LECTURE DU TIMER
+   ========================================= */
+
+unsigned int val_cnt(void)
+{
+    IOWR(TIMER_BASE, 4, 0);   // Snapshot
+
+    return ((IORD(TIMER_BASE, 5) & 0xFFFF) << 16)
+           | (IORD(TIMER_BASE, 4) & 0xFFFF);
+}
+
+
+/* =========================================
+   CALCUL AVEC COPROCESSEUR
+   ========================================= */
+
+int calcul_sqrt_hardware(unsigned int A, unsigned int *resultat)
+{
+    unsigned int compteur = 0;
+
+    /* START a 0 */
+    IOWR(START_BASE, 0, 0);
+
+    /* Envoyer A */
+    IOWR(A_BASE, 0, A);
+
+    /* Lancer le calcul */
+    IOWR(START_BASE, 0, 1);
+
+    /* Attendre que l'ancien DONE soit efface */
+    while ((IORD(DONE_BASE, 0) & 1) != 0)
+    {
+        compteur++;
+
+        if (compteur >= TIMEOUT)
+            return -1;
+    }
+
+    /* Remettre START a 0 */
+    IOWR(START_BASE, 0, 0);
+
+    /* Attendre la fin du calcul */
+    compteur = 0;
+
+    while ((IORD(DONE_BASE, 0) & 1) != 1)
+    {
+        compteur++;
+
+        if (compteur >= TIMEOUT)
+            return -1;
+    }
+
+    /* Recuperer le resultat */
+    *resultat = IORD(RESULT_BASE, 0) & 0xFFFF;
+
+    return 0;
+}
+
+
+/* =========================================
+   INITIALISATION DES TABLEAUX
+   ========================================= */
+
+void init_tableaux(void)
+{
+    int i;
+
+    for (i = 0; i < TAILLE; i++)
+    {
+        tab_entrees[i] = i * i;
+        tab_resultats[i] = 0;
+    }
+}
+
+
+/* =========================================
+   TEST DU COPROCESSEUR
+   ========================================= */
+
+void test_sqrt_hardware(void)
+{
+    unsigned int valeurs[6] =
+        {0, 1, 16, 512, 10000, 39601};
+
+    unsigned int resultat;
+    int i;
+
+    printf("===== TEST COPROCESSEUR =====\n");
+
+    for (i = 0; i < 6; i++)
+    {
+        if (calcul_sqrt_hardware(valeurs[i], &resultat) != 0)
+        {
+            printf("TIMEOUT pour A = %u\n", valeurs[i]);
+            return;
+        }
+
+        printf("A = %u, sqrt = %u\n",
+               valeurs[i], resultat);
+    }
+}
+
+
+/* =========================================
+   MESURE DES PERFORMANCES
+   ========================================= */
+
+void mesure_sqrt(void)
+{
+    unsigned int c1, c2;
+    unsigned int resultat;
+    unsigned int cycles;
+    uint64_t cycles_total = 0;
+
+    unsigned int cycles_moyen;
+    unsigned int temps_moyen_us;
+    unsigned int temps_total_us;
+
+    int essai, i;
+    int erreurs = 0;
+
+    for (essai = 0; essai < NB_ESSAIS; essai++)
+    {
+        /* Remise a zero des resultats */
+        for (i = 0; i < TAILLE; i++)
+        {
+            tab_resultats[i] = 0;
+        }
+
+        /* Debut de la mesure */
+        c1 = val_cnt();
+
+        /* Calcul des 200 racines */
+        for (i = 0; i < TAILLE; i++)
+        {
+            if (calcul_sqrt_hardware(tab_entrees[i],
+                                    &resultat) != 0)
+            {
+                printf("TIMEOUT : essai %d, A = %u\n",
+                       essai, tab_entrees[i]);
+                return;
+            }
+
+            tab_resultats[i] = resultat;
+        }
+
+        /* Fin de la mesure */
+        c2 = val_cnt();
+
+        /* Le timer est decroissant */
+        cycles = c1 - c2;
+
+        cycles_total += cycles;
+
+        /* Verification hors mesure */
+        for (i = 0; i < TAILLE; i++)
+        {
+            if (tab_resultats[i] != (unsigned int)i)
+            {
+                erreurs++;
+            }
+        }
+    }
+
+    /* Nombre moyen de cycles par racine */
+    cycles_moyen =
+        cycles_total / (NB_ESSAIS * TAILLE);
+
+    /* Temps total en microsecondes */
+    temps_total_us =
+        (cycles_total * 1000000ULL) / FREQ_TIMER;
+
+    /* Temps moyen en microsecondes */
+    temps_moyen_us =
+        (cycles_total * 1000000ULL) /
+        ((uint64_t)FREQ_TIMER * NB_ESSAIS * TAILLE);
+
+    /* Affichage */
+    printf("\n===== RESULTATS QUESTION 3 =====\n");
+
+    printf("Nombre de calculs : %d\n",
+           NB_ESSAIS * TAILLE);
+
+    printf("Cycles moyens par racine : %u\n",
+           cycles_moyen);
+
+    printf("Temps total : %u us\n",
+           temps_total_us);
+
+    printf("Temps moyen par racine : %u us\n",
+           temps_moyen_us);
+
+    printf("Nombre d'erreurs : %d\n",
+           erreurs);
+
+    printf("sqrt(10000) = %u\n",
+           tab_resultats[100]);
+
+    printf("sqrt(39601) = %u\n",
+           tab_resultats[199]);
+}
+
+
+/* =========================================
+   MAIN
+   ========================================= */
+
+int main(void)
+{
+    start_cnt();
+
+    init_tableaux();
+
+    test_sqrt_hardware();
+
+    mesure_sqrt();
+
+    return 0;
+}

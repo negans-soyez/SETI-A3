@@ -1,0 +1,276 @@
+what,kind,bundleId,bundleVersion,description,time
+started,bundle,org.eclipse.jgit,1.3.0.201202151440-r,"org.eclipse.jgit",1794832490633
+started,bundle,org.eclipse.jsch.core,1.1.300.I20110514-0800,"org.eclipse.jsch.core",1794832490633
+started,bundle,org.eclipse.ltk.core.refactoring,3.5.201.r372_v20111101-0700,"org.eclipse.ltk.core.refactoring",1794832490633
+started,bundle,org.eclipse.ltk.ui.refactoring,3.6.0.v20110928-1453,"org.eclipse.ltk.ui.refactoring",1794832490633
+started,bundle,org.eclipse.mylyn.bugzilla.core,3.6.5.v20120123-0100,"org.eclipse.mylyn.bugzilla.core",1794832490633
+started,bundle,org.eclipse.mylyn.bugzilla.ui,3.6.0.v20110608-1400,"org.eclipse.mylyn.bugzilla.ui",1794832490633
+started,bundle,org.eclipse.mylyn.commons.identity,0.8.0.v20110608-1400,"org.eclipse.mylyn.commons.identity",1794832490635
+started,bundle,org.eclipse.mylyn.commons.net,3.6.0.v20110608-1400,"org.eclipse.mylyn.commons.net",1794832490635
+started,bundle,org.eclipse.mylyn.commons.ui,3.6.1.v20110720-0100,"org.eclipse.mylyn.commons.ui",1794832490635
+started,bundle,org.eclipse.mylyn.context.core,3.6.1.v20110720-0100,"org.eclipse.mylyn.context.core",1794832490635
+started,bundle,org.eclipse.mylyn.context.ui,3.6.1.v20120112-0100,"org.eclipse.mylyn.context.ui",1794832490635
+started,bundle,org.eclipse.mylyn.monitor.ui,3.6.0.v20110608-1400,"org.eclipse.mylyn.monitor.ui",1794832490635
+started,bundle,org.eclipse.mylyn.tasks.ui,3.6.5.v20120215-0100,"org.eclipse.mylyn.tasks.ui",1794832490635
+started,bundle,org.eclipse.mylyn.team.ui,3.6.1.v20110825-0100,"org.eclipse.mylyn.team.ui",1794832490635
+started,bundle,org.eclipse.search,3.7.0.v20110928-1504,"org.eclipse.search",1794832490635
+started,bundle,org.eclipse.team.core,3.6.0.I20110525-0800,"org.eclipse.team.core",1794832490635
+started,bundle,org.eclipse.team.cvs.core,3.3.400.I20110510-0800,"org.eclipse.team.cvs.core",1794832490635
+started,bundle,org.eclipse.team.cvs.ui,3.3.401.v20120126-1227,"org.eclipse.team.cvs.ui",1794832490635
+started,bundle,org.eclipse.team.ui,3.6.101.R37x_v20111109-0800,"org.eclipse.team.ui",1794832490635
+started,bundle,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui",1794832490635
+started,bundle,org.eclipse.ui.console,3.5.100.v20111007_r372,"org.eclipse.ui.console",1794832490635
+started,bundle,org.eclipse.ui.editors,3.7.0.v20110928-1504,"org.eclipse.ui.editors",1794832490635
+started,bundle,org.eclipse.ui.forms,3.5.101.v20111011-1919,"org.eclipse.ui.forms",1794832490635
+started,bundle,org.eclipse.ui.ide,3.7.0.v20110928-1505,"org.eclipse.ui.ide",1794832490635
+started,bundle,org.eclipse.ui.navigator,3.5.101.v20120106-1355,"org.eclipse.ui.navigator",1794832490635
+started,bundle,org.eclipse.ui.navigator.resources,3.4.300.v20110928-1505,"org.eclipse.ui.navigator.resources",1794832490635
+started,bundle,org.eclipse.ui.net,1.2.100.v20111208-1155,"org.eclipse.ui.net",1794832490635
+started,bundle,org.eclipse.ui.views,3.6.0.v20110928-1505,"org.eclipse.ui.views",1794832490635
+started,bundle,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"org.eclipse.ui.workbench",1794832490635
+started,bundle,org.eclipse.ui.workbench.texteditor,3.7.0.v20110928-1504,"org.eclipse.ui.workbench.texteditor",1794832490635
+started,bundle,org.eclipse.update.configurator,3.3.100.v20100512,"org.eclipse.update.configurator",1794832490635
+started,bundle,org.eclipse.update.core,3.2.500.v20110330,"org.eclipse.update.core",1794832490635
+started,bundle,org.eclipse.update.scheduler,3.2.300.v20100512,"org.eclipse.update.scheduler",1794832490635
+started,bundle,com.altera.sbtgui.integration,13.13.0.132,"com.altera.sbtgui.integration",1794832490637
+started,bundle,com.altera.sbtgui.launch,13.13.0.132,"com.altera.sbtgui.launch",1794832490637
+started,bundle,com.altera.sbtgui.project,13.13.0.132,"com.altera.sbtgui.project",1794832490637
+started,bundle,com.altera.sbtgui.ui,13.13.0.132,"com.altera.sbtgui.ui",1794832490637
+started,bundle,com.altera.systemconsole,13.13.0.132,"com.altera.systemconsole",1794832490637
+started,bundle,com.altera.systemconsole.designs.plugin,13.13.0.132,"com.altera.systemconsole.designs.plugin",1794832490637
+started,bundle,com.altera.utilities,13.13.0.132,"com.altera.utilities",1794832490637
+os,sysinfo,,,"win32",1794832490639
+arch,sysinfo,,,"x86",1794832490639
+ws,sysinfo,,,"win32",1794832490639
+locale,sysinfo,,,"fr_FR",1794832490639
+processors,sysinfo,,,"20",1794832490639
+java.runtime.name,sysinfo,,,"Java(TM) SE Runtime Environment",1794832490639
+java.runtime.version,sysinfo,,,"1.6.0_23-b05",1794832490639
+java.specification.name,sysinfo,,,"Java Platform API Specification",1794832490639
+java.specification.vendor,sysinfo,,,"Sun Microsystems Inc.",1794832490639
+java.specification.version,sysinfo,,,"1.6",1794832490639
+java.vendor,sysinfo,,,"Sun Microsystems Inc.",1794832490639
+java.version,sysinfo,,,"1.6.0_23",1794832490639
+java.vm.info,sysinfo,,,"mixed mode",1794832490639
+java.vm.name,sysinfo,,,"Java HotSpot(TM) Client VM",1794832490639
+java.vm.specification.name,sysinfo,,,"Java Virtual Machine Specification",1794832490639
+java.vm.specification.vendor,sysinfo,,,"Sun Microsystems Inc.",1794832490639
+java.vm.specification.version,sysinfo,,,"1.0",1794832490639
+java.vm.vendor,sysinfo,,,"Sun Microsystems Inc.",1794832490639
+java.vm.version,sysinfo,,,"19.0-b09",1794832490639
+started,bundle,org.eclipse.epp.usagedata.ui,1.3.1.R201106061540,"org.eclipse.epp.usagedata.ui",1794832491661
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794832492457
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794832498610
+started,bundle,org.eclipse.linuxtools.cdt.autotools.core,1.0.2.201202152032,"org.eclipse.linuxtools.cdt.autotools.core",1794832500689
+started,bundle,org.eclipse.core.variables,3.2.500.v20110928-1503,"org.eclipse.core.variables",1794832500703
+started,bundle,org.eclipse.cdt.managedbuilder.gnu.ui,8.0.2.201202111925,"org.eclipse.cdt.managedbuilder.gnu.ui",1794832500722
+started,bundle,org.eclipse.cdt.msw.build,1.0.0.201202111925,"org.eclipse.cdt.msw.build",1794832500742
+started,bundle,org.eclipse.compare.core,3.5.200.I20110208-0800,"org.eclipse.compare.core",1794832506855
+opened,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794832506871
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794832506957
+started,bundle,org.eclipse.cdt.codan.ui,2.0.1.201202111925,"org.eclipse.cdt.codan.ui",1794832507427
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833036197
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833049988
+executed,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.paste",1794833056259
+executed,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.selectAll",1794833060640
+started,bundle,org.eclipse.cdt.codan.checkers.ui,1.0.0.201202111925,"org.eclipse.cdt.codan.checkers.ui",1794833061143
+executed,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.paste",1794833062714
+started,bundle,org.eclipse.debug.ui,3.7.102.v20111129-1423_r372,"org.eclipse.debug.ui",1794833073413
+started,bundle,org.eclipse.cdt.debug.core,7.1.0.201202111925,"org.eclipse.cdt.debug.core",1794833075584
+started,bundle,org.eclipse.cdt.launch,7.0.0.201202111925,"org.eclipse.cdt.launch",1794833075584
+started,bundle,org.eclipse.cdt.debug.ui,7.1.2.201202111925,"org.eclipse.cdt.debug.ui",1794833075588
+started,bundle,com.altera.sbtgui.core,13.13.0.132,"com.altera.sbtgui.core",1794833082910
+started,bundle,com.altera.debug.cdi.gdb.plugin,13.13.0.132,"com.altera.debug.cdi.gdb.plugin",1794833086957
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833087070
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833087116
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833087125
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833089683
+opened,view,org.eclipse.ui.ide,3.7.0.v20110928-1505,"org.eclipse.ui.views.TaskList",1794833095964
+activated,view,org.eclipse.ui.ide,3.7.0.v20110928-1505,"org.eclipse.ui.views.TaskList",1794833095989
+opened,view,org.eclipse.ui.console,3.5.100.v20111007_r372,"org.eclipse.ui.console.ConsoleView",1794833096440
+activated,view,org.eclipse.ui.console,3.5.100.v20111007_r372,"org.eclipse.ui.console.ConsoleView",1794833096448
+opened,view,org.eclipse.ui.views,3.6.0.v20110928-1505,"org.eclipse.ui.views.PropertySheet",1794833097544
+activated,view,org.eclipse.ui.views,3.6.0.v20110928-1505,"org.eclipse.ui.views.PropertySheet",1794833097558
+activated,view,org.eclipse.ui.console,3.5.100.v20111007_r372,"org.eclipse.ui.console.ConsoleView",1794833098226
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833098871
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833100875
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833101961
+error,log,,,"Unable to validate connection settings.",1794833129996
+error,log,,,"Unable to validate connection settings.",1794833130002
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833130013
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833136419
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833171734
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833179896
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833194341
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833245758
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833250157
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833250220
+activated,view,org.eclipse.ui.navigator.resources,3.4.300.v20110928-1505,"org.eclipse.ui.navigator.ProjectExplorer",1794833255106
+started,bundle,org.eclipse.ui.views.properties.tabbed,3.5.200.v20110928-1505,"org.eclipse.ui.views.properties.tabbed",1794833255108
+no handler,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.findReplace",1794833270589
+no handler,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.findReplace",1794833273045
+no handler,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.findReplace",1794833283558
+no handler,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.findReplace",1794833284270
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833320173
+error,log,,,"Unable to validate connection settings.",1794833336481
+error,log,,,"Unable to validate connection settings.",1794833336489
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833336493
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833377945
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833379480
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833380655
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833383441
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833384374
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833389452
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833389864
+activated,view,org.eclipse.ui.navigator.resources,3.4.300.v20110928-1505,"org.eclipse.ui.navigator.ProjectExplorer",1794833400385
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833411598
+opened,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833417935
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833417970
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833459241
+executed,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.findReplace",1794833459256
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833460770
+executed,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.undo",1794833463593
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833487038
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833546690
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833549144
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833559308
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833568999
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833589294
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833593231
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833594487
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833595330
+executed,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.findReplace",1794833595343
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833612421
+executed,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.copy",1794833620936
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833622143
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833631063
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833634459
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833634480
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833634489
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833646329
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833647117
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833647174
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833648426
+error,log,,,"Unable to validate connection settings.",1794833659948
+error,log,,,"Unable to validate connection settings.",1794833659954
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833659960
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833672010
+activated,view,org.eclipse.ui.ide,3.7.0.v20110928-1505,"org.eclipse.ui.views.TaskList",1794833672071
+activated,view,org.eclipse.ui.ide,3.7.0.v20110928-1505,"org.eclipse.ui.views.ProblemView",1794833672704
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833678777
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833692144
+activated,view,org.eclipse.ui.ide,3.7.0.v20110928-1505,"org.eclipse.ui.views.ProblemView",1794833708583
+opened,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833708779
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833708817
+activated,view,org.eclipse.ui.ide,3.7.0.v20110928-1505,"org.eclipse.ui.views.ProblemView",1794833714891
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833715027
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833741141
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833753367
+activated,view,org.eclipse.ui.ide,3.7.0.v20110928-1505,"org.eclipse.ui.views.ProblemView",1794833753375
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833775111
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833775192
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833775455
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833802305
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833807112
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833812022
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833813950
+activated,view,org.eclipse.ui.ide,3.7.0.v20110928-1505,"org.eclipse.ui.views.ProblemView",1794833817586
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833817775
+activated,view,org.eclipse.ui.ide,3.7.0.v20110928-1505,"org.eclipse.ui.views.ProblemView",1794833833467
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833833609
+activated,view,org.eclipse.ui.ide,3.7.0.v20110928-1505,"org.eclipse.ui.views.ProblemView",1794833836203
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833836377
+activated,view,org.eclipse.ui.ide,3.7.0.v20110928-1505,"org.eclipse.ui.views.ProblemView",1794833837021
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833837344
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833848005
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833853346
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833859280
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833861216
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833866202
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833867956
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833878520
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794833880476
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833952601
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794833967098
+executed,command,,,"AUTOGEN:::org.eclipse.ui.texteditor.ruler.actions/org.eclipse.cdt.internal.ui.text.correction.CSelectRulerAction",1794833987324
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834021599
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834043698
+executed,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.selectAll",1794834045237
+executed,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.paste",1794834046347
+activated,view,org.eclipse.ui.views,3.6.0.v20110928-1505,"org.eclipse.ui.views.PropertySheet",1794834059523
+activated,view,org.eclipse.ui.console,3.5.100.v20111007_r372,"org.eclipse.ui.console.ConsoleView",1794834060355
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834062106
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834063586
+error,log,,,"Unable to validate connection settings.",1794834076839
+error,log,,,"Unable to validate connection settings.",1794834076847
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834076851
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834080968
+error,log,,,"Unable to validate connection settings.",1794834081380
+error,log,,,"Unable to validate connection settings.",1794834081386
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834081391
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834082792
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794834083183
+executed,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.undo",1794834084828
+executed,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.undo",1794834085011
+executed,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.undo",1794834085148
+executed,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.undo",1794834085342
+executed,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.undo",1794834085633
+executed,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.undo",1794834086042
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834095352
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834096577
+error,log,,,"Unable to validate connection settings.",1794834109939
+error,log,,,"Unable to validate connection settings.",1794834109943
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834109948
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834117888
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834138694
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834139867
+error,log,,,"Unable to validate connection settings.",1794834153099
+error,log,,,"Unable to validate connection settings.",1794834153103
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834153111
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834177893
+error,log,,,"Unable to validate connection settings.",1794834194942
+error,log,,,"Unable to validate connection settings.",1794834194944
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834194952
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834225941
+error,log,,,"Unable to validate connection settings.",1794834245238
+error,log,,,"Unable to validate connection settings.",1794834245244
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834245250
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834246444
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834249992
+error,log,,,"Unable to validate connection settings.",1794834263805
+error,log,,,"Unable to validate connection settings.",1794834263811
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834263817
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834273224
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834277326
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834315592
+error,log,,,"Unable to validate connection settings.",1794834328777
+error,log,,,"Unable to validate connection settings.",1794834328781
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834328789
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834340788
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834346185
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834364852
+executed,command,org.eclipse.debug.ui,3.7.102.v20111129-1423_r372,"org.eclipse.debug.ui.commands.OpenRunConfigurations",1794834364862
+opened,view,com.altera.sbtgui.launch,13.13.0.132,"com.altera.sbtgui.launch.hardware.ByteStreamConsoleView",1794834370019
+started,bundle,org.eclipse.cdt.debug.mi.ui,6.1.1.201202111925,"org.eclipse.cdt.debug.mi.ui",1794834370409
+started,bundle,org.eclipse.cdt.dsf,2.2.0.201202111925,"org.eclipse.cdt.dsf",1794834370416
+started,bundle,org.eclipse.cdt.dsf.gdb,4.0.2.201202111925,"org.eclipse.cdt.dsf.gdb",1794834370416
+started,bundle,org.eclipse.cdt.dsf.gdb.ui,2.2.1.201202111925,"org.eclipse.cdt.dsf.gdb.ui",1794834370416
+started,bundle,org.eclipse.cdt.debug.mi.core,7.1.1.201202111925,"org.eclipse.cdt.debug.mi.core",1794834370420
+error,log,,,"Failed Executing: [nios2-download, '--cable=USB-Blaster on localhost [USB-0]', --device=1, --instance=0, --stop, --sidp=0x2109048, --id=0x0, --timestamp=1793628541] return code: 134",1794834377057
+activated,view,org.eclipse.ui.ide,3.7.0.v20110928-1505,"org.eclipse.ui.views.ProblemView",1794834384081
+activated,view,org.eclipse.ui.console,3.5.100.v20111007_r372,"org.eclipse.ui.console.ConsoleView",1794834384797
+activated,view,com.altera.sbtgui.launch,13.13.0.132,"com.altera.sbtgui.launch.hardware.ByteStreamConsoleView",1794834386055
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794834388941
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834392158
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834396123
+executed,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.selectAll",1794834397073
+executed,command,org.eclipse.ui,3.7.0.v20110928-1505,"org.eclipse.ui.edit.paste",1794834397688
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834402735
+activated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834404343
+activated,view,com.altera.sbtgui.launch,13.13.0.132,"com.altera.sbtgui.launch.hardware.ByteStreamConsoleView",1794834411975
+activated,view,org.eclipse.ui.console,3.5.100.v20111007_r372,"org.eclipse.ui.console.ConsoleView",1794834416029
+activated,view,com.altera.sbtgui.launch,13.13.0.132,"com.altera.sbtgui.launch.hardware.ByteStreamConsoleView",1794834423318
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794834433768
+activated,view,com.altera.sbtgui.launch,13.13.0.132,"com.altera.sbtgui.launch.hardware.ByteStreamConsoleView",1794834438586
+activated,editor,org.eclipse.cdt.ui,5.3.2.201202111925,"org.eclipse.cdt.ui.editor.CEditor",1794834446662
+deactivated,workbench,org.eclipse.ui.workbench,3.7.1.v20120104-1859,"",1794834456520

@@ -1,0 +1,274 @@
+Info: Starting: Create block symbol file (.bsf)
+Info: ip-generate --project-directory=C:/Users/maitbe2/Documents/A3_TP/ --output-directory=C:/Users/maitbe2/Documents/A3_TP/nios_system/ --report-file=bsf:C:/Users/maitbe2/Documents/A3_TP/nios_system.bsf --system-info=DEVICE_FAMILY="Cyclone II" --system-info=DEVICE=EP2C20F484C7 --system-info=DEVICE_SPEEDGRADE=7 --component-file=C:/Users/maitbe2/Documents/A3_TP/nios_system.qsys
+Progress: Loading A3_TP/nios_system.qsys
+Progress: Reading input file
+Progress: Adding clk_0 [clock_source 13.0]
+Progress: Parameterizing module clk_0
+Progress: Adding gene_clk [altera_up_clocks 13.0]
+Progress: Parameterizing module gene_clk
+Progress: Adding SDRAM [altera_avalon_new_sdram_controller 13.0.1.99.2]
+Progress: Parameterizing module SDRAM
+Progress: Adding SSRAM [altera_up_avalon_sram 13.0]
+Progress: Parameterizing module SSRAM
+Progress: Adding ONCHIP [altera_avalon_onchip_memory2 13.0.1.99.2]
+Progress: Parameterizing module ONCHIP
+Progress: Adding NIOS [altera_nios2_qsys 13.0]
+Progress: Parameterizing module NIOS
+Progress: Adding JTAG_UART [altera_avalon_jtag_uart 13.0.1.99.2]
+Progress: Parameterizing module JTAG_UART
+Progress: Adding sysid [altera_avalon_sysid_qsys 13.0]
+Progress: Parameterizing module sysid
+Progress: Adding SW [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SW
+Progress: Adding LEDR [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module LEDR
+Progress: Adding timer_0 [altera_avalon_timer 13.0.1.99.2]
+Progress: Parameterizing module timer_0
+Progress: Adding SQRT_A [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SQRT_A
+Progress: Adding SQRT_START [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SQRT_START
+Progress: Adding SQRT_DONE [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SQRT_DONE
+Progress: Adding SQRT_RESULT [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SQRT_RESULT
+Progress: Adding SQRT_INSTR [sqrt_instr 1.0]
+Progress: Parameterizing module SQRT_INSTR
+Progress: Building connections
+Progress: Parameterizing connections
+Progress: Validating
+Progress: Done reading input file
+Info: nios_system.sysid: System ID is not assigned automatically. Edit the System ID parameter to provide a unique ID
+Info: nios_system.sysid: Time stamp will be automatically updated when this component is generated.
+Info: nios_system.SW: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: nios_system.SQRT_DONE: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: nios_system.SQRT_RESULT: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: ip-generate succeeded.
+Info: Finished: Create block symbol file (.bsf)
+Info: 
+Info: Starting: Create HDL design files for synthesis
+Info: ip-generate --project-directory=C:/Users/maitbe2/Documents/A3_TP/ --output-directory=C:/Users/maitbe2/Documents/A3_TP/nios_system/synthesis/ --file-set=QUARTUS_SYNTH --report-file=sopcinfo:C:/Users/maitbe2/Documents/A3_TP/nios_system.sopcinfo --report-file=html:C:/Users/maitbe2/Documents/A3_TP/nios_system.html --report-file=qip:C:/Users/maitbe2/Documents/A3_TP/nios_system/synthesis/nios_system.qip --report-file=cmp:C:/Users/maitbe2/Documents/A3_TP/nios_system.cmp --report-file=svd --system-info=DEVICE_FAMILY="Cyclone II" --system-info=DEVICE=EP2C20F484C7 --system-info=DEVICE_SPEEDGRADE=7 --component-file=C:/Users/maitbe2/Documents/A3_TP/nios_system.qsys --language=VHDL
+Progress: Loading A3_TP/nios_system.qsys
+Progress: Reading input file
+Progress: Adding clk_0 [clock_source 13.0]
+Progress: Parameterizing module clk_0
+Progress: Adding gene_clk [altera_up_clocks 13.0]
+Progress: Parameterizing module gene_clk
+Progress: Adding SDRAM [altera_avalon_new_sdram_controller 13.0.1.99.2]
+Progress: Parameterizing module SDRAM
+Progress: Adding SSRAM [altera_up_avalon_sram 13.0]
+Progress: Parameterizing module SSRAM
+Progress: Adding ONCHIP [altera_avalon_onchip_memory2 13.0.1.99.2]
+Progress: Parameterizing module ONCHIP
+Progress: Adding NIOS [altera_nios2_qsys 13.0]
+Progress: Parameterizing module NIOS
+Progress: Adding JTAG_UART [altera_avalon_jtag_uart 13.0.1.99.2]
+Progress: Parameterizing module JTAG_UART
+Progress: Adding sysid [altera_avalon_sysid_qsys 13.0]
+Progress: Parameterizing module sysid
+Progress: Adding SW [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SW
+Progress: Adding LEDR [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module LEDR
+Progress: Adding timer_0 [altera_avalon_timer 13.0.1.99.2]
+Progress: Parameterizing module timer_0
+Progress: Adding SQRT_A [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SQRT_A
+Progress: Adding SQRT_START [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SQRT_START
+Progress: Adding SQRT_DONE [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SQRT_DONE
+Progress: Adding SQRT_RESULT [altera_avalon_pio 13.0.1.99.2]
+Progress: Parameterizing module SQRT_RESULT
+Progress: Adding SQRT_INSTR [sqrt_instr 1.0]
+Progress: Parameterizing module SQRT_INSTR
+Progress: Building connections
+Progress: Parameterizing connections
+Progress: Validating
+Progress: Done reading input file
+Info: nios_system.sysid: System ID is not assigned automatically. Edit the System ID parameter to provide a unique ID
+Info: nios_system.sysid: Time stamp will be automatically updated when this component is generated.
+Info: nios_system.SW: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: nios_system.SQRT_DONE: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: nios_system.SQRT_RESULT: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: nios_system: Generating nios_system "nios_system" for QUARTUS_SYNTH
+Info: pipeline_bridge_swap_transform: After transform: 16 modules, 56 connections
+Info: merlin_custom_instruction_transform: After transform: 19 modules, 59 connections
+Info: merlin_translator_transform: After transform: 34 modules, 112 connections
+Info: merlin_domain_transform: After transform: 65 modules, 294 connections
+Info: merlin_router_transform: After transform: 80 modules, 347 connections
+Info: merlin_traffic_limiter_transform: After transform: 82 modules, 357 connections
+Info: merlin_burst_transform: After transform: 84 modules, 365 connections
+Info: reset_adaptation_transform: After transform: 86 modules, 320 connections
+Info: merlin_network_to_switch_transform: After transform: 115 modules, 386 connections
+Info: merlin_width_transform: After transform: 119 modules, 398 connections
+Info: limiter_update_transform: After transform: 119 modules, 400 connections
+Info: merlin_mm_transform: After transform: 119 modules, 400 connections
+Info: merlin_interrupt_mapper_transform: After transform: 120 modules, 403 connections
+Warning: nios_system: "No matching role found for NIOS_custom_instruction_master_translator:ci_slave:ci_slave_ipending (ipending)"
+Warning: nios_system: "No matching role found for NIOS_custom_instruction_master_translator:ci_slave:ci_slave_estatus (estatus)"
+Warning: nios_system: "No matching role found for SQRT_INSTR:nios_custom_instruction_slave:start (start)"
+Warning: nios_system: "No matching role found for SQRT_INSTR:nios_custom_instruction_slave:done (done)"
+Warning: nios_system: "No matching role found for SQRT_INSTR:nios_custom_instruction_slave:rst (reset)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Warning: nios_system: "No matching role found for rst_controller_001:reset_out:reset_req (reset_req)"
+Info: gene_clk: Starting Generation of Required Clocks for DE-Series Boards
+Info: gene_clk: "nios_system" instantiated altera_up_clocks "gene_clk"
+Info: SDRAM: Starting RTL generation for module 'nios_system_SDRAM'
+Info: SDRAM:   Generation command is [exec C:/altera/13.0sp1/quartus/bin/perl/bin/perl.exe -I C:/altera/13.0sp1/quartus/common/ip/altera/common/perl/5.8.3 -I C:/altera/13.0sp1/quartus/sopc_builder/bin/europa -I C:/altera/13.0sp1/quartus/sopc_builder/bin/perl_lib -I C:/altera/13.0sp1/quartus/sopc_builder/bin -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/common -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_new_sdram_controller -- C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_new_sdram_controller/generate_rtl.pl --name=nios_system_SDRAM --dir=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0041_SDRAM_gen/ --quartus_dir=C:/altera/13.0sp1/quartus --verilog --config=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0041_SDRAM_gen//nios_system_SDRAM_component_configuration.pl  --do_build_sim=0  ]
+Info: SDRAM: Done RTL generation for module 'nios_system_SDRAM'
+Info: SDRAM: "nios_system" instantiated altera_avalon_new_sdram_controller "SDRAM"
+Info: SSRAM: Starting Generation of SRAM or SSRAM Controller
+Info: SSRAM: "nios_system" instantiated altera_up_avalon_sram "SSRAM"
+Info: ONCHIP: Starting RTL generation for module 'nios_system_ONCHIP'
+Info: ONCHIP:   Generation command is [exec C:/altera/13.0sp1/quartus/bin/perl/bin/perl.exe -I C:/altera/13.0sp1/quartus/common/ip/altera/common/perl/5.8.3 -I C:/altera/13.0sp1/quartus/sopc_builder/bin/europa -I C:/altera/13.0sp1/quartus/sopc_builder/bin/perl_lib -I C:/altera/13.0sp1/quartus/sopc_builder/bin -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/common -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2 -- C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2/generate_rtl.pl --name=nios_system_ONCHIP --dir=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0043_ONCHIP_gen/ --quartus_dir=C:/altera/13.0sp1/quartus --verilog --config=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0043_ONCHIP_gen//nios_system_ONCHIP_component_configuration.pl  --do_build_sim=0  ]
+Info: ONCHIP: Done RTL generation for module 'nios_system_ONCHIP'
+Info: ONCHIP: "nios_system" instantiated altera_avalon_onchip_memory2 "ONCHIP"
+Info: NIOS: Starting RTL generation for module 'nios_system_NIOS'
+Info: NIOS:   Generation command is [exec C:/altera/13.0sp1/quartus/../ip/altera/nios2_ip/altera_nios2/eperl.exe -I C:/altera/13.0sp1/quartus/common/ip/altera/common/perl/5.8.3 -I C:/altera/13.0sp1/quartus/sopc_builder/bin/europa -I C:/altera/13.0sp1/quartus/sopc_builder/bin/perl_lib -I C:/altera/13.0sp1/quartus/sopc_builder/bin -I C:/altera/13.0sp1/quartus/../ip/altera/nios2_ip/altera_nios2/cpu_lib -I C:/altera/13.0sp1/quartus/../ip/altera/nios2_ip/altera_nios2/nios_lib -I C:/altera/13.0sp1/quartus/../ip/altera/nios2_ip/altera_nios2 -I C:/altera/13.0sp1/quartus/../ip/altera/nios2_ip/altera_nios2 -- C:/altera/13.0sp1/quartus/../ip/altera/nios2_ip/altera_nios2/generate_rtl.epl --name=nios_system_NIOS --dir=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0044_NIOS_gen/ --quartus_dir=C:/altera/13.0sp1/quartus --verilog --config=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0044_NIOS_gen//nios_system_NIOS_processor_configuration.pl  --do_build_sim=0    --bogus  ]
+Info: NIOS: # 2026.12.10 16:11:40 (*) Starting Nios II generation
+Info: NIOS: # 2026.12.10 16:11:40 (*)   Checking for plaintext license.
+Info: NIOS: # 2026.12.10 16:11:54 (*)   Plaintext license not found.
+Info: NIOS: # 2026.12.10 16:11:54 (*)   Checking for encrypted license (non-evaluation).
+Info: NIOS: # 2026.12.10 16:12:04 (*)   Encrypted license found.  SOF will not be time-limited.
+Info: NIOS: # 2026.12.10 16:12:04 (*)   Elaborating CPU configuration settings
+Info: NIOS: # 2026.12.10 16:12:04 (*)   Creating all objects for CPU
+Info: NIOS: # 2026.12.10 16:12:04 (*)     Testbench
+Info: NIOS: # 2026.12.10 16:12:04 (*)     Instruction decoding
+Info: NIOS: # 2026.12.10 16:12:04 (*)       Instruction fields
+Info: NIOS: # 2026.12.10 16:12:04 (*)       Instruction decodes
+Info: NIOS: # 2026.12.10 16:12:05 (*)       Signals for RTL simulation waveforms
+Info: NIOS: # 2026.12.10 16:12:05 (*)       Instruction controls
+Info: NIOS: # 2026.12.10 16:12:05 (*)     Pipeline frontend
+Info: NIOS: # 2026.12.10 16:12:05 (*)     Pipeline backend
+Info: NIOS: # 2026.12.10 16:12:06 (*)   Generating RTL from CPU objects
+Info: NIOS: # 2026.12.10 16:12:08 (*)   Creating encrypted RTL
+Info: NIOS: # 2026.12.10 16:12:08 (*) Done Nios II generation
+Info: NIOS: Done RTL generation for module 'nios_system_NIOS'
+Info: NIOS: "nios_system" instantiated altera_nios2_qsys "NIOS"
+Info: JTAG_UART: Starting RTL generation for module 'nios_system_JTAG_UART'
+Info: JTAG_UART:   Generation command is [exec C:/altera/13.0sp1/quartus/bin/perl/bin/perl.exe -I C:/altera/13.0sp1/quartus/common/ip/altera/common/perl/5.8.3 -I C:/altera/13.0sp1/quartus/sopc_builder/bin/europa -I C:/altera/13.0sp1/quartus/sopc_builder/bin/perl_lib -I C:/altera/13.0sp1/quartus/sopc_builder/bin -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/common -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart -- C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart/generate_rtl.pl --name=nios_system_JTAG_UART --dir=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0045_JTAG_UART_gen/ --quartus_dir=C:/altera/13.0sp1/quartus --verilog --config=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0045_JTAG_UART_gen//nios_system_JTAG_UART_component_configuration.pl  --do_build_sim=0  ]
+Info: JTAG_UART: Done RTL generation for module 'nios_system_JTAG_UART'
+Info: JTAG_UART: "nios_system" instantiated altera_avalon_jtag_uart "JTAG_UART"
+Info: sysid: "nios_system" instantiated altera_avalon_sysid_qsys "sysid"
+Info: SW: Starting RTL generation for module 'nios_system_SW'
+Info: SW:   Generation command is [exec C:/altera/13.0sp1/quartus/bin/perl/bin/perl.exe -I C:/altera/13.0sp1/quartus/common/ip/altera/common/perl/5.8.3 -I C:/altera/13.0sp1/quartus/sopc_builder/bin/europa -I C:/altera/13.0sp1/quartus/sopc_builder/bin/perl_lib -I C:/altera/13.0sp1/quartus/sopc_builder/bin -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/common -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=nios_system_SW --dir=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0047_SW_gen/ --quartus_dir=C:/altera/13.0sp1/quartus --verilog --config=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0047_SW_gen//nios_system_SW_component_configuration.pl  --do_build_sim=0  ]
+Info: SW: Done RTL generation for module 'nios_system_SW'
+Info: SW: "nios_system" instantiated altera_avalon_pio "SW"
+Info: LEDR: Starting RTL generation for module 'nios_system_LEDR'
+Info: LEDR:   Generation command is [exec C:/altera/13.0sp1/quartus/bin/perl/bin/perl.exe -I C:/altera/13.0sp1/quartus/common/ip/altera/common/perl/5.8.3 -I C:/altera/13.0sp1/quartus/sopc_builder/bin/europa -I C:/altera/13.0sp1/quartus/sopc_builder/bin/perl_lib -I C:/altera/13.0sp1/quartus/sopc_builder/bin -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/common -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=nios_system_LEDR --dir=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0048_LEDR_gen/ --quartus_dir=C:/altera/13.0sp1/quartus --verilog --config=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0048_LEDR_gen//nios_system_LEDR_component_configuration.pl  --do_build_sim=0  ]
+Info: LEDR: Done RTL generation for module 'nios_system_LEDR'
+Info: LEDR: "nios_system" instantiated altera_avalon_pio "LEDR"
+Info: timer_0: Starting RTL generation for module 'nios_system_timer_0'
+Info: timer_0:   Generation command is [exec C:/altera/13.0sp1/quartus/bin/perl/bin/perl.exe -I C:/altera/13.0sp1/quartus/common/ip/altera/common/perl/5.8.3 -I C:/altera/13.0sp1/quartus/sopc_builder/bin/europa -I C:/altera/13.0sp1/quartus/sopc_builder/bin/perl_lib -I C:/altera/13.0sp1/quartus/sopc_builder/bin -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/common -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_timer -- C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_timer/generate_rtl.pl --name=nios_system_timer_0 --dir=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0049_timer_0_gen/ --quartus_dir=C:/altera/13.0sp1/quartus --verilog --config=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0049_timer_0_gen//nios_system_timer_0_component_configuration.pl  --do_build_sim=0  ]
+Info: timer_0: Done RTL generation for module 'nios_system_timer_0'
+Info: timer_0: "nios_system" instantiated altera_avalon_timer "timer_0"
+Info: SQRT_A: Starting RTL generation for module 'nios_system_SQRT_A'
+Info: SQRT_A:   Generation command is [exec C:/altera/13.0sp1/quartus/bin/perl/bin/perl.exe -I C:/altera/13.0sp1/quartus/common/ip/altera/common/perl/5.8.3 -I C:/altera/13.0sp1/quartus/sopc_builder/bin/europa -I C:/altera/13.0sp1/quartus/sopc_builder/bin/perl_lib -I C:/altera/13.0sp1/quartus/sopc_builder/bin -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/common -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=nios_system_SQRT_A --dir=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0050_SQRT_A_gen/ --quartus_dir=C:/altera/13.0sp1/quartus --verilog --config=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0050_SQRT_A_gen//nios_system_SQRT_A_component_configuration.pl  --do_build_sim=0  ]
+Info: SQRT_A: Done RTL generation for module 'nios_system_SQRT_A'
+Info: SQRT_A: "nios_system" instantiated altera_avalon_pio "SQRT_A"
+Info: SQRT_START: Starting RTL generation for module 'nios_system_SQRT_START'
+Info: SQRT_START:   Generation command is [exec C:/altera/13.0sp1/quartus/bin/perl/bin/perl.exe -I C:/altera/13.0sp1/quartus/common/ip/altera/common/perl/5.8.3 -I C:/altera/13.0sp1/quartus/sopc_builder/bin/europa -I C:/altera/13.0sp1/quartus/sopc_builder/bin/perl_lib -I C:/altera/13.0sp1/quartus/sopc_builder/bin -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/common -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=nios_system_SQRT_START --dir=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0051_SQRT_START_gen/ --quartus_dir=C:/altera/13.0sp1/quartus --verilog --config=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0051_SQRT_START_gen//nios_system_SQRT_START_component_configuration.pl  --do_build_sim=0  ]
+Info: SQRT_START: Done RTL generation for module 'nios_system_SQRT_START'
+Info: SQRT_START: "nios_system" instantiated altera_avalon_pio "SQRT_START"
+Info: SQRT_DONE: Starting RTL generation for module 'nios_system_SQRT_DONE'
+Info: SQRT_DONE:   Generation command is [exec C:/altera/13.0sp1/quartus/bin/perl/bin/perl.exe -I C:/altera/13.0sp1/quartus/common/ip/altera/common/perl/5.8.3 -I C:/altera/13.0sp1/quartus/sopc_builder/bin/europa -I C:/altera/13.0sp1/quartus/sopc_builder/bin/perl_lib -I C:/altera/13.0sp1/quartus/sopc_builder/bin -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/common -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=nios_system_SQRT_DONE --dir=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0052_SQRT_DONE_gen/ --quartus_dir=C:/altera/13.0sp1/quartus --verilog --config=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0052_SQRT_DONE_gen//nios_system_SQRT_DONE_component_configuration.pl  --do_build_sim=0  ]
+Info: SQRT_DONE: Done RTL generation for module 'nios_system_SQRT_DONE'
+Info: SQRT_DONE: "nios_system" instantiated altera_avalon_pio "SQRT_DONE"
+Info: SQRT_RESULT: Starting RTL generation for module 'nios_system_SQRT_RESULT'
+Info: SQRT_RESULT:   Generation command is [exec C:/altera/13.0sp1/quartus/bin/perl/bin/perl.exe -I C:/altera/13.0sp1/quartus/common/ip/altera/common/perl/5.8.3 -I C:/altera/13.0sp1/quartus/sopc_builder/bin/europa -I C:/altera/13.0sp1/quartus/sopc_builder/bin/perl_lib -I C:/altera/13.0sp1/quartus/sopc_builder/bin -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/common -I C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/altera/13.0sp1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=nios_system_SQRT_RESULT --dir=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0053_SQRT_RESULT_gen/ --quartus_dir=C:/altera/13.0sp1/quartus --verilog --config=C:/Users/maitbe2/AppData/Local/Temp/alt0797_1980896018287116580.dir/0053_SQRT_RESULT_gen//nios_system_SQRT_RESULT_component_configuration.pl  --do_build_sim=0  ]
+Info: SQRT_RESULT: Done RTL generation for module 'nios_system_SQRT_RESULT'
+Info: SQRT_RESULT: "nios_system" instantiated altera_avalon_pio "SQRT_RESULT"
+Info: SQRT_INSTR: "nios_system" instantiated sqrt_instr "SQRT_INSTR"
+Info: NIOS_custom_instruction_master_translator: "nios_system" instantiated altera_customins_master_translator "NIOS_custom_instruction_master_translator"
+Info: NIOS_custom_instruction_master_comb_xconnect: "nios_system" instantiated altera_customins_xconnect "NIOS_custom_instruction_master_comb_xconnect"
+Info: NIOS_custom_instruction_master_comb_slave_translator0: "nios_system" instantiated altera_customins_slave_translator "NIOS_custom_instruction_master_comb_slave_translator0"
+Info: NIOS_instruction_master_translator: "nios_system" instantiated altera_merlin_master_translator "NIOS_instruction_master_translator"
+Info: NIOS_jtag_debug_module_translator: "nios_system" instantiated altera_merlin_slave_translator "NIOS_jtag_debug_module_translator"
+Info: NIOS_instruction_master_translator_avalon_universal_master_0_agent: "nios_system" instantiated altera_merlin_master_agent "NIOS_instruction_master_translator_avalon_universal_master_0_agent"
+Info: NIOS_jtag_debug_module_translator_avalon_universal_slave_0_agent: "nios_system" instantiated altera_merlin_slave_agent "NIOS_jtag_debug_module_translator_avalon_universal_slave_0_agent"
+Info: NIOS_jtag_debug_module_translator_avalon_universal_slave_0_agent_rsp_fifo: "nios_system" instantiated altera_avalon_sc_fifo "NIOS_jtag_debug_module_translator_avalon_universal_slave_0_agent_rsp_fifo"
+Info: addr_router: "nios_system" instantiated altera_merlin_router "addr_router"
+Info: addr_router_001: "nios_system" instantiated altera_merlin_router "addr_router_001"
+Info: id_router: "nios_system" instantiated altera_merlin_router "id_router"
+Info: id_router_002: "nios_system" instantiated altera_merlin_router "id_router_002"
+Info: id_router_005: "nios_system" instantiated altera_merlin_router "id_router_005"
+Info: limiter: "nios_system" instantiated altera_merlin_traffic_limiter "limiter"
+Info: burst_adapter: "nios_system" instantiated altera_merlin_burst_adapter "burst_adapter"
+Info: rst_controller: "nios_system" instantiated altera_reset_controller "rst_controller"
+Info: cmd_xbar_demux: "nios_system" instantiated altera_merlin_demultiplexer "cmd_xbar_demux"
+Info: cmd_xbar_demux_001: "nios_system" instantiated altera_merlin_demultiplexer "cmd_xbar_demux_001"
+Info: cmd_xbar_mux: "nios_system" instantiated altera_merlin_multiplexer "cmd_xbar_mux"
+Info: rsp_xbar_demux: "nios_system" instantiated altera_merlin_demultiplexer "rsp_xbar_demux"
+Info: rsp_xbar_demux_005: "nios_system" instantiated altera_merlin_demultiplexer "rsp_xbar_demux_005"
+Info: rsp_xbar_mux: "nios_system" instantiated altera_merlin_multiplexer "rsp_xbar_mux"
+Info: Reusing file C:/Users/maitbe2/Documents/A3_TP/nios_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: rsp_xbar_mux_001: "nios_system" instantiated altera_merlin_multiplexer "rsp_xbar_mux_001"
+Info: Reusing file C:/Users/maitbe2/Documents/A3_TP/nios_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: width_adapter: "nios_system" instantiated altera_merlin_width_adapter "width_adapter"
+Info: Reusing file C:/Users/maitbe2/Documents/A3_TP/nios_system/synthesis/submodules/altera_merlin_address_alignment.sv
+Info: Reusing file C:/Users/maitbe2/Documents/A3_TP/nios_system/synthesis/submodules/altera_merlin_burst_uncompressor.sv
+Info: irq_mapper: "nios_system" instantiated altera_irq_mapper "irq_mapper"
+Info: nios_system: Done nios_system" with 41 modules, 209 files, 4434693 bytes
+Info: ip-generate succeeded.
+Info: Finished: Create HDL design files for synthesis

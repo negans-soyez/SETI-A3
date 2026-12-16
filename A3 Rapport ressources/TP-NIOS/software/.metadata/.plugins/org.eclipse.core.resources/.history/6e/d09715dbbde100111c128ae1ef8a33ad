@@ -1,0 +1,79 @@
+
+#include <stdio.h>
+#include "system.h"
+#include "sys/alt_timestamp.h"
+
+#define N 1000
+
+int main(void)
+{
+    volatile unsigned int *timer =
+        (volatile unsigned int *) TIMER_BASE;
+
+    unsigned int t1, t2;
+    unsigned int low, high;
+    unsigned int temps_direct, temps_altera;
+    volatile unsigned int valeur = 0;
+    int i;
+
+    /* Initialisation du timestamp Altera */
+    alt_timestamp_start();
+
+    /* Configuration du timer */
+    timer[2] = 0xFFFF;  // Period low
+    timer[3] = 0xFFFF;  // Period high
+    timer[1] = 0x6;     // START + CONT
+
+    /* ===== Lecture directe ===== */
+
+    timer[4] = 0;
+    low = timer[4];
+    high = timer[5];
+    t1 = (high << 16) | low;
+
+    for (i = 0; i < N; i++)
+    {
+        timer[4] = 0;
+        low = timer[4];
+        high = timer[5];
+        valeur = (high << 16) | low;
+    }
+
+    timer[4] = 0;
+    low = timer[4];
+    high = timer[5];
+    t2 = (high << 16) | low;
+
+    temps_direct = t1 - t2;
+
+    /* ===== Fonction Altera ===== */
+
+    timer[4] = 0;
+    low = timer[4];
+    high = timer[5];
+    t1 = (high << 16) | low;
+
+    for (i = 0; i < N; i++)
+    {
+        valeur = alt_timestamp();
+    }
+
+    timer[4] = 0;
+    low = timer[4];
+    high = timer[5];
+    t2 = (high << 16) | low;
+
+    temps_altera = t1 - t2;
+
+    /* ===== Résultats ===== */
+
+    printf("Lecture directe : %lu cycles\n",
+           (unsigned long)(temps_direct / N));
+
+    printf("alt_timestamp : %lu cycles\n",
+           (unsigned long)(temps_altera / N));
+
+    while (1);
+
+    return 0;
+}

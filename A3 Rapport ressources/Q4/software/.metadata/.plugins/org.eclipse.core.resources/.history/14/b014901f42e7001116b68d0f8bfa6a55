@@ -1,0 +1,121 @@
+/*
+ * "Hello World" example.
+ *
+ * This example prints 'Hello from Nios II' to the STDOUT stream. It runs on
+ * the Nios II 'standard', 'full_featured', 'fast', and 'low_cost' example
+ * designs. It runs with or without the MicroC/OS-II RTOS and requires a STDOUT
+ * device in your system's hardware.
+ * The memory footprint of this hosted application is ~69 kbytes by default
+ * using the standard reference design.
+ *
+ * For a reduced footprint version of this template, and an explanation of how
+ * to reduce the memory footprint for a given application, see the
+ * "small_hello_world" template.
+ *
+ */
+
+#include <stdio.h>
+#include "HAL/inc/sys/alt_timestamp.h"
+#include "system.h"
+#include "sqrt.h"
+
+#define ITERATIONS 100
+#define VAL_MAX TIMER_0_LOAD_VALUE
+
+unsigned short *sw = 0x82109030; //SW_BASE 0x2109030
+unsigned short *ledr = 0x82109020; //LEDR_BASE 0x2109020
+unsigned short *timer_status = 0x82109000; // TIMER_0_BASE 0x821090000
+unsigned short *timer_control = 0x82109004;
+unsigned short *timer_snapl = 0x82109010;
+unsigned short *timer_snaph = 0x82109014;
+
+unsigned int sqrt_ref[200];
+unsigned int sqrt_result[200];
+unsigned int Valmax;
+
+
+void start_timer() {
+	*timer_control = 6;
+}
+
+void stop_timer() {
+	*timer_control = 0xA;
+}
+
+unsigned char get_timer_status() {
+	return *timer_status & 0x2;
+}
+
+unsigned int get_timer() {
+	*timer_snapl = 0; // Write to refresh
+	return (*timer_snaph << 16) | *timer_snapl;
+}
+
+unsigned int test_altera_timestamp(){
+	unsigned int t1_1, t1_2;
+
+	alt_timestamp_start();
+	t1_1 = alt_timestamp();
+	t1_2 = alt_timestamp();
+	return t1_2 - t1_1;
+}
+
+unsigned int test_timer(){
+	unsigned int t2_1, t2_2;
+
+	start_timer();
+	t2_1 = get_timer();
+	t2_2 = get_timer();
+
+	if( t2_1 > t2_2){
+		return t2_1 - t2_2;
+	}else{
+		return VAL_MAX - 1 - t2_2 + t2_1;
+	}
+}
+
+
+int main() {
+  printf("Hello from Nios II!\n");
+
+  // Test timers
+  /*unsigned int result = test_timer();
+  printf("Custom Timer Delay: %u cycles\n", result);
+  result = test_altera_timestamp();
+  printf("Altera Timer Delay: %u cycles\n", result);
+  */
+
+  unsigned int t1, t2, total_time;
+  // Init sqrt references
+  int i;
+  for (i=0; i<(sizeof(sqrt_ref)/sizeof(unsigned int)); i++) {
+	  sqrt_ref[i] = i*i;
+  }
+
+  start_timer();
+  t1 = get_timer();
+  // Calculate 100 times
+  int it;
+  for (it=0; it<ITERATIONS; it++) {
+	  for (i=0; i<(sizeof(sqrt_ref)/sizeof(unsigned int)); i++) {
+		  sqrt_result[i] = my_sqrt(sqrt_ref[i]);
+		  //printf("Result: sqrt(%d x %d) = %u\n", i, i, sqrt_result[i]);
+	  }
+  }
+  t2 = get_timer();
+
+  // Get total time
+  if( t2 > t1){
+	  total_time = t2 - t1;
+  }else{
+	  total_time = VAL_MAX - 1 - t1 + t2;
+  }
+  printf("Duration (100x200) my_sqrt(): %u cycles\n", total_time);
+
+  while(1) {
+	  *ledr = *sw;
+  }
+
+
+  return 0;
+}

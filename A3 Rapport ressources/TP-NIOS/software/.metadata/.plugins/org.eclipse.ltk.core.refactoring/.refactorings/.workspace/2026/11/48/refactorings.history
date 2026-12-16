@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Rename resource &apos;sqrt&apos; to &apos;sqrt_soft&apos;" description="Rename resource &apos;sqrt&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="/sqrt" name="sqrt_soft" stamp="1795448201730" updateReferences="true"/>&#x0A;<refactoring comment="Rename resource &apos;sqrt_soft&apos; to &apos;sqrt&apos;" description="Rename resource &apos;sqrt_soft&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="/sqrt_soft" name="sqrt" stamp="1795448223036" updateReferences="true"/>
+</session>

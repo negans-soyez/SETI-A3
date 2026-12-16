@@ -1,0 +1,6 @@
+
+State Machine - |top|control:control_inst|current_state
+Name current_state.FIN current_state.CALCUL current_state.INIT 
+current_state.INIT 0 0 0 
+current_state.CALCUL 0 1 1 
+current_state.FIN 1 0 1 
