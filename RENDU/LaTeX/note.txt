@@ -1,0 +1,81 @@
+I - Conception d'une architecture de calcul de racine carrée
+A - 
+
+page 2 : Figure 2 : signal qui déclenche état INIT à CALCUL ?
+
+page 3 : une variable 'R' en mode asynchrone alors que D et Z sont synchrone 
+
+B - 
+page 9 : "Dans le code fourni, le nombre d'additionneurs effectivement implantés reste à
+confirmer dans le rapport de synthèse" : à supprimer. 
+On a bien 1 add/sous
+
+page 10 : figure 9 : rajout de légendes pour les blocs de couleur :
+    - jaune regZ
+    - orange add_sub
+    - bleu regD
+    - violet regR
+
+page 10 : "Captures ModelSim du document Word" et " Les six captures de test_bench.docx sont repro duites dans les gures 10 à 15. Les bancs
+VHDL asso ciés sont dans le dossier Annexes/TP1/QB" ??
+Juste mettre " : " et ensuite on passe à Registre D
+
+page 11 : "à la réactivation" rajouter "lorsque ena repasse à 1" et au lieu de "le décalage
+donne −12" dire "Rshift donne -12, on a donc une valeur négative c'est pourquoi R0 passe à 0 comme prévu".
+
+page 11 : "Le signal R1 est haut pour les deux premiers cas et bas pour le
+troisième." rajouter "car le troisième résultat est une valeur négative"
+
+page 12 : retirer : "La capture montre ensuite les valeurs mé-
+morisées 11 puis 23, obtenues par décalage et insertion d'un bit à 1. Avec R0 à 1 et Z = 23, le terme
+4Z + 1 vaut 93. La capture affche 46 en sortie à la montée de done, alors que le co de VHDL archivé
+sélectionne la valeur mémorisée, ici 23. Le chronogramme confirme les étap es de décalage, mais la sortie
+doit être vérifiée en relançant la simulation avec cette version du co de." 
+à la place rédiger : 
+étape 1 = phase d'initialisation : R0 et R1 à 0 et z_in à 5.
+étape 2 = R0 et R1 passe à 1 et on a bien Z_shift_R0 = 21 (4Z_in + 1) et Z_shift_R1 = 11 (5 = 101 et on shift donc 1011 = 11) qui correspondent respectivement à Z_shift et et Z_out. 
+etape 3 = ena passe à 1 donc Z_next (= Z_in) prend Z_out mémorisé = 11 (entrée de regZ).
+étape 4 = done = 1 donc result prend Z_out donc 46.
+Les shifts sont corrects selon les valeurs de R0 et R1 et respectent le comportement de la figure 9.
+
+
+II - Evaluation du calcul du Nios II
+
+page 14 : Q1  : retirer " Il ne lit pas le troisième PIO de notification prop osé dans le sujet. La capture disp onible ne p ermet
+pas de comparer deux configurations du cache."
+Dire qu'avec le cache les LED ne s'allume pas et sans (donc 8 en début de l'adresse) oui comme on le voit sur la photo
+
+page 15 : Q2 : retirer "Deux tableaux de 200 mots de 32 bits o ccup ent 1 600 o ctets au total. Un cache de données de 2 Kio
+a donc une capacité suffisante pour les contenir, sous réserve du placement en mémoire et des conflits
+de lignes. Un cache de 512 o ctets ne p eut pas contenir les deux tableaux en même temps."
+Si on a pas les mesures pour NiosII/s 512 octets et NiosII/f 512 octects c'est parce que le prof nous a dit de ne pas le faire.
+
+page 16 : figure 18 : your_sqrt ??? euh mettre le nom "sqrt" à la place
+"Le porgramme Q3.c.txt" ? juste Q3.c non ?
+
+page 17 : "Le nombre de ticks provient de l'exécution de la Q4, qui regroup e les trois variantes dans un même programme" 
+On est sûr de dire qu'on a fait la Q4 en même temps que la Q3 en console ?
+
+page 17 : figure 19 pareil que figure 18 : your_sqrt_ci ??
+
+page 17 : retirer "Le code joint Q4.c contient toutefois des printf actifs dans les deux b oucles matérielles, alors que
+la capture ne montre que les totaux. Les conditions exactes de l'exécution capturée restent à confirmer.
+Les écarts du tableau décrivent cette capture dans son ensemble, avec les b oucles et les accès associés."
+"Joint" et "à confirmer" typique chat et ici le paragraphe n'a pas d'utilité
+
+page 18 : figure 21 : your_sqrt_hw ???
+ 
+page 18 : "Le composant Q5" -> "Le composant (Q5)" pareil pour "coprocesseur Q3" -> "coprocesseur (Q3)" et instruction Q4
+
+page 18 : "Aucun temps Q5 n'est fourni dans les annexes" Dire que nous n'avons pas réussi à relever les temps et nous avions plus le temps de debugg le hardware ou le software.
+
+page 24 : on est censé avec coder  sqrt_avalon_instr.vhd ? et Q5.c ? franchement je dirais qu'on a compris et qu'on sait Q5 plus efficace que Q2, Q3, Q4 mais qu'on a réussi 
+
+
+
+
+
+
+
+
+
