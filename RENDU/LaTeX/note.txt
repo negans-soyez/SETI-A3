@@ -1,24 +1,24 @@
 I - Conception d'une architecture de calcul de racine carrée
 A - 
 
-page 2 : Figure 2 : signal qui déclenche état INIT à CALCUL ?
+page 2 : Figure 2 : signal qui déclenche état INIT à CALCUL ? @A : Normal
 
-page 3 : une variable 'R' en mode asynchrone alors que D et Z sont synchrone 
+page 3 : une variable 'R' en mode asynchrone alors que D et Z sont synchrone @A : done
 
 B - 
 page 9 : "Dans le code fourni, le nombre d'additionneurs effectivement implantés reste à
 confirmer dans le rapport de synthèse" : à supprimer. 
-On a bien 1 add/sous
+On a bien 1 add/sous @A : done
 
 page 10 : figure 9 : rajout de légendes pour les blocs de couleur :
     - jaune regZ
     - orange add_sub
     - bleu regD
-    - violet regR
+    - violet regR @A : done
 
 page 10 : "Captures ModelSim du document Word" et " Les six captures de test_bench.docx sont repro duites dans les gures 10 à 15. Les bancs
 VHDL asso ciés sont dans le dossier Annexes/TP1/QB" ??
-Juste mettre " : " et ensuite on passe à Registre D
+Juste mettre " : " et ensuite on passe à Registre D @A : done
 
 page 11 : "à la réactivation" rajouter "lorsque ena repasse à 1" et au lieu de "le décalage
 donne −12" dire "Rshift donne -12, on a donc une valeur négative c'est pourquoi R0 passe à 0 comme prévu".
@@ -54,22 +54,25 @@ page 16 : figure 18 : your_sqrt ??? euh mettre le nom "sqrt" à la place
 "Le porgramme Q3.c.txt" ? juste Q3.c non ?
 
 page 17 : "Le nombre de ticks provient de l'exécution de la Q4, qui regroup e les trois variantes dans un même programme" 
-On est sûr de dire qu'on a fait la Q4 en même temps que la Q3 en console ?
+On est sûr de dire qu'on a fait la Q4 en même temps que la Q3 en console ? @ A : oui 
 
-page 17 : figure 19 pareil que figure 18 : your_sqrt_ci ??
+page 17 : figure 19 pareil que figure 18 : your_sqrt_ci ?? @ A ; à changer
 
 page 17 : retirer "Le code joint Q4.c contient toutefois des printf actifs dans les deux b oucles matérielles, alors que
 la capture ne montre que les totaux. Les conditions exactes de l'exécution capturée restent à confirmer.
 Les écarts du tableau décrivent cette capture dans son ensemble, avec les b oucles et les accès associés."
-"Joint" et "à confirmer" typique chat et ici le paragraphe n'a pas d'utilité
+"Joint" et "à confirmer" typique chat et ici le paragraphe n'a pas d'utilité @ A : à retirer/changer
 
 page 18 : figure 21 : your_sqrt_hw ???
  
 page 18 : "Le composant Q5" -> "Le composant (Q5)" pareil pour "coprocesseur Q3" -> "coprocesseur (Q3)" et instruction Q4
 
-page 18 : "Aucun temps Q5 n'est fourni dans les annexes" Dire que nous n'avons pas réussi à relever les temps et nous avions plus le temps de debugg le hardware ou le software.
+page 18 : "Aucun temps Q5 n'est fourni dans les annexes" Dire que nous n'avons pas réussi à relever les temps et nous avions plus le temps de debugg le hardware ou le software. @ A : dire qu'on a appliqué la méthode mais que le temps nous manquait pour avoir des résultat satisfaisant.
 
-page 24 : on est censé avec coder  sqrt_avalon_instr.vhd ? et Q5.c ? franchement je dirais qu'on a compris et qu'on sait Q5 plus efficace que Q2, Q3, Q4 mais qu'on a réussi 
+page 24 : on est censé avec coder  sqrt_avalon_instr.vhd ? et Q5.c ? franchement je dirais qu'on a compris et qu'on sait Q5 plus efficace que Q2, Q3, Q4 mais qu'on a réussi @ A : dire qu'on a compris la méthode mais qu'on a pas eu le temps de l'implémenté, et que après avoir travailler sur cette question avec d'uatres groupe on ne considere pas cette solution comme la plus éffice en terme de cycles. 
+
+
+
 
 
 

@@ -87,6 +87,12 @@
 
 
 
+% Apostrophe typographique dans les polices T1 sous XeTeX.
+\ifdefined\XeTeXversion
+    \usepackage{newunicodechar}
+    \newunicodechar{’}{\textquoteright}
+\fi
+
 \begin{document}
 	
 	\title{
@@ -125,7 +131,7 @@
 	\maketitle % Page de titre
 	
 	\newpage		
-	\section {Conception d'une architecture de calcul de racine carrée}
+	\section{TP1 --- Conception d'une architecture de calcul de racine carrée}
 		\subsection {Description VHDL comportementale synthétisable}
 	
 On peut résumer l'architecture que l'on souhaite développer en ce bloc. 
@@ -167,7 +173,7 @@ Plusieurs éléments internes permettent de réaliser l'algorithme :
 \begin{itemize}
     \item `D`, de type `unsigned` sur `2n` bits, contient la valeur d'entrée et subit un décalage de deux bits vers la gauche à chaque itération.
     \item `Z`, de type `unsigned` sur `n` bits, contient le résultat en cours de construction.
-    \item `R`, variable de type `signed` sur `n+2` bits, représente le reste intermédiaire. Son signe détermine l'opération à effectuer à chaque itération.
+    \item `R`, variable de type `signed` sur `n+2` bits en mode asynchrone, représente le reste intermédiaire. Son signe détermine l'opération à effectuer à chaque itération.
     \item `i`, compteur entier, permet de contrôler les `n` itérations nécessaires au calcul.
 \end{itemize}
 
@@ -563,13 +569,20 @@ développée dans la question suivante.
 
 \subsubsection{Chemin de données et unité de contrôle}
 
+
 Dans la version structurelle, on sépare la commande du calcul. L'entité \texttt{top} relie la machine à états \texttt{control}, les trois registres du chemin de données et le bloc combinatoire \texttt{add\_sub}. Pour $n=32$, l'opérande $A$ et le registre $D$ occupent 64 bits, le reste signé $R$ occupe 34 bits et le résultat partiel $Z$ occupe 32 bits.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.82\linewidth,height=0.53\textheight,keepaspectratio]{images/qb/chemin-donnees.png}
     \caption{Unité de contrôle et chemin de données de la version structurelle.}
     \label{fig:qb-datapath}
+    \caption*{%
+        \fcolorbox{black!55}{yellow!28!white}{\rule{0pt}{1.1ex}\hspace{1.8ex}}\enspace\texttt{regZ}\qquad
+        \fcolorbox{black!55}{orange!30!white}{\rule{0pt}{1.1ex}\hspace{1.8ex}}\enspace\texttt{add\_sub}\qquad
+        \fcolorbox{black!55}{blue!20!white}{\rule{0pt}{1.1ex}\hspace{1.8ex}}\enspace\texttt{regD}\qquad
+        \fcolorbox{black!55}{violet!24!white}{\rule{0pt}{1.1ex}\hspace{1.8ex}}\enspace\texttt{regR}\qquad
+        \fcolorbox{black!55}{green!20!white}{\rule{0pt}{1.1ex}\hspace{1.8ex}}\enspace Unité de contrôle}
 \end{figure}
 
 \begin{itemize}
@@ -588,13 +601,13 @@ Y =
 Z\mathbin{\|}\texttt{11} & \text{si } R<0.
 \end{cases}
 \]
-Le symbole $\|$ désigne la concaténation. Sur $n+2$ bits, le complément bit à bit de $4Z$ représente $-(4Z+1)$ en complément à deux. Dans le code fourni, le nombre d'additionneurs effectivement implantés reste à confirmer dans le rapport de synthèse.
+Le symbole $\|$ désigne la concaténation. Sur $n+2$ bits, le complément bit à bit de $4Z$ représente $-(4Z+1)$ en complément à deux. On garde seulement un additionneur/soustracteur pour l'ensemble de l'architecture.
 
 Dans \texttt{INIT}, le contrôleur active le chargement de $D$, l'initialisation des registres et fixe le compteur à $n$. Le front qui accepte \texttt{start} charge l'opérande et fait passer l'automate à \texttt{CALCUL}. Le compteur représente le nombre d'itérations restantes. La dernière itération se termine lorsqu'il passe de 1 à 0. En \texttt{FIN}, le signal \texttt{done} rend le résultat disponible. Le retour de \texttt{start} à 0 permet de revenir à \texttt{INIT}.
 
 \subsubsection{Captures ModelSim du document Word}
 
-Avant de simuler le calculateur complet, on teste séparément les registres, le bloc arithmétique et l'unité de contrôle. Les six captures de \texttt{test\_bench.docx} sont reproduites dans les figures~\ref{fig:qb-word-regd} à~\ref{fig:qb-simulation}. Les bancs VHDL associés sont dans le dossier \texttt{Annexes/TP1/QB}.
+Avant de simuler le calculateur complet, on teste séparément les registres, le bloc arithmétique et l'unité de contrôle. 
 
 \textbf{Registre D.} Dans \texttt{tb\_regD}, \texttt{loadA} charge la valeur hexadécimale \texttt{1B00000000000000} dans le registre. Au front de calcul suivant, le décalage de deux positions donne \texttt{6C00000000000000} et la paire de poids fort passe de \texttt{00} à \texttt{01}. Une fois \texttt{ena} désactivé, la valeur mémorisée reste stable.
 
@@ -605,7 +618,7 @@ Avant de simuler le calculateur complet, on teste séparément les registres, le
     \label{fig:qb-word-regd}
 \end{figure}
 
-\textbf{Registre R.} Dans \texttt{tb\_regR}, la valeur 5 est mémorisée et produit $R_{\mathrm{shift}}=20$. Quand \texttt{ena} est à 0, l'entrée passe à 10 tandis que $R$ reste à 5. À la réactivation, le registre prend la valeur $-3$, le décalage donne $-12$ et \texttt{R0} passe à 0.
+\textbf{Registre R.} Dans \texttt{tb\_regR}, la valeur 5 est mémorisée et produit $R_{\mathrm{shift}}=20$. Quand \texttt{ena} est à 0, l'entrée passe à 10 tandis que $R$ reste à 5. Lorsque \texttt{ena} repasse à 1, le registre mémorise $-3$ et \texttt{R\_shift} vaut $-12$. Le reste mémorisé est négatif, donc \texttt{R0} passe à 0 comme prévu.
 
 \begin{figure}[H]
     \centering
@@ -613,7 +626,7 @@ Avant de simuler le calculateur complet, on teste séparément les registres, le
     \caption{\texttt{tb\_regR} dans ModelSim. Maintien du reste, décalage et détection du signe.}
 \end{figure}
 
-\textbf{Bloc additionneur-soustracteur.} Le banc \texttt{tb\_add\_sub} vérifie les deux opérations et la détection du signe. La première soustraction donne $41-21=20$, puis l'addition donne $41+23=64$. La dernière soustraction donne $8-21=-13$. Le signal \texttt{R1} est haut pour les deux premiers cas et bas pour le troisième.
+\textbf{Bloc additionneur-soustracteur.} Le banc \texttt{tb\_add\_sub} vérifie les deux opérations et la détection du signe. La première soustraction donne $41-21=20$, puis l'addition donne $41+23=64$. La dernière soustraction donne $8-21=-13$. Le signal \texttt{R1} est haut pour les deux premiers cas et passe à 0 au troisième, car le nouveau reste est négatif.
 
 \begin{figure}[H]
     \centering
@@ -621,7 +634,14 @@ Avant de simuler le calculateur complet, on teste séparément les registres, le
     \caption{\texttt{tb\_add\_sub} dans ModelSim. Résultats et signe du nouveau reste pour trois jeux d'entrées.}
 \end{figure}
 
-\textbf{Registre Z.} Le banc \texttt{tb\_regZ} charge 5 dans le registre. La capture montre ensuite les valeurs mémorisées 11 puis 23, obtenues par décalage et insertion d'un bit à 1. Avec \texttt{R0} à 1 et $Z=23$, le terme $4Z+1$ vaut 93. La capture affiche 46 en sortie à la montée de \texttt{done}, alors que le code VHDL archivé sélectionne la valeur mémorisée, ici 23. Le chronogramme confirme les étapes de décalage, mais la sortie doit être vérifiée en relançant la simulation avec cette version du code.
+\textbf{Registre Z.} Le chronogramme du banc \texttt{tb\_regZ} se lit en quatre étapes.
+\begin{enumerate}
+    \item À l'initialisation, \texttt{R0} et \texttt{R1} sont à 0 et l'entrée \texttt{Z\_in} vaut 5.
+    \item Une fois 5 chargé et les signaux \texttt{R0} et \texttt{R1} à 1, \texttt{Z\_shift\_R0} vaut $4\times5+1=21$ et \texttt{Z\_shift\_R1} vaut 11. En binaire, on décale \texttt{101} et on ajoute un 1 à droite pour obtenir \texttt{1011}. Ces valeurs se retrouvent respectivement sur \texttt{Z\_shift} et \texttt{Z\_out}.
+    \item Quand \texttt{ena} passe à 1, le front suivant mémorise 11 dans \texttt{Z\_next}.
+    \item À la montée de \texttt{done}, le chronogramme affiche 46 sur \texttt{result}, la même valeur que sur \texttt{Z\_out} à cet instant.
+\end{enumerate}
+Les décalages et l'insertion du bit de poids faible suivent les signaux \texttt{R0} et \texttt{R1}, conformément au chemin de données de la figure~\ref{fig:qb-datapath}.
 
 \begin{figure}[H]
     \centering
@@ -671,6 +691,7 @@ Le nombre de cycles doit être compté entre les mêmes événements pour les de
         \bottomrule
     \end{tabular}
     \caption{Latences calculées à 50 MHz pour une entrée de 64 bits.}
+    \label{tab:fpga-50mhz}
 \end{table}
 
 La version structurelle économise 40 ns à cette fréquence. Les deux circuits consacrent 32 cycles aux itérations. L'écart vient du chargement à l'acceptation de \texttt{start} et de la disponibilité du résultat dès l'entrée en \texttt{FIN} dans la version structurelle. Le trajet du registre $R$ au bloc arithmétique, puis du signe du nouveau reste au registre $Z$, est un chemin à examiner dans l'analyse temporelle.
@@ -695,9 +716,12 @@ Les relevés Quartus donnent une fréquence maximale de $147{,}3$ MHz pour l'arc
 La version structurelle utilise 49 éléments logiques de moins, soit environ 18\,\%. En tenant compte du nombre de cycles et des fréquences maximales respectives, sa latence calculée diminue d'environ 11\,\%.
 
 
-\section{Évaluation du calcul sur Nios II}
+\clearpage
+\section{TP2 --- Évaluation du calcul sur Nios II}
 
-Dans cette partie, la racine entière d'un opérande non signé de 32 bits tient sur 16 bits. On compare son exécution en C et trois moyens d'appeler un calculateur matériel depuis le Nios II. Qsys décrit le processeur, les mémoires et les périphériques reliés à Avalon. Le BSP est généré pour le système correspondant afin d'utiliser sa carte d'adresses et de choisir le placement des sections du programme~\cite{cours-a3}.
+Le sujet fixe à 32 bits la largeur de l'opérande non signé $A$ pour les calculs de racine du TP2. Un opérande tient ainsi dans un mot du Nios II, dont le chemin de données est sur 32 bits~\cite{nios-ii-intel}. Avec la notation du TP1, l'entrée occupe $2n$ bits et chaque itération traite une paire de bits. On choisit donc $n=16$, soit 16 itérations et une racine entière sur 16 bits. La racine maximale vaut $\lfloor\sqrt{2^{32}-1}\rfloor=2^{16}-1=65\,535$. La capacité de la mémoire, étudiée dans la Q2, influe sur le placement du code et des données.
+
+On compare l'exécution en C et trois moyens d'appeler un calculateur matériel depuis le Nios II. Qsys décrit le processeur, les mémoires et les périphériques reliés à Avalon. Le BSP est généré pour le système correspondant afin d'utiliser sa carte d'adresses et de choisir le placement des sections du programme~\cite{cours-a3}.
 
 \subsection{Q1 --- Lecture des interrupteurs et commande des LED}
 
@@ -710,7 +734,7 @@ Les dix interrupteurs \texttt{SW} sont reliés à un PIO d'entrée et les dix LE
     \label{fig:de1-sw-led}
 \end{figure}
 
-La photo illustre le report de l'état des interrupteurs sur les LED. Le fichier fourni scrute directement \texttt{SW}. Il ne lit pas le troisième PIO de notification proposé dans le sujet. La capture disponible ne permet pas de comparer deux configurations du cache.
+Lors de l'essai avec des accès mis en cache, les LED ne s'allument pas. Lorsque l'on utilise les adresses commençant par \texttt{0x8}, le processeur accède directement aux PIO en contournant le cache. Les LED suivent alors les interrupteurs, comme sur la figure~\ref{fig:de1-sw-led}.
 
 \subsection{Q2 --- Exécution logicielle de la racine carrée}
 
@@ -718,7 +742,7 @@ La photo illustre le report de l'état des interrupteurs sur les LED. Le fichier
 
 Le programme \texttt{monTimer.c} lance le décompteur en mode continu. Pour lire une valeur cohérente, \texttt{val\_cnt} déclenche une capture du compteur et réassemble ses deux mots de 16 bits. Le compteur décroît, donc le nombre de ticks écoulés est $c_1-c_2$ lorsque la mesure ne traverse pas de rechargement. Avec \texttt{alt\_timestamp()}, la différence se calcule dans l'autre sens. À 50 MHz, un tick représente 20 ns.
 
-La capture console de la question 4 (figure~\ref{fig:console-q4}) affiche 68 ticks entre deux lectures du timer maison et 142 ticks avec la fonction Altera, soit respectivement $1{,}36$ et $2{,}84~\mu$s dans cet essai. La lecture maison coûte environ deux fois moins de ticks sur cette capture. C'est cette méthode de capture qui est utilisée par \texttt{sqrtC.c}.
+La capture console du TP2 (figure~\ref{fig:console-q4}) affiche 68 ticks entre deux lectures du timer maison et 142 ticks avec la fonction Altera, soit respectivement $1{,}36$ et $2{,}84~\mu$s dans cet essai. La lecture maison coûte environ deux fois moins de ticks sur cette capture. C'est cette méthode de capture qui est utilisée par \texttt{sqrtC.c}.
 
 \subsubsection{Protocole et influence de la mémoire}
 
@@ -737,7 +761,7 @@ Il inclut la boucle et le stockage des résultats. L'édition du BSP permet de p
     \label{fig:bsp-sram}
 \end{figure}
 
-Deux tableaux de 200 mots de 32 bits occupent $1\,600$ octets au total. Un cache de données de 2 Kio a donc une capacité suffisante pour les contenir, sous réserve du placement en mémoire et des conflits de lignes. Un cache de 512 octets ne peut pas contenir les deux tableaux en même temps.
+À la demande de l'enseignant, les configurations Nios II/s et Nios II/f avec cache de 512 octets ont été écartées des essais.
 
 \begin{table}[!htb]
     \centering
@@ -775,7 +799,7 @@ Le meilleur temps relevé en Q2 est de $79~\mu$s par racine avec le Nios II/f et
     \label{tab:q2-ressources}
 \end{table}
 
-Le Nios II/f utilise environ 51\,\% d'éléments logiques de plus que le Nios II/e dans les systèmes compilés. En mémoire interne, il ramène le temps par racine de $504$ à $79~\mu$s, soit un facteur d'environ $6{,}4$. Dans l'essai comparatif de la Q4, la ligne \texttt{my\_sqrt()} de la capture console (figure~\ref{fig:console-q4}) totalise $13\,090\,090$ ticks pour $20\,000$ racines. À 50 MHz, cela représente $261{,}80$ ms au total, soit $654{,}50$ ticks et $13{,}09~\mu$s par racine. Cette mesure est la référence logicielle du tableau~\ref{tab:q4-mesures}. Les temps par configuration du tableau~\ref{tab:q2-temps} proviennent de la campagne Q2.
+Le Nios II/f utilise environ 51\,\% d'éléments logiques de plus que le Nios II/e dans les systèmes compilés. En mémoire interne, il ramène le temps par racine de $504$ à $79~\mu$s, soit un facteur d'environ $6{,}4$. Dans la capture console du TP2 (figure~\ref{fig:console-q4}), le relevé logiciel de la Q2 correspond à \texttt{my\_sqrt()}. Il totalise $13\,090\,090$ ticks pour $20\,000$ racines. À 50 MHz, cela représente $261{,}80$ ms au total, soit $654{,}50$ ticks et $13{,}09~\mu$s par racine. Ce relevé est distinct des mesures par configuration du tableau~\ref{tab:q2-temps}.
 
 
 \subsection{Q3 --- Coprocesseur piloté par ports PIO}
@@ -786,16 +810,35 @@ Le fichier \texttt{top\_nios\_system.vhd} instancie un calculateur \texttt{sqrt}
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=0.58\linewidth]{../Annexes/TP2/Q3/schéma.png}
+    {\small
+    \setlength{\unitlength}{0.95mm}
+    \begin{picture}(120,53)
+        \put(0,7){\framebox(29,35){\shortstack{Nios II\\Ports PIO}}}
+        \put(91,7){\framebox(29,35){\shortstack{\texttt{sqrt}\\$n=16$}}}
+        \put(29,35){\vector(1,0){62}}
+        \put(60,37){\makebox(0,0)[b]{$A$ (32 bits)}}
+        \put(29,27){\vector(1,0){62}}
+        \put(60,29){\makebox(0,0)[b]{\texttt{start} (1 bit)}}
+        \put(91,19){\vector(-1,0){62}}
+        \put(60,21){\makebox(0,0)[b]{$S$ (16 bits)}}
+        \put(91,11){\vector(-1,0){62}}
+        \put(60,13){\makebox(0,0)[b]{\texttt{done} (1 bit)}}
+        \put(105,51){\vector(0,-1){9}}
+        \put(104,51){\makebox(0,0)[r]{\texttt{reset} = \texttt{not KEY(0)}}}
+        \put(14,2){\vector(0,1){5}}
+        \put(14,2){\line(1,0){91}}
+        \put(105,2){\vector(0,1){5}}
+        \put(60,0){\makebox(0,0)[t]{\texttt{CLOCK\_50}}}
+    \end{picture}\par\vspace{2mm}}
     \caption{Connexions entre les PIO du Nios II et le calculateur de racine.}
     \label{fig:q3-pio}
 \end{figure}
 
 La fonction \texttt{calcul\_sqrt\_hardware} écrit $A$ et déclenche \texttt{start}. Elle vérifie que l'indicateur de fin précédent est retombé, remet \texttt{start} à 0, puis attend que \texttt{done} remonte. La lecture du port résultat est masquée sur 16 bits. Un compteur borne chacune des deux attentes. Le test initial utilise $0$, $1$, $16$, $512$, $10\,000$ et $39\,601$, dont les racines entières attendues sont $0$, $1$, $4$, $22$, $100$ et $199$.
 
-Le programme \texttt{Q3.c.txt} chronomètre séparément chaque série de 200 appels, puis cumule les 100 durées. Le résultat inclut le coût des écritures et des lectures des PIO, des boucles d'attente et du stockage en mémoire. La remise à zéro du tableau et sa vérification sont en dehors de la fenêtre chronométrée.
+Le programme C de la Q3 chronomètre séparément chaque série de 200 appels, puis cumule les 100 durées. Le résultat inclut le coût des écritures et des lectures des PIO, des boucles d'attente et du stockage en mémoire. La remise à zéro du tableau et sa vérification sont en dehors de la fenêtre chronométrée.
 
-La capture console de la Q4 (figure~\ref{fig:console-q4}) donne aussi un résultat pour l'accès au coprocesseur par scrutation des PIO. La ligne \texttt{fpga\_sqrt()} affiche $1\,983\,278$ ticks pour $20\,000$ racines. À 50 MHz, cela donne $39{,}67$ ms pour le lot, soit $99{,}16$ ticks et $1{,}98~\mu$s par racine. Le coprocesseur par PIO est donc $6{,}60$ fois plus rapide que le calcul logiciel dans cet essai comparatif. Le nombre de ticks provient de l'exécution de la Q4, qui regroupe les trois variantes dans un même programme.
+Le relevé de la Q3 est la ligne \texttt{fpga\_sqrt()} de la capture console du TP2 (figure~\ref{fig:console-q4}). La scrutation des PIO prend $1\,983\,278$ ticks pour $20\,000$ racines. À 50 MHz, cela donne $39{,}67$ ms pour le lot, soit $99{,}16$ ticks et $1{,}98~\mu$s par racine.
 
 \subsubsection{Variante par interruption}
 
@@ -810,7 +853,21 @@ Dans cette configuration, le calculateur est relié à l'interface d'instruction
     \begin{minipage}[t]{0.33\linewidth}
         \centering
         \vspace{0pt}
-        \includegraphics[width=\linewidth]{../Annexes/TP2/Q4/schéma.png}
+        {\scriptsize
+        \setlength{\unitlength}{0.63mm}
+        \begin{picture}(84,61)
+            \put(0,1){\framebox(84,58){}}
+            \put(42,53){\makebox(0,0){Nios II}}
+            \put(8,9){\framebox(68,15){\texttt{SQRT\_INSTR}}}
+            \put(15,41){\vector(0,-1){17}}
+            \put(15,44){\makebox(0,0)[b]{\texttt{dataa}}}
+            \put(33,41){\vector(0,-1){17}}
+            \put(33,44){\makebox(0,0)[b]{\texttt{start}}}
+            \put(53,24){\vector(0,1){17}}
+            \put(53,44){\makebox(0,0)[b]{\texttt{result}}}
+            \put(71,24){\vector(0,1){17}}
+            \put(71,44){\makebox(0,0)[b]{\texttt{done}}}
+        \end{picture}}
         \caption{Interface d'instruction personnalisée.}
         \label{fig:q4-ci}
     \end{minipage}\hfill
@@ -818,37 +875,31 @@ Dans cette configuration, le calculateur est relié à l'interface d'instruction
         \centering
         \vspace{0pt}
         \includegraphics[width=\linewidth]{images/tp2/console-q4.png}
-        \caption{Sortie console pour $20\,000$ calculs.}
+        \caption{Relevés des Q2 à Q4, sur $20\,000$ calculs par question.}
         \label{fig:console-q4}
     \end{minipage}
 \end{figure}
 
-Le tableau~\ref{tab:q4-mesures} ramène les totaux de cette capture à un calcul. Le temps en microsecondes s'obtient en divisant les ticks par $20\,000$, puis par 50 ticks par microseconde. Le gain est calculé par rapport à la ligne logicielle de la même capture.
+Le résultat de la Q4 se lit sur la dernière ligne de la figure~\ref{fig:console-q4}, \texttt{fpga\_sqrt\_instr()}. L'instruction personnalisée totalise $1\,062\,522$ ticks pour $20\,000$ calculs. À 50 MHz, cela représente $21{,}25$ ms pour le lot, soit $53{,}13$ ticks et $1{,}06~\mu$s par racine.
 
-\begin{table}[H]
-    \centering
-    \begin{tabular}{lrrrr}
-        \toprule
-        Variante & Ticks totaux & Ticks/racine & $\mu$s/racine & Gain \\
-        \midrule
-        Logiciel & $13\,090\,090$ & $654{,}50$ & $13{,}09$ & $1{,}00$ \\
-        Coprocesseur par PIO & $1\,983\,278$ & $99{,}16$ & $1{,}98$ & $6{,}60$ \\
-        Instruction personnalisée & $1\,062\,522$ & $53{,}13$ & $1{,}06$ & $12{,}32$ \\
-        \bottomrule
-    \end{tabular}
-    \caption{Comparaison calculée à partir des mesures de la capture Q4 à 50 MHz.}
-    \label{tab:q4-mesures}
-\end{table}
-
-Sur cette capture, l'instruction personnalisée prend environ $1{,}87$ fois moins de temps que l'accès par PIO. Le code joint \texttt{Q4.c} contient toutefois des \texttt{printf} actifs dans les deux boucles matérielles, alors que la capture ne montre que les totaux. Les conditions exactes de l'exécution capturée restent à confirmer. Les écarts du tableau décrivent cette capture dans son ensemble, avec les boucles et les accès associés.
 
 \subsection{Q5 --- Composant intégré à Qsys sur Avalon-MM}
 
-On expose le calculateur comme un périphérique Avalon-MM adressable. Le Nios II accède aux quatre registres du composant par le bus de données. Le fichier \texttt{sqrt\_avalon\_instr.vhd} instancie le cœur \texttt{sqrt\_instr}, mémorise les écritures de commande et d'opérande et sélectionne la donnée de lecture selon l'adresse. Il maintient \texttt{avalon\_waitrequest} à 0. Ainsi, chaque accès au bus peut se terminer pendant le calcul et le logiciel interroge le registre d'état jusqu'à la disponibilité de la racine.
+On expose le calculateur comme un périphérique Avalon-MM adressable. Le Nios II accède aux quatre registres du composant par le bus de données. Le fichier \texttt{sqrt\_avalon\_instr.vhd} instancie le bloc \texttt{sqrt\_instr}, mémorise les écritures de commande et d'opérande et sélectionne la donnée de lecture selon l'adresse. Le générique \texttt{n\_bit} de l'interface vaut 32, la largeur du mot échangé sur Avalon-MM. Le programme extrait les 16 bits utiles de la racine. Le composant maintient \texttt{avalon\_waitrequest} à 0. Ainsi, chaque accès au bus peut se terminer pendant le calcul et le logiciel interroge le registre d'état jusqu'à la disponibilité de la racine.
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=0.4\linewidth]{../Annexes/TP2/Q5/schéma.png}
+    {\small
+    \setlength{\unitlength}{0.95mm}
+    \begin{picture}(120,37)
+        \put(0,3){\framebox(29,25){\shortstack{Nios II\\Maître}}}
+        \put(91,3){\framebox(29,25){\shortstack{\texttt{sqrt\_avalon}\\Périphérique}}}
+        \put(60,35){\makebox(0,0){Avalon-MM}}
+        \put(29,20){\vector(1,0){62}}
+        \put(60,22){\makebox(0,0)[b]{Adresse, commandes, données}}
+        \put(91,9){\vector(-1,0){62}}
+        \put(60,11){\makebox(0,0)[b]{Données lues}}
+    \end{picture}}
     \caption{Calculateur intégré comme périphérique Avalon-MM dans Qsys.}
     \label{fig:q5-avalon}
 \end{figure}
@@ -871,19 +922,20 @@ On expose le calculateur comme un périphérique Avalon-MM adressable. Le Nios I
 
 Dans \texttt{Q5.c}, les indices 0, 4, 8 et 12 sont transmis à \texttt{IORD}/\texttt{IOWR} avec la base \texttt{SQRT\_AVALON\_INSTR\_BASE}. Ces macros indexent des mots de 32 bits. Le décodage doit correspondre aux unités d'adresse configurées dans Qsys. Le logiciel écrit \texttt{start} à 0, dépose $A$, active \texttt{start}, scrute \texttt{done}, lit la racine et remet \texttt{start} à 0. Le programme borne l'attente, prévoit le passage par un rechargement du temporisateur et vérifie le dernier tableau de résultats avant d'afficher les moyennes.
 
-Le composant Q5 regroupe les registres de commande et de lecture dans le même périphérique, tandis que le coprocesseur Q3 les répartit entre quatre PIO. Les deux utilisent la scrutation en C. L'instruction Q4 attend directement la fin de la logique dans le processeur. Une comparaison chiffrée entre ces interfaces requiert des captures sur les mêmes $20\,000$ opérandes, avec les mêmes conditions de compilation et le même contenu chronométré. Aucun temps Q5 n'est fourni dans les annexes.
+Le composant (Q5) regroupe les registres de commande et de lecture dans un seul périphérique. Le coprocesseur (Q3) les répartit entre quatre PIO. Dans les deux cas, le programme scrute l'état du calculateur. L'instruction personnalisée (Q4) attend la fin du calcul dans le processeur. Nous avons appliqué la méthode d'intégration dans Qsys, mais le temps de séance n'a pas suffi pour terminer la mise au point et relever un temps exploitable.
 
 \subsection{Bilan}
 
-Les deux architectures VHDL produisent un bit de la racine entière par itération. Pour une entrée de 64 bits, la version structurelle rend le résultat disponible en 32 cycles après l'acceptation de \texttt{start}, contre 34 pour la version comportementale. À 50 MHz, ces latences correspondent à 640 ns et 680 ns. L'écart de deux cycles s'explique par la commande du chargement et de la sortie. Les relevés Quartus donnent aussi une fréquence maximale de 155 MHz et 221 éléments logiques pour la version structurelle, contre $147{,}3$ MHz et 270 éléments pour la version comportementale. À leurs fréquences maximales respectives, les latences calculées sont de 206 ns et 231 ns.
+\textbf{TP1 --- Architectures VHDL.} Pour une entrée de 64 bits, la version comportementale fournit le résultat en 34 cycles et la version structurelle en 32 cycles. À 50 MHz, cela représente respectivement 680 ns et 640 ns (tableau~\ref{tab:fpga-50mhz}). Les deux versions consacrent 32 cycles aux itérations. La différence vient de la commande de chargement et de la mise à disposition du résultat. Les relevés Quartus donnent $147{,}3$ MHz et 270 éléments logiques pour la version comportementale, contre 155 MHz et 221 éléments logiques pour la version structurelle. À ces fréquences maximales, les latences calculées sont respectivement de 231 ns et 206 ns (tableau~\ref{tab:fpga-quartus}).
 
-Sur le Nios II, les essais logiciels de la Q2 montrent l'effet de la configuration du processeur et de la mémoire. Le meilleur temps de cette série est de $79~\mu$s par racine avec le Nios II/f et ses caches de 2 Kio. Dans l'essai comparatif de la Q4, réalisé sur $20\,000$ calculs, le temps moyen passe de $13{,}09~\mu$s en logiciel à $1{,}98~\mu$s avec le coprocesseur piloté par PIO, puis à $1{,}06~\mu$s avec l'instruction personnalisée. Celle-ci obtient le meilleur temps de cet essai, avec un gain d'environ $12{,}3$ par rapport au calcul logiciel. L'opérande et le résultat transitent directement par l'interface d'instruction, ce qui supprime la scrutation des PIO par le code C.
+\textbf{TP2 --- Nios II.} Dans les essais logiciels de la Q2, le meilleur temps est de $79~\mu$s par racine avec le Nios II/f et ses caches de 2 Kio (tableau~\ref{tab:q2-temps}). Les relevés de la console (figure~\ref{fig:console-q4}), effectués sur $20\,000$ calculs à 50 MHz par question, donnent $13{,}09~\mu$s par racine en logiciel (Q2), $1{,}98~\mu$s avec le coprocesseur piloté par PIO (Q3) et $1{,}06~\mu$s avec l'instruction personnalisée (Q4). D'après les totaux de ticks, le calcul avec l'instruction personnalisée est $12{,}32$ fois plus rapide que le relevé logiciel de la console. L'opérande et le résultat transitent directement par l'interface d'instruction, ce qui supprime la scrutation des PIO par le code C.
 
-Pour la Q5, nous avons décrit l'interface Avalon-MM et préparé le programme de test. L'implantation sur la carte est restée inachevée et le composant n'a pas été chronométré. La comparaison expérimentale porte donc sur les trois variantes mesurées en Q4.
+Pour la Q5, nous avons étudié l'interface Avalon-MM et préparé le test. Le temps de séance n'a pas permis de terminer l'implantation sur la carte. Les échanges avec d'autres groupes ont mis en évidence le coût des transactions Avalon-MM et de la scrutation. Nous attendons donc un meilleur résultat en cycles par racine avec l'instruction personnalisée, qui évite ces échanges. En l'absence de chronométrage exploitable pour la Q5, la comparaison expérimentale porte sur les mesures des Q2, Q3 et Q4.
 
 
 \begin{thebibliography}{9}
     \bibitem{cours-a3} Supports du cours A3, \textit{Processeurs embarqués et architectures spécialisées}, partie Nios II et interfaces Avalon.
+    \bibitem{nios-ii-intel} Intel, \href{https://www.intel.com/programmable/technical-pdfs/683620.pdf}{\textit{Nios II Classic Processor Reference Guide}}, section sur l'architecture du Nios II.
 \end{thebibliography}
 
 
@@ -1207,7 +1259,7 @@ end architecture rtl;
     \item \texttt{Annexes/TP2/Q2/} contient \texttt{monTimer.c}, \texttt{sqrtC.c} et la capture du BSP.
     \item \texttt{Annexes/TP2/Q3/} contient \texttt{Q3.c.txt}, \texttt{top\_nios\_system.vhd} et le schéma de raccordement par PIO.
     \item \texttt{Annexes/TP2/Q4/} contient \texttt{Q4.c}, le schéma de l'instruction et la capture console.
-    \item \texttt{Annexes/TP2/Q5/} contient \texttt{Q5.c}, \texttt{sqrt\_avalon\_instr.vhd} et le schéma de raccordement Avalon-MM.
+    \item \texttt{Annexes/TP2/Q5/} contient les fichiers de travail \texttt{Q5.c} et \texttt{sqrt\_avalon\_instr.vhd}, ainsi que le schéma de raccordement Avalon-MM. L'implantation est restée inachevée.
 \end{itemize}
 
 
