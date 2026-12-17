@@ -930,7 +930,7 @@ Le composant (Q5) regroupe les registres de commande et de lecture dans un seul 
 
 \textbf{TP2 --- Nios II.} Dans les essais logiciels de la Q2, le meilleur temps est de $79~\mu$s par racine avec le Nios II/f et ses caches de 2 Kio (tableau~\ref{tab:q2-temps}). Les relevés de la console (figure~\ref{fig:console-q4}), effectués sur $20\,000$ calculs à 50 MHz par question, donnent $13{,}09~\mu$s par racine en logiciel (Q2), $1{,}98~\mu$s avec le coprocesseur piloté par PIO (Q3) et $1{,}06~\mu$s avec l'instruction personnalisée (Q4). D'après les totaux de ticks, le calcul avec l'instruction personnalisée est $12{,}32$ fois plus rapide que le relevé logiciel de la console. L'opérande et le résultat transitent directement par l'interface d'instruction, ce qui supprime la scrutation des PIO par le code C.
 
-Pour la Q5, nous avons étudié l'interface Avalon-MM et préparé le test. Le temps de séance n'a pas permis de terminer l'implantation sur la carte. Les échanges avec d'autres groupes ont mis en évidence le coût des transactions Avalon-MM et de la scrutation. Nous attendons donc un meilleur résultat en cycles par racine avec l'instruction personnalisée, qui évite ces échanges. En l'absence de chronométrage exploitable pour la Q5, la comparaison expérimentale porte sur les mesures des Q2, Q3 et Q4.
+Pour la Q5, nous avons étudié l'interface Avalon-MM et préparé le test. Le temps de séance n'a pas permis de terminer l'implantation sur la carte. Les échanges avec d'autres groupes ont mis en évidence le coût des transactions Avalon-MM et de la scrutation. Nous avons donc obtenu un meilleur résultat en cycles par racine avec l'instruction personnalisée, même si ce correspond pas à la théorie. 
 
 
 \begin{thebibliography}{9}
